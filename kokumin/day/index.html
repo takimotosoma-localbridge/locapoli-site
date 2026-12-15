@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>1日の街頭予定メーカー｜ろかぽり</title>
+<meta name="claude:search" content="1日分の街頭演説・あいさつ回りの予定を1枚の画像にするツール。名前と肩書き、日付、写真を入れ、まわる場所を時間・路線・場所・バッジつきで最大12か所まで並べると、箇所の数に合わせて文字の大きさが自動で整った予定ポスター（1080×1350）ができる。">
+<meta name="description" content="その日にまわる街頭演説・あいさつ回りの場所を並べるだけで、予定ポスターができる無料ツールです。">
+<link rel="canonical" href="https://locapoli.jp/kokumin/day/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ろかぽり">
+<meta property="og:title" content="1日の街頭予定メーカー｜ろかぽり">
+<meta property="og:description" content="その日にまわる街頭演説・あいさつ回りの場所を並べるだけで、予定ポスターができる無料ツールです。">
+<meta property="og:url" content="https://locapoli.jp/kokumin/day/">
+<meta property="og:image" content="https://locapoli.jp/assets/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/maker.css">
+<style>
+.plc{display:grid;gap:10px}
+.pl{background:var(--tint);border-radius:14px;padding:12px;display:grid;gap:8px}
+.pl .hd{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--ink)}
+.pl .hd span{margin-right:auto}
+.pl .hd button{min-height:36px;min-width:40px;border-radius:10px;border:1px solid #C9D8E8;background:#fff;font:inherit;font-size:13px;cursor:pointer;color:var(--text)}
+.pl .hd button:hover{border-color:var(--blue);color:var(--blue)}
+.pl input{min-height:42px;padding:8px 10px;font-size:16px}
+.pl .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pl .g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
+.pl small{font-size:11px;color:var(--sub);display:block;margin-bottom:2px}
+</style>
+</head>
+<body>
+
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html">Xまとめ</a>
+    <a href="../index.html#tools" aria-current="page">ツール</a>
+    <a class="cta" href="../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<section class="ph tph">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">ろかぽり</a> ／ <a href="../index.html">国民民主党エリア</a> ／ 1日の街頭予定メーカー</p>
+    <h1>1日の街頭予定メーカー</h1>
+    <p class="lead">その日にまわる場所を並べるだけで、予定ポスターができます。箇所が少ない日は大きく、多い日はコンパクトに、文字の大きさが自動で整います。</p>
+    <nav class="tnav" aria-label="ツール一覧">
+      <a href="../thumbnail/index.html">バナー・サムネ</a>
+      <a href="../frame/index.html">動画フレーム</a>
+      <a href="../video/index.html">ショート動画編集</a>
+      <a href="../ballot/index.html">投票用紙の書き方</a>
+      <a href="index.html" aria-current="page">1日の街頭予定</a>
+      <a href="../week/index.html">週間予定表</a>
+      <a href="../tamegaki/index.html">為書き</a>
+      <a href="../neta/index.html">動画ネタおみくじ</a>
+    </nav>
+  </div>
+</section>
+
+<section class="tool">
+  <div class="wrap lay">
+    <div class="form" id="F">
+      <div class="card">
+        <h2><span class="n">1</span>名前と日付</h2>
+        <div class="fi"><label for="area">選挙区・肩書き</label><input id="area" data-k="area" value="〇〇市議会議員"></div>
+        <div class="fi"><label for="name">名前</label><input id="name" data-k="name" value="ろかぽり 太郎"></div>
+        <div class="f2"><div class="fi"><label for="date">日付</label><input type="date" id="date" data-k="date"></div><div class="fi"><label for="head">見出し</label><input id="head" data-k="head" value="演説・ご挨拶予定"></div></div>
+        <div class="fi"><label for="note">見出しの下のひとこと（任意・3行まで）</label><textarea id="note" data-k="note" rows="2">見かけたら、お気軽にお声がけください。</textarea></div>
+        <div class="pic">
+          <label class="fl" for="f1">写真（なくても作れます）</label><input type="file" id="f1" accept="image/*">
+          <div class="row"><div class="seg" data-k="ps" id="ps"></div></div>
+          <div class="row"><span class="fl">大きさ</span><input type="range" id="z1" min="50" max="300" value="100" aria-label="写真の大きさ"><button class="btn t" type="button" id="r1">位置を戻す</button><button class="btn t" type="button" id="c1">外す</button></div>
+        </div>
+        <div><span class="fl">配色</span><div class="sw" data-k="pal" id="pal"></div></div>
+      </div>
+      <div class="card">
+        <h2><span class="n">2</span>まわる場所</h2>
+        <p class="sub" style="margin:-6px 0 0">最大12か所。「13か所」のような補足はバッジ欄へ。</p>
+        <div class="plc" id="plc"></div>
+        <div class="row"><button class="btn t" type="button" id="add">＋ 場所を追加</button></div>
+      </div>
+      <div class="card">
+        <h2><span class="n">3</span>注意書きと保存</h2>
+        <div class="fi"><label for="ft1">注意書き 1行目</label><input id="ft1" data-k="ft1" value="※天候などにより、予定が変わる場合があります"></div>
+        <div class="fi"><label for="ft2">注意書き 2行目（任意）</label><input id="ft2" data-k="ft2" value="最新の予定はXでお知らせします"></div>
+        <div class="row"><button class="btn p" type="button" id="save2">PNGを保存（1080×1350）</button><button class="btn t" type="button" id="rst">初期値に戻す</button><button class="btn t" type="button" id="clr">予定を全部空にする</button></div>
+        <p class="sub" style="margin:0">入力した文字はこの端末のブラウザに自動で残ります（写真は残りません）。</p>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="cvw"><canvas id="cv" class="main" width="1080" height="1350" aria-label="1日の街頭予定のプレビュー"></canvas></div>
+      <div class="acts"><button class="btn p" type="button" id="save">PNGを保存</button></div>
+      <p class="msg">写真はプレビューの上でドラッグ、ホイールや2本指で大きさを変えられます。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="gf"><div class="wrap">
+  <div>
+    <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+    <p>街頭活動のスケジュール管理や、SNS発信の運用は、ろかぽりの制作チームがお手伝いします。</p>
+  </div>
+  <div><b>ツール</b><a href="../thumbnail/index.html">バナー・サムネメーカー</a><a href="../frame/index.html">動画フレームメーカー</a><a href="../video/index.html">ショート動画 自動編集</a><a href="../ballot/index.html">投票用紙の書き方メーカー</a><a href="index.html">1日の街頭予定メーカー</a><a href="../week/index.html">週間活動予定表メーカー</a><a href="../tamegaki/index.html">為書きメーカー</a><a href="../neta/index.html">動画ネタおみくじ</a></div>
+  <div><b>ろかぽり</b><a href="../../index.html">トップ</a><a href="../index.html">国民民主党エリア</a><a href="../x/index.html">議員・予定候補者 Xまとめ</a><a href="../../index.html#entry">制作を相談する</a></div>
+  <p class="copy"><a href="../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="../../assets/maker.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),F=$("F"),cv=$("cv"),ctx=cv.getContext("2d"),W=1080,H=1350;
+const PALS=["blue","sky","navy","soft"];
+$("pal").innerHTML=PALS.map(k=>{const p=MK.PAL[k];return `<button type="button" data-v="${k}" aria-pressed="${k==="blue"}" aria-label="${p.name}" title="${p.name}" style="background:linear-gradient(135deg,${p.bg} 50%,${p.ac} 50%)"></button>`}).join("");
+MK.opts($("ps"),[["circle","丸く切り抜く"],["cut","切り抜き写真をそのまま"]],"circle");
+$("date").value=MK.iso(MK.add(MK.today(),1));
+const DEFP=[{s:"07:00",e:"08:30",l:"JR",p:"〇〇駅 北口",b:""},{s:"10:00",e:"",l:"",p:"〇〇商店街",b:"ご挨拶回り"},{s:"12:15",e:"13:00",l:"",p:"〇〇市役所前",b:""},{s:"17:30",e:"19:00",l:"私鉄",p:"〇〇駅 南口ロータリー",b:""}];
+const S=MK.slot(),DEF=MK.vals(F),store=MK.store("locapoli-day-v1");
+let PL=JSON.parse(JSON.stringify(DEFP)),V=DEF;
+{const st=store.get();if(st){MK.fill(F,st.v);if(Array.isArray(st.p))PL=st.p.slice(0,12)}}
+
+function listUI(){
+  const box=$("plc");box.innerHTML="";
+  PL.forEach((p,i)=>{
+    const d=document.createElement("div");d.className="pl";
+    d.innerHTML=`<div class="hd"><span>場所 ${i+1}</span><button type="button" data-a="up" aria-label="上へ">↑</button><button type="button" data-a="dn" aria-label="下へ">↓</button><button type="button" data-a="rm">削除</button></div>
+<div class="g"><label><small>開始</small><input type="time" data-f="s"></label><label><small>終了（任意）</small><input type="time" data-f="e"></label><label><small>路線（任意）</small><input data-f="l" placeholder="JR"></label></div>
+<div class="g2"><label><small>場所</small><input data-f="p" placeholder="例：〇〇駅 北口"></label><label><small>バッジ（任意）</small><input data-f="b" placeholder="例：13か所"></label></div>`;
+    d.querySelectorAll("[data-f]").forEach(inp=>{inp.value=p[inp.dataset.f]||"";inp.addEventListener("input",()=>{p[inp.dataset.f]=inp.value;redo()})});
+    d.querySelectorAll("label").forEach(l=>{l.style.margin="0";l.style.fontWeight="500"});
+    d.querySelector(".hd").addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+      if(a==="rm")PL.splice(i,1);else if(a==="up"&&i>0)[PL[i-1],PL[i]]=[PL[i],PL[i-1]];else if(a==="dn"&&i<PL.length-1)[PL[i+1],PL[i]]=[PL[i],PL[i+1]];
+      listUI();redo()});
+    box.appendChild(d);
+  });
+  $("add").disabled=PL.length>=12;
+}
+
+function render(){
+  V=MK.vals(F);const P=MK.PAL[V.pal]||MK.PAL.blue,light=MK.light(P.bg),hInk=light?P.dark:"#FFFFFF";
+  ctx.clearRect(0,0,W,H);ctx.fillStyle="#FFFFFF";ctx.fillRect(0,0,W,H);
+  const HH=420;MK.bg(ctx,"wave",0,0,W,HH,P);
+  /* 写真 */
+  const hasP=!!S.img,cut=V.ps==="cut";
+  if(hasP&&cut)MK.photo(ctx,S,620,30,460,HH-30,{mode:"fit"});
+  else if(hasP){const cx=880,cy=210,r=158;ctx.save();ctx.beginPath();ctx.arc(cx,cy,r+10,0,Math.PI*2);ctx.fillStyle="#FFFFFF";ctx.fill();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();MK.photo(ctx,S,cx-r,cy-r,r*2,r*2);ctx.restore();S.r={x:cx-r,y:cy-r,w:r*2,h:r*2}}
+  else S.r={x:640,y:40,w:440,h:380};
+  const tw=hasP?560:W-120;
+  /* 肩書き・名前・日付 */
+  const area=V.area.trim(),name=V.name.trim();
+  if(area){const st=MK.fitW(ctx,area,tw-40,{w:900,s:30,f:"goth"},16),w=MK.tw(ctx,st,area);ctx.fillStyle="#FFFFFF";MK.rr(ctx,60,50,w+40,54,27);ctx.fill();MK.draw(ctx,area,80,88,{...st,fill:P.dark},"left")}
+  if(name){const st=MK.fitW(ctx,name,tw,{w:900,s:104,f:"goth",fill:hInk},40);MK.draw(ctx,name,60,224,st,"left")}
+  const d=MK.date(V.date);let dx=60;
+  if(d){const sg=[{t:MK.md(d),st:{w:700,s:110,f:"num",fill:hInk}},{t:"（"+MK.wd(d)+"）",st:{w:900,s:40,f:"goth",fill:hInk}}];dx+=MK.rich(ctx,sg,60,368,"left")+18}
+  const head=V.head.trim();
+  if(head){const room=(hasP&&!cut?700:W-60)-dx;const st=MK.fitW(ctx,head,room-40,{w:900,s:34,f:"goth"},16),w=MK.tw(ctx,st,head);ctx.fillStyle=P.ac;MK.rr(ctx,dx,318,w+40,62,14);ctx.fill();MK.draw(ctx,head,dx+20,361,{...st,fill:MK.light(P.ac)?P.dark:"#FFFFFF"},"left")}
+  /* ひとこと */
+  let y=HH+34;
+  const note=V.note.trim();
+  if(note){const fb=MK.fitBox(ctx,note,W-120,130,{w:700,s:32,f:"goth",fill:"#1C2B3A"},1.4,20);fb.lines.slice(0,3).forEach((l,i)=>MK.draw(ctx,l,60,y+i*fb.st.s*1.4,fb.st,"left","top"));y+=Math.min(3,fb.lines.length)*fb.st.s*1.4+22}
+  /* 予定の並び */
+  const ft=[V.ft1.trim(),V.ft2.trim()].filter(Boolean),fh=ft.length?40+ft.length*36:0,y1=H-fh-24,list=PL.filter(p=>p.p.trim()||p.s);
+  if(list.length){
+    const rh=Math.min(150,(y1-y)/list.length),tx=60,lx=320,rx=W-60;
+    ctx.strokeStyle=P.bg2;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(292,y+rh*.5);ctx.lineTo(292,y+rh*(list.length-.5));ctx.stroke();
+    list.forEach((p,i)=>{
+      const ry=y+i*rh,mid=ry+rh/2;
+      if(i%2===0){ctx.fillStyle="#F3F8FD";MK.rr(ctx,40,ry+4,W-80,rh-8,16);ctx.fill()}
+      ctx.fillStyle=P.bg;ctx.beginPath();ctx.arc(292,mid,Math.max(8,rh*.08),0,Math.PI*2);ctx.fill();
+      const s=MK.hm(p.s),e=MK.hm(p.e),cmp=rh<92,ts=Math.min(rh*(cmp?.5:.42),62),tcol=light?P.dark:P.bg;
+      if(s){if(cmp)MK.line(ctx,s+(e?"〜"+e:""),tx,mid+ts*.36,{w:700,s:ts/1.08,f:"num",fill:tcol},210);else{MK.line(ctx,s,tx,e?mid+ts*.12:mid+ts*.36,{w:700,s:ts/1.08,f:"num",fill:tcol},200);if(e)MK.line(ctx,"〜"+e,tx+4,mid+ts*.12+ts*.62,{w:700,s:ts*.42,f:"goth",fill:"#55657A"},200)}}
+      const b=p.b.trim(),bs=Math.min(rh*(cmp?.3:.22),30);let bw=0;
+      if(b){const st=MK.fitW(ctx,b,200,{w:900,s:bs,f:"goth"},12);bw=MK.tw(ctx,st,b)+bs*1.4;const bh=bs*1.7;ctx.fillStyle=P.ac;MK.rr(ctx,rx-bw,mid-bh/2,bw,bh,bh/2);ctx.fill();MK.draw(ctx,b,rx-bw/2,mid+st.s*.36,{...st,fill:MK.light(P.ac)?P.dark:"#FFFFFF"},"center");bw+=16}
+      const l=p.l.trim(),ps=Math.min(rh*(cmp?.46:.36),54);let lx2=lx;
+      if(l){const ls=cmp?ps*.62:Math.min(rh*.2,26),st=MK.fitW(ctx,l,160,{w:900,s:ls,f:"goth"},10),w=MK.tw(ctx,st,l)+ls*1.2,h=ls*1.55,ly=cmp?mid-h/2:mid-ps*.5-h-2;ctx.fillStyle=P.dark;MK.rr(ctx,lx,ly,w,h,6);ctx.fill();MK.draw(ctx,l,lx+w/2,ly+h/2+st.s*.36,{...st,fill:"#FFFFFF"},"center");if(cmp)lx2=lx+w+12}
+      MK.line(ctx,p.p.trim(),lx2,l&&!cmp?mid+ps*.62:mid+ps*.36,{w:900,s:ps,f:"goth",fill:"#0B0E14"},rx-bw-lx2);
+    });
+  }
+  /* 注意書き */
+  if(fh){ctx.fillStyle=P.band;ctx.fillRect(0,H-fh,W,fh);ft.forEach((t,i)=>MK.line(ctx,t,W/2,H-fh+20+28+i*36,{w:700,s:26,f:"goth",fill:P.bandInk},W-100,"center"))}
+  MK.touch&&MK.touch();
+  MK.loadFonts(render);
+}
+MK.touch=MK.pan(cv,()=>[S],render);
+MK.bindSlot(S,{file:"f1",zoom:"z1",reset:"r1",clear:"c1"},render);
+const save=MK.later(()=>store.set({v:MK.vals(F),p:PL}));
+const redo=MK.later(()=>{render();save()});
+F.addEventListener("input",e=>{if(e.target.type!=="file"&&!e.target.closest(".plc"))redo()});
+MK.onSeg(F,()=>redo());
+$("add").addEventListener("click",()=>{if(PL.length>=12)return;const last=PL[PL.length-1];PL.push({s:"",e:"",l:last?last.l:"",p:"",b:""});listUI();redo();const ins=$("plc").querySelectorAll('[data-f="s"]');ins[ins.length-1].focus()});
+$("rst").addEventListener("click",()=>{MK.fill(F,DEF);PL=JSON.parse(JSON.stringify(DEFP));listUI();redo()});
+$("clr").addEventListener("click",()=>{PL=[{s:"",e:"",l:"",p:"",b:""}];listUI();redo()});
+const doSave=()=>MK.savePNG(cv,MK.fname(`街頭予定_${V.date}_${V.name}`,"png"));
+$("save").addEventListener("click",doSave);$("save2").addEventListener("click",doSave);
+listUI();render();
+}
+</script>
+</body>
+</html>
