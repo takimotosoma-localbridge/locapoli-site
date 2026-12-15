@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>動画ネタおみくじ｜ろかぽり</title>
+<meta name="claude:search" content="地方議員・候補者が今日撮るショート動画のネタを、おみくじのように1本引けるページ。政治・政策、じもとのこと、日常・自己紹介の3つのカテゴリから全120本のネタが出て、撮り方のヒントもつく。引いたネタは重ならず、残りの本数が見える。">
+<meta name="description" content="地方議員・候補者が今日撮るショート動画のネタを、おみくじのように1本引けます。全120本。">
+<link rel="canonical" href="https://locapoli.jp/kokumin/neta/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ろかぽり">
+<meta property="og:title" content="動画ネタおみくじ｜ろかぽり">
+<meta property="og:description" content="地方議員・候補者が今日撮るショート動画のネタを、おみくじのように1本引けます。全120本。">
+<meta property="og:url" content="https://locapoli.jp/kokumin/neta/">
+<meta property="og:image" content="https://locapoli.jp/assets/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/maker.css">
+<style>
+.nk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cats button{font:inherit;text-align:left;border:1px solid #D5DCE5;background:#fff;border-radius:14px;padding:14px 16px;min-height:64px;cursor:pointer;color:var(--text)}
+.cats button b{display:block;color:var(--ink);font-size:16px}
+.cats button small{font-size:12px;color:var(--sub)}
+.cats button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.cats button[aria-pressed=true] b,.cats button[aria-pressed=true] small{color:#fff}
+.draw{min-height:64px;font-size:18px;width:100%}
+.kuji{background:#fff;border-radius:24px;padding:36px 32px;min-height:360px;display:grid;align-content:center;gap:16px;box-shadow:0 16px 40px rgba(11,40,80,.1);position:relative;overflow:hidden}
+.kuji::before{content:"";position:absolute;inset:0 0 auto;height:10px;background:var(--grad)}
+.kuji .no{font-size:13px;color:var(--sub);font-weight:700}
+.kuji h2{font-size:clamp(26px,3.4vw,36px);line-height:1.4}
+.kuji .tip{display:flex;gap:10px;align-items:flex-start;background:var(--c50);border-radius:14px;padding:14px 16px;font-size:15px}
+.kuji .tip b{flex:none;color:var(--cyand)}
+.kuji .acts{justify-content:flex-start}
+.kuji.spin h2{animation:sh .35s ease-in-out 2}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.empty{color:var(--sub);font-size:15px}
+.hist{margin-top:28px}
+.hist ol{margin:10px 0 0;padding-left:1.4em;font-size:14px;color:var(--text);display:grid;gap:4px}
+@media(max-width:860px){.nk{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html">Xまとめ</a>
+    <a href="../index.html#tools" aria-current="page">ツール</a>
+    <a class="cta" href="../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<section class="ph tph">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">ろかぽり</a> ／ <a href="../index.html">国民民主党エリア</a> ／ 動画ネタおみくじ</p>
+    <h1>動画ネタおみくじ</h1>
+    <p class="lead">ボタンを押すと、今日撮るショート動画のネタが1本出てきます。全120本。引いたネタは重ならないので、毎日1本ずつどうぞ。</p>
+    <nav class="tnav" aria-label="ツール一覧">
+      <a href="../thumbnail/index.html">バナー・サムネ</a>
+      <a href="../frame/index.html">動画フレーム</a>
+      <a href="../video/index.html">ショート動画編集</a>
+      <a href="../ballot/index.html">投票用紙の書き方</a>
+      <a href="../day/index.html">1日の街頭予定</a>
+      <a href="../week/index.html">週間予定表</a>
+      <a href="../tamegaki/index.html">為書き</a>
+      <a href="index.html" aria-current="page">動画ネタおみくじ</a>
+    </nav>
+  </div>
+</section>
+
+<section class="tool">
+  <div class="wrap nk">
+    <div class="form">
+      <div class="card">
+        <h2><span class="n">1</span>カテゴリをえらぶ</h2>
+        <div class="cats" id="cats"></div>
+      </div>
+      <button class="btn p draw" type="button" id="draw">ネタを引く</button>
+      <div class="note">ネタは、ふだんの政治活動として発信する前提で考えています。撮影はお店や施設の許可を取り、通行人や子どもの顔が映らないよう気をつけましょう。選挙の期間中は、公職選挙法のルールに沿って発信してください。</div>
+    </div>
+    <div>
+      <div class="kuji" id="kuji" aria-live="polite">
+        <p class="no" id="no">まだ引いていません</p>
+        <h2 id="ttl">カテゴリをえらんで「ネタを引く」を押してみましょう</h2>
+        <p class="tip" id="tip" hidden><b>撮り方</b><span id="tipt"></span></p>
+        <div class="acts" id="kacts" hidden><button class="btn" type="button" id="again">もう1本引く</button><button class="btn t" type="button" id="copy">ネタをコピー</button></div>
+      </div>
+      <div class="hist"><div class="row"><b style="color:var(--ink)">これまでに引いたネタ</b><button class="btn t" type="button" id="reset">引いたネタをリセット</button></div><ol id="hist"></ol><p class="empty" id="hempty">まだありません。</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="gf"><div class="wrap">
+  <div>
+    <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+    <p>撮影・編集・投稿までまとめてお任せいただく運用プランもあります。</p>
+  </div>
+  <div><b>ツール</b><a href="../thumbnail/index.html">バナー・サムネメーカー</a><a href="../frame/index.html">動画フレームメーカー</a><a href="../video/index.html">ショート動画 自動編集</a><a href="../ballot/index.html">投票用紙の書き方メーカー</a><a href="../day/index.html">1日の街頭予定メーカー</a><a href="../week/index.html">週間活動予定表メーカー</a><a href="../tamegaki/index.html">為書きメーカー</a><a href="index.html">動画ネタおみくじ</a></div>
+  <div><b>ろかぽり</b><a href="../../index.html">トップ</a><a href="../index.html">国民民主党エリア</a><a href="../x/index.html">議員・予定候補者 Xまとめ</a><a href="../../index.html#entry">制作を相談する</a></div>
+  <p class="copy"><a href="../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="../../assets/maker.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const N={
+  pol:["政治・政策",[
+["議会で質問したことを30秒で","質問のポイントを1つにしぼり、答弁まで話す"],["今年の予算で変わることを1つ","数字は1つだけ。画面に大きく出す"],["手取りに関わる制度を1つ解説","たとえ話を使って1分以内に"],["子育て支援の制度を1つ紹介","対象・金額・申し込み先の3つだけ"],["議員の1日を早送りで","朝から夜までを10カットで"],
+["一般質問の準備風景","資料・付せん・ノートの手元から"],["議会の傍聴のしかた案内","受付・持ち物・席のルールを順に"],["議会の用語を1つ解説","一般質問・委員会などを字幕で大きく"],["広報紙の「ここ読んで」","ページを指さしながら紹介"],["寄せられた声と、その後","相談→質問→改善の流れで"],
+["「なぜ」を3回ほる政策トーク","問題→原因→提案の順に"],["学校・保育の現場の声","許可を取って聞いた話を報告"],["道路・交通の困りごと調査","現地の映像と地図を並べる"],["防災の備えチェック","非常用袋の中身を1つずつ"],["物価高と家計の話","身近な品物の値段から入る"],
+["介護・医療の制度を1つ","使える人の条件をはっきり"],["若い人の声を聞いてみた","街で聞く時は撮影の許可を"],["「これどこに相談？」窓口案内","困りごと別に3つ紹介"],["議会報告をスライド3枚で","1枚に1メッセージ"],["政策の「よくある誤解」","誤解→事実→出典の順に"],
+["国の制度が地元でどう使われているか","地元の数字を1つ入れる"],["給食・学校の話題","保護者の疑問から始める"],["公共施設の使い方","予約のしかたを画面で見せる"],["空き家とまちづくり","現地を歩きながら話す"],["農業・地場産業の現場","生産者さんと一緒に"],
+["投票所での流れを解説","期日前投票の手順もあわせて"],["議員の仕事Q&A","よく聞かれる質問に答える"],["委員会で話し合っていること","テーマを1つだけ"],["もうすぐ始まる制度","始まる日を大きく出す"],["「この数字、知ってた？」","統計を1つ、出典つきで"],
+["1年前に約束したことの進み具合","できた・まだを正直に"],["要望が形になった場所","写真で前と後をくらべる"],["子ども向けの政治入門","やさしい言葉だけで話す"],["税金の使い道を1万円でたとえる","身近な単位に置きかえる"],["電気代・エネルギーの話","家の明細書から入る"],
+["働き方と賃金の話","地元の求人の例から"],["ネットのコメントに答える","コメントを画面に出して返事"],["よそのまちのいい取り組み","視察で見たことを紹介"],["議会の建物と中のルール","撮れる場所は先に確認を"],["次の議会で聞きたいことを募集","コメント欄で受け付ける"]]],
+  loc:["じもとのこと",[
+["地元の商店街を歩いて紹介","お店の方に一声かけてから"],["推しの地元グルメ","食べる前のひとことを大事に"],["通学路の危ない所チェック","子どもが映らないよう配慮"],["駅前のバリアフリー確認","段差やエレベーターを実際に"],["地元のお祭りに参加","主催者に撮影の確認を"],
+["公園の遊具・トイレ点検","気づいた点を1つだけ"],["地元の歴史スポット","1分で話せるエピソード"],["朝の駅前の様子","タイムラプスで"],["農家さん・漁師さんを訪ねる","仕事の手元を撮る"],["雨の日の水たまり調査","危ない場所を地図で示す"],
+["地元のスポーツチームを応援","会場の撮影ルールを確認"],["ごみ出しのルール","迷いがちな分別を1つ"],["夜道の街灯チェック","暗い所を地図にまとめる"],["地元の名物を作ってみた","失敗もそのまま見せる"],["子育てスポット紹介","授乳室・おむつ替えの場所"],
+["地域のボランティア活動","参加した人の声を入れる"],["地元の新しいお店","開いたきっかけを聞く"],["図書館・公民館の使い方","予約のしかたも"],["地元の自然と景色","季節を感じるカット"],["自転車で地元を一周","ヘルメットをかぶって安全に"],
+["地元の方言クイズ","答えは最後に"],["地元の困りごとアンケート結果","グラフ1枚で"],["防災マップを持って歩く","避難所までの道を確かめる"],["地元の企業・工場見学","許可を取ってから"],["バス・電車の不便を検証","待ち時間を実際に計る"],
+["高齢者サロンを訪ねる","許可を取り、話を聞く"],["地元の学生と話す","テーマを決めてから"],["地域の清掃活動","集めたごみの量を見せる"],["地元の「昔と今」","古い写真と同じ場所から"],["地元の名所を30秒で案内","行き方もそえる"],
+["朝市・マルシェ","店主さんのおすすめを聞く"],["町内会・自治会の仕事","身近な役割を紹介"],["今月の地元イベント","3つにしぼって"],["銭湯・温泉","撮影は許可を取り、脱衣所は撮らない"],["坂道・階段チャレンジ","お年寄りの目線で"],
+["子ども食堂の活動","子どもの顔は映さない"],["空き地・空き店舗","使い道のアイデアを募集"],["夜景スポット","安全な場所から"],["伝統工芸","職人さんの手元を撮る"],["地元の「ここが好き」ベスト3","ランキング形式で"]]],
+  me:["日常・自己紹介",[
+["15秒で自己紹介","名前・まち・やりたいことの3つ"],["政治の道を選んだきっかけ","エピソードを1つにしぼる"],["朝のルーティン","早送りで"],["カバンの中身","愛用品の理由もそえる"],["子どものころの夢","写真があれば一緒に"],
+["休日の過ごし方","家族を映すかは相談してから"],["おすすめの1冊","好きな理由を1文で"],["苦手なことを告白","どう向き合っているか"],["今日の歩数を公開","スマホの画面で見せる"],["名刺のこだわり","デザインの理由"],
+["写真撮影の裏側","準備の様子を"],["失敗談と学んだこと","笑える範囲で"],["応援してくれる人へのお礼","具体的なエピソードを"],["1週間の手帳","個人情報は隠す"],["よく食べるお昼ごはん","ランキングで"],
+["好きな言葉","出会ったきっかけ"],["実は得意なこと","特技を実際に見せる"],["前の仕事の話","いまに生きていること"],["学生時代の思い出","部活やアルバイト"],["家族からのひとこと","本人の了承を取って"],
+["ペットとの日常","いやし回"],["移動中に考えていること","ひとり言ふうに"],["1日の終わりのふり返り","今日よかったこと3つ"],["質問箱に答える","答えにくい質問もあえて"],["ふだんの服装","私服の日の姿"],
+["料理してみた","得意料理を1品"],["体力づくり・運動","続けるコツ"],["10年後のまちを想像","1つの場面を描く"],["尊敬する人","その人から学んだこと"],["子育て・介護との両立","リアルな工夫"],
+["名前を丁寧に書いてみる","手書きの文字を見せる"],["演説の練習風景","鏡の前で"],["好きなお店でひとやすみ","お店の許可を取って"],["議員あるある","ほどよく笑いを"],["1分で話せる身の上話","生まれと育ち"],
+["最近うれしかったこと","小さなことでOK"],["スマホの待ち受け","理由もそえて"],["初めてのことに挑戦","体験してみた系"],["寝る前のルーティン","早送りで"],["見てくれた人へのお礼","コメントを読み上げる"]]]
+};
+const ALL=[];for(const [k,[name,list]] of Object.entries(N))list.forEach((it,i)=>ALL.push({id:k+i,k,cat:name,t:it[0],h:it[1]}));
+const store=MK.store("locapoli-neta-v1");let st=store.get()||{used:[],hist:[]},cat="all",cur=null;
+const left=k=>ALL.filter(x=>(k==="all"||x.k===k)&&!st.used.includes(x.id)).length;
+function cats(){
+  const list=[["all","全部"],...Object.entries(N).map(([k,v])=>[k,v[0]])];
+  $("cats").innerHTML="";
+  list.forEach(([k,t])=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",String(k===cat));b.innerHTML="<b></b><small></small>";b.querySelector("b").textContent=t;b.querySelector("small").textContent=`残り${left(k)}本`;b.onclick=()=>{cat=k;cats()};$("cats").appendChild(b)});
+}
+function hist(){
+  const ol=$("hist");ol.innerHTML="";st.hist.slice(-15).reverse().forEach(h=>{const it=ALL.find(x=>x.id===h);if(!it)return;const li=document.createElement("li");li.textContent=`${it.t}（${it.cat}）`;ol.appendChild(li)});
+  $("hempty").hidden=st.hist.length>0;
+}
+function draw(){
+  let pool=ALL.filter(x=>(cat==="all"||x.k===cat)&&!st.used.includes(x.id));
+  if(!pool.length){$("no").textContent="このカテゴリのネタは全部引きました";$("ttl").textContent="「引いたネタをリセット」で最初から引けます";$("tip").hidden=true;$("kacts").hidden=true;return}
+  cur=pool[Math.floor(Math.random()*pool.length)];
+  st.used.push(cur.id);st.hist.push(cur.id);store.set(st);
+  const k=$("kuji");k.classList.remove("spin");void k.offsetWidth;k.classList.add("spin");
+  $("no").textContent=`${cur.cat}｜今日のネタ`;$("ttl").textContent=cur.t;$("tipt").textContent=cur.h;$("tip").hidden=false;$("kacts").hidden=false;
+  cats();hist();
+}
+$("draw").onclick=draw;$("again").onclick=draw;
+$("copy").onclick=async()=>{if(!cur)return;try{await navigator.clipboard.writeText(`今日の動画ネタ：${cur.t}（${cur.h}）`);MK.toast("コピーしました")}catch(e){MK.toast("コピーできませんでした")}};
+$("reset").onclick=()=>{st={used:[],hist:[]};store.set(st);cats();hist();MK.toast("リセットしました")};
+cats();hist();
+}
+</script>
+</body>
+</html>
