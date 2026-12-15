@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>動画フレームメーカー｜ろかぽり</title>
+<meta name="claude:search" content="動画の上に重ねる、名前や題を入れたフレーム画像（透明PNG）を作るツール。横動画を縦動画に収める形、正方形の窓、縦動画を生かす上下の帯、横動画用のL字の4つの形と、5つの絵柄から選び、文字の大きさと書体を変えられる。自分の動画を重ねて確かめ、そのまま動画として書き出すこともできる。">
+<meta name="description" content="横動画を縦型ショートに収める、名前入りの動画フレーム（透明PNG）を作る無料ツールです。動画への書き出しもできます。">
+<link rel="canonical" href="https://locapoli.jp/kokumin/frame/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ろかぽり">
+<meta property="og:title" content="動画フレームメーカー｜ろかぽり">
+<meta property="og:description" content="横動画を縦型ショートに収める、名前入りの動画フレーム（透明PNG）を作る無料ツールです。動画への書き出しもできます。">
+<meta property="og:url" content="https://locapoli.jp/kokumin/frame/">
+<meta property="og:image" content="https://locapoli.jp/assets/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/maker.css">
+</head>
+<body>
+
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html">Xまとめ</a>
+    <a href="../index.html#tools" aria-current="page">ツール</a>
+    <a class="cta" href="../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<section class="ph tph">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">ろかぽり</a> ／ <a href="../index.html">国民民主党エリア</a> ／ 動画フレームメーカー</p>
+    <h1>動画フレームメーカー</h1>
+    <p class="lead">動画の上に重ねる、名前入りのフレーム（透明PNG）を作ります。国会中継などの横動画を縦型のショートにしたい時に。入力した文字や動画は端末の外に出ません。</p>
+    <nav class="tnav" aria-label="ツール一覧">
+      <a href="../thumbnail/index.html">バナー・サムネ</a>
+      <a href="index.html" aria-current="page">動画フレーム</a>
+      <a href="../video/index.html">ショート動画編集</a>
+      <a href="../ballot/index.html">投票用紙の書き方</a>
+      <a href="../day/index.html">1日の街頭予定</a>
+      <a href="../week/index.html">週間予定表</a>
+      <a href="../tamegaki/index.html">為書き</a>
+      <a href="../neta/index.html">動画ネタおみくじ</a>
+    </nav>
+  </div>
+</section>
+
+<section class="tool">
+  <div class="wrap lay">
+    <div class="form" id="F">
+      <div class="card">
+        <h2><span class="n">1</span>形と絵柄をえらぶ</h2>
+        <div><span class="fl">動画の形</span><div class="seg box" data-k="sh" id="sh"></div><p class="sub" id="shHint"></p></div>
+        <div><span class="fl">絵柄</span><div class="seg" data-k="ds" id="ds"></div></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">2</span>文字を入れる</h2>
+        <div data-sh="h2v sq v" class="form" style="gap:14px">
+          <h3>上の帯</h3>
+          <div class="f2"><div class="fi"><label for="u1">上1行目</label><input id="u1" data-k="u1" value="子育て支援について質問"></div><div class="fi"><label for="u1s">大きさ</label><select id="u1s" data-k="u1s"></select></div></div>
+          <div class="f2"><div class="fi"><label for="u2">上2行目</label><input id="u2" data-k="u2" value="12月議会 一般質問"></div><div class="fi"><label for="u2s">大きさ</label><select id="u2s" data-k="u2s"></select></div></div>
+          <h3>下の帯</h3>
+          <div class="f2"><div class="fi"><label for="d1">下1行目</label><input id="d1" data-k="d1" value="ろかぽり 太郎"></div><div class="fi"><label for="d1s">大きさ</label><select id="d1s" data-k="d1s"></select></div></div>
+          <div class="f2"><div class="fi"><label for="d2">下2行目</label><input id="d2" data-k="d2" value="〇〇市議会議員"></div><div class="fi"><label for="d2s">大きさ</label><select id="d2s" data-k="d2s"></select></div></div>
+          <div class="f2"><div class="fi"><label for="d3">下3行目</label><input id="d3" data-k="d3" value="2026年12月3日 本会議"></div><div class="fi"><label for="d3s">大きさ</label><select id="d3s" data-k="d3s"></select></div></div>
+          <div class="f2"><div class="fi"><label for="d4">下4行目</label><input id="d4" data-k="d4" value=""></div><div class="fi"><label for="d4s">大きさ</label><select id="d4s" data-k="d4s"></select></div></div>
+          <div class="fi"><label for="ft">一番下の帯（空にすると帯を出しません）</label><input id="ft" data-k="ft" value="#〇〇市議会 #国民民主党"></div>
+        </div>
+        <div data-sh="L" class="form" style="gap:14px">
+          <div class="f2"><div class="fi"><label for="lr">右の行（縦書き）</label><input id="lr" data-k="lr" value="12月議会 一般質問"></div><div class="fi"><label for="lrs">大きさ</label><select id="lrs" data-k="lrs"></select></div></div>
+          <div class="f2"><div class="fi"><label for="ll">左の行（縦書き）</label><input id="ll" data-k="ll" value="ろかぽり太郎"></div><div class="fi"><label for="lls">大きさ</label><select id="lls" data-k="lls"></select></div></div>
+          <div class="f2"><div class="fi"><label for="lb">下の帯（横書き・1行）</label><input id="lb" data-k="lb" value="12月3日（木）10:00〜 〇〇市議会 本会議場"></div><div class="fi"><label for="lbs">大きさ</label><select id="lbs" data-k="lbs"></select></div></div>
+        </div>
+        <div class="f2"><div><span class="fl">上（L字は縦書き）の書体</span><div class="seg" data-k="fu" id="fu"></div></div><div><span class="fl">下の書体</span><div class="seg" data-k="fd" id="fd"></div></div></div>
+        <p class="sub" style="margin:0">数字は見やすいよう、英字の書体で入ります。</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">3</span>動画を重ねて確かめる</h2>
+        <label class="chk"><input type="checkbox" id="smp" checked>サンプルを重ねて見る</label>
+        <div class="pic">
+          <label class="fl" for="media">自分の動画・写真を重ねて見る（任意）</label>
+          <input type="file" id="media" accept="video/*,image/*">
+          <div class="row"><button class="btn t" type="button" id="play" disabled>再生</button><button class="btn t" type="button" id="unload" disabled>外す</button></div>
+          <p class="sub" style="margin:0">動画は端末の中だけで再生します。重ねたまま動画として書き出すこともできます（下の「保存する」）。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">4</span>保存する</h2>
+        <div class="row"><button class="btn p" type="button" id="save2">PNGを保存</button><button class="btn" type="button" id="rec" disabled>動画に重ねて書き出す（ベータ）</button><button class="btn p" type="button" id="recSave" hidden>書き出した動画を保存</button></div>
+        <div class="bar" style="height:6px;border-radius:99px;background:#DCE5EF;overflow:hidden"><i id="prog" style="display:block;height:100%;width:0;background:var(--blue)"></i></div>
+        <p class="sub" id="recMsg" style="margin:0">動画の書き出しは、再生しながら録画するので動画の長さだけ待ちます（パソコン版Chrome推奨）。</p>
+        <div class="note"><b>重ね方（CapCut・VLLOなど）</b><br>保存したPNGを、動画編集アプリで「オーバーレイ」（画像を重ねる・画中画）として動画の上にのせてください。市松模様の所が透明で、そこから動画が見えます。L字は、動画を少し小さくして右上の窓に合わせます。</div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="cvw"><canvas id="un" class="un" width="1080" height="1920" aria-hidden="true"></canvas><canvas id="cv" class="main" width="1080" height="1920" aria-label="フレームのプレビュー"></canvas></div>
+      <div class="acts"><button class="btn p" type="button" id="save">PNGを保存</button></div>
+      <p class="msg" id="msg">市松模様の所が透明です。保存されるPNGは <span id="px">1080×1920</span> です。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="gf"><div class="wrap">
+  <div>
+    <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+    <p>候補者紹介動画やショート動画の本格的な編集は、ろかぽりの制作チームがお手伝いします。</p>
+  </div>
+  <div><b>ツール</b><a href="../thumbnail/index.html">バナー・サムネメーカー</a><a href="index.html">動画フレームメーカー</a><a href="../video/index.html">ショート動画 自動編集</a><a href="../ballot/index.html">投票用紙の書き方メーカー</a><a href="../day/index.html">1日の街頭予定メーカー</a><a href="../week/index.html">週間活動予定表メーカー</a><a href="../tamegaki/index.html">為書きメーカー</a><a href="../neta/index.html">動画ネタおみくじ</a></div>
+  <div><b>ろかぽり</b><a href="../../index.html">トップ</a><a href="../index.html">国民民主党エリア</a><a href="../x/index.html">議員・予定候補者 Xまとめ</a><a href="../../index.html#entry">制作を相談する</a></div>
+  <p class="copy"><a href="../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="../../assets/maker.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),F=$("F"),cv=$("cv"),ctx=cv.getContext("2d"),un=$("un"),uctx=un.getContext("2d");
+const SH={
+  h2v:{n:"横動画を縦動画にしたい",s:"縦9:16の真ん中に横動画",W:1080,H:1920,win:[0,600,1080,608],hint:"国会中継などの横動画を、縦型ショートの真ん中に収める形です。上と下の帯に文字が入ります。"},
+  sq:{n:"正方形の窓",s:"縦9:16の真ん中に正方形",W:1080,H:1920,win:[0,440,1080,1080],hint:"動画を大きめの正方形で見せる形です。人物のアップに向いています。"},
+  v:{n:"縦動画を生かしたい",s:"上と下に細い帯",W:1080,H:1920,win:[0,250,1080,1330],hint:"スマホで撮った縦動画の上に、そのまま重ねる形です。"},
+  L:{n:"L字（横動画のまま）",s:"横16:9・左と下に帯",W:1920,H:1080,win:[300,0,1620,910],hint:"横動画（16:9）に重ねる形です。左の帯に縦書き2行、下の帯に日時や場所が入ります。"}
+};
+const DS={
+  basic:{n:"ろかぽりブルー",ink:"#FFFFFF",ink2:"#DDF0FF",edge:"#FFFFFF",foot:"#0B3D73",footInk:"#FFFFFF",pill:"#FFD23F",pillInk:"#0B2A4F"},
+  snow:{n:"ゆき",ink:"#FFFFFF",ink2:"#CFE9FF",edge:"#FFFFFF",foot:"#081F44",footInk:"#CFE9FF",pill:"#9ED5FA",pillInk:"#0E2E5E"},
+  nordic:{n:"北欧",ink:"#26364F",ink2:"#4E5D74",edge:"#26364F",foot:"#26364F",footInk:"#F6F1E7",pill:"#E07A5F",pillInk:"#FFFFFF"},
+  kraft:{n:"クラフト",ink:"#3A2414",ink2:"#5B3B22",edge:"#FFFFFF",foot:"#7A5230",footInk:"#FFF6E8",pill:"#FFF6E8",pillInk:"#5B3B22"},
+  pop:{n:"レモン",ink:"#0F2B5B",ink2:"#0F2B5B",edge:"#0F2B5B",foot:"#0F2B5B",footInk:"#FFD23F",pill:"#0F2B5B",pillInk:"#FFD23F"}
+};
+const SZ=[["xl","特大"],["l","大"],["m","中"],["s","小"]],K={xl:1.5,l:1.22,m:1,s:.8};
+MK.opts($("sh"),Object.entries(SH).map(([k,v])=>[k,v.n,v.s]),"h2v");
+MK.opts($("ds"),Object.entries(DS).map(([k,v])=>[k,v.n]),"basic");
+MK.opts($("fu"),[["goth","ゴシック"],["maru","丸ゴシック"]],"goth");
+MK.opts($("fd"),[["goth","ゴシック"],["maru","丸ゴシック"]],"goth");
+const dsz={u1s:"l",u2s:"m",d1s:"xl",d2s:"m",d3s:"m",d4s:"m",lrs:"m",lls:"l",lbs:"m"};
+for(const [id,v] of Object.entries(dsz))$(id).innerHTML=SZ.map(([k,t])=>`<option value="${k}"${k===v?" selected":""}>${t}</option>`).join("");
+const DEF=MK.vals(F),store=MK.store("locapoli-frame-v1");MK.fill(F,store.get());
+let V=DEF;
+
+/* 帯の塗り */
+function paint(g,d,x,y,w,h,W,H){
+  const r=(()=>{let s=7;return()=>{s=s*16807%2147483647;return s/2147483647}})();
+  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
+  if(d==="basic"){const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,"#2068B0");gr.addColorStop(1,"#185A99");g.fillStyle=gr;g.fillRect(x,y,w,h);g.strokeStyle="rgba(255,255,255,.1)";g.lineWidth=14;for(let i=-H;i<W+H;i+=70){g.beginPath();g.moveTo(i,0);g.lineTo(i+H*.6,H);g.stroke()}}
+  else if(d==="snow"){g.fillStyle="#0E2E5E";g.fillRect(x,y,w,h);for(let i=0;i<160;i++){const fx=r()*W,fy=r()*H,fs=4+r()*16;g.strokeStyle=`rgba(255,255,255,${.25+r()*.5})`;g.lineWidth=Math.max(1.5,fs*.18);g.beginPath();for(let a=0;a<3;a++){const t=a*Math.PI/3;g.moveTo(fx-Math.cos(t)*fs,fy-Math.sin(t)*fs);g.lineTo(fx+Math.cos(t)*fs,fy+Math.sin(t)*fs)}g.stroke()}}
+  else if(d==="nordic"){g.fillStyle="#F6F1E7";g.fillRect(x,y,w,h);const cols=["#86B8B1","#E3B448","#E07A5F","#4A78B8","#C9D8C5"];for(let i=0;i<70;i++){const cx=r()*W,cy=r()*H,s=18+r()*44;g.fillStyle=cols[i%5];g.globalAlpha=.55;const k=i%3;g.beginPath();if(k===0)g.arc(cx,cy,s*.55,0,Math.PI*2);else if(k===1){g.ellipse(cx,cy,s*.25,s*.6,r()*3,0,Math.PI*2)}else{g.moveTo(cx,cy-s*.6);g.lineTo(cx+s*.55,cy+s*.4);g.lineTo(cx-s*.55,cy+s*.4);g.closePath()}g.fill()}g.globalAlpha=1}
+  else if(d==="kraft"){g.fillStyle="#CDA577";g.fillRect(x,y,w,h);for(let i=0;i<900;i++){g.fillStyle=`rgba(${r()>.5?"90,60,30":"255,240,215"},${.06+r()*.1})`;g.fillRect(r()*W,r()*H,2+r()*22,1.5)}}
+  else{g.fillStyle="#FFD23F";g.fillRect(x,y,w,h);g.fillStyle="rgba(15,43,91,.08)";for(let i=0;i<W+H;i+=46){g.beginPath();g.moveTo(i,0);g.lineTo(i+20,0);g.lineTo(i+20-H,H);g.lineTo(i-H,H);g.closePath();g.fill()}}
+  g.restore();
+}
+function lines(g,arr,x,y,w,h,fam,ink,base,D){
+  const items=arr.filter(a=>a.t.trim()).map(a=>({t:a.t.trim(),s:base*K[a.s],c:a.c||ink,pill:a.pill}));
+  if(!items.length)return;
+  const lh=it=>it.s*(it.pill?1.62:1.34);
+  let tot=items.reduce((a,b)=>a+lh(b),0),k=tot>h?h/tot:1;
+  let yy=y+(h-tot*k)/2;
+  items.forEach(it=>{
+    const s=it.s*k,st={w:900,s,f:fam,fill:it.pill?D.pillInk:it.c};
+    if(it.pill){let sg=MK.segs(it.t,st);const tw0=MK.richW(g,sg),mw=w-s*1.2;if(tw0>mw)sg=MK.scale(sg,mw/tw0);const tw=Math.min(tw0,mw),ph=s*1.36,py=yy+(s*1.62-ph)/2;g.fillStyle=D.pill;MK.rr(g,x+w/2-tw/2-s*.6,py,tw+s*1.2,ph,ph/2);g.fill();MK.rich(g,sg,x+w/2,py+ph/2+s*.36,"center")}
+    else MK.line(g,it.t,x+w/2,yy+s*1.02,st,w,"center");
+    yy+=lh(it)*k;
+  });
+}
+function render(){
+  V=MK.vals(F);
+  const sh=SH[V.sh]||SH.h2v,d=V.ds,D=DS[d]||DS.basic,W=sh.W,H=sh.H,[wx,wy,ww,wh]=sh.win;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;un.width=W;un.height=H}
+  $("px").textContent=`${W}×${H}`;
+  ctx.clearRect(0,0,W,H);
+  const ft=V.ft.trim(),fh=ft&&V.sh!=="L"?(V.sh==="v"?84:104):0,isv=V.sh==="v";
+  paint(ctx,d,0,0,W,H,W,H);
+  if(d==="kraft"){ctx.save();ctx.setLineDash([22,14]);ctx.lineWidth=5;ctx.strokeStyle="rgba(255,255,255,.9)";ctx.strokeRect(14,14,W-28,H-28);ctx.restore()}
+  ctx.clearRect(wx,wy,ww,wh);
+  const ec=d==="basic"?"#28B8F0":d==="snow"?"#9ED5FA":d==="kraft"?"#FFF6E8":d==="nordic"?"#26364F":"#0F2B5B",eb=10;
+  ctx.fillStyle=ec;
+  if(V.sh==="L"){
+    ctx.fillRect(wx-eb,0,eb,wy+wh+eb);ctx.fillRect(wx-eb,wy+wh,ww+eb,eb);
+    const cols=[[V.lr,V.lrs,wx*.66],[V.ll,V.lls,wx*.3]];
+    cols.forEach(([t,s,cx])=>{t=t.trim();if(!t)return;let st={w:900,s:96*K[s],f:V.fu,fill:D.ink};st=MK.vfit(ctx,t,wh-80,st,24);st.s=Math.min(st.s,wx*.36);const h=MK.vh(ctx,t,st);MK.vdraw(ctx,t,cx,(wh-h)/2,st)});
+    const t=V.lb.trim();if(t){const s=64*K[V.lbs];MK.line(ctx,t,W/2+wx/2,wy+wh+(H-wy-wh)/2+s*.36,{w:900,s,f:V.fd,fill:D.ink},W-wx-80,"center")}
+  }else{
+    ctx.fillRect(0,wy-eb,W,eb);ctx.fillRect(0,wy+wh,W,eb);
+    const pad=70,bot=wy+wh+eb,tb=V.sh==="h2v"?84:V.sh==="sq"?76:60,bb=V.sh==="h2v"?70:V.sh==="sq"?62:52;
+    lines(ctx,[{t:V.u1,s:V.u1s},{t:V.u2,s:V.u2s,pill:true}],pad,isv?18:26,W-pad*2,wy-eb-(isv?26:52),V.fu,D.ink,tb,D);
+    if(fh){ctx.fillStyle=D.foot;ctx.fillRect(0,H-fh,W,fh);MK.line(ctx,ft,W/2,H-fh/2+15,{w:700,s:fh*.36,f:V.fd,fill:D.footInk},W-pad*2,"center")}
+    lines(ctx,[{t:V.d1,s:V.d1s},{t:V.d2,s:V.d2s,c:D.ink2},{t:V.d3,s:V.d3s,c:D.ink2},{t:V.d4,s:V.d4s,c:D.ink2}],pad,bot+(isv?8:24),W-pad*2,H-fh-bot-(isv?16:48),V.fd,D.ink,bb,D);
+  }
+  under();
+  MK.loadFonts(render);
+}
+
+/* 下に敷く絵（市松模様・サンプル・自分の動画） */
+let media=null,isVideo=false,raf=0,t0=performance.now();
+function mediaRect(){const sh=SH[V.sh]||SH.h2v;return V.sh==="v"?[0,0,sh.W,sh.H]:sh.win}
+function drawMedia(g,x,y,w,h){
+  const mw=isVideo?media.videoWidth:media.naturalWidth||media.width,mh=isVideo?media.videoHeight:media.naturalHeight||media.height;if(!mw||!mh)return;
+  const k=Math.max(w/mw,h/mh),dw=mw*k,dh=mh*k;g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.drawImage(media,x+(w-dw)/2,y+(h-dh)/2,dw,dh);g.restore();
+}
+function sample(g,x,y,w,h,t){
+  const gr=g.createLinearGradient(x,y,x+w,y+h);gr.addColorStop(0,"#9ED5FA");gr.addColorStop(1,"#3088C8");g.fillStyle=gr;g.fillRect(x,y,w,h);
+  for(let i=0;i<4;i++){g.fillStyle=`rgba(255,255,255,${.18+i*.05})`;g.beginPath();g.arc(x+w*(.2+.25*i)+Math.sin(t/900+i)*w*.06,y+h*(.35+.12*Math.cos(t/700+i)),Math.min(w,h)*(.12+.03*i),0,Math.PI*2);g.fill()}
+  MK.draw(g,"ここに動画が入ります",x+w/2,y+h/2+20,{w:900,s:Math.min(w,h)*.08,f:"goth",fill:"#0B2A4F"},"center");
+}
+function under(){
+  const [x,y,w,h]=mediaRect(),W=un.width,H=un.height;
+  uctx.clearRect(0,0,W,H);MK.checker(uctx,0,0,W,H,36);
+  if(media)drawMedia(uctx,x,y,w,h);else if($("smp").checked)sample(uctx,x,y,w,h,performance.now()-t0);
+}
+function tick(){under();if((media&&isVideo&&!media.paused)||(!media&&$("smp").checked))raf=requestAnimationFrame(tick);else raf=0}
+function kick(){if(!raf)raf=requestAnimationFrame(tick)}
+
+$("media").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;stopMedia();
+  const url=URL.createObjectURL(f);
+  if(f.type.startsWith("video")){const v=document.createElement("video");v.playsInline=true;v.muted=true;v.loop=true;v.preload="auto";v.src=url;v.onloadeddata=()=>{media=v;isVideo=true;$("play").disabled=false;$("unload").disabled=false;$("rec").disabled=false;v.play().then(()=>{$("play").textContent="一時停止";kick()}).catch(()=>{under()});under()};v.onerror=()=>MK.toast("この動画は読み込めませんでした（MP4などでお試しください）")}
+  else{const im=new Image();im.onload=()=>{media=im;isVideo=false;$("unload").disabled=false;$("play").disabled=true;$("rec").disabled=true;under()};im.src=url}
+});
+function stopMedia(){if(media&&isVideo){media.pause();media.removeAttribute("src");media.load()}media=null;isVideo=false;$("play").disabled=true;$("unload").disabled=true;$("rec").disabled=true;$("play").textContent="再生"}
+$("unload").addEventListener("click",()=>{stopMedia();$("media").value="";under();kick()});
+$("play").addEventListener("click",()=>{if(!media||!isVideo)return;if(media.paused){media.play();$("play").textContent="一時停止";kick()}else{media.pause();$("play").textContent="再生"}});
+$("smp").addEventListener("change",()=>{under();kick()});
+
+/* 動画として書き出す */
+let recording=false,lastVid=null;
+$("recSave").addEventListener("click",()=>{if(lastVid)MK.saveBlob(lastVid.blob,lastVid.name)});
+$("rec").addEventListener("click",async()=>{
+  if(recording||!media||!isVideo)return;
+  const rc=document.createElement("canvas"),W=cv.width,H=cv.height,k=W>H?1280/W:720/W;rc.width=Math.round(W*k);rc.height=Math.round(H*k);const rg=rc.getContext("2d");
+  if(!window.MediaRecorder||!rc.captureStream){$("recMsg").textContent="このブラウザは動画の書き出しに対応していません。パソコン版Chromeでお試しください。PNGを保存して動画アプリで重ねることもできます。";return}
+  let actx=null,dest=null;
+  try{const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();const src=actx.createMediaElementSource(media);dest=actx.createMediaStreamDestination();src.connect(dest);src.connect(actx.destination);if(actx.state==="suspended")await actx.resume()}catch(e){dest=null}
+  const stream=rc.captureStream(30);if(dest&&dest.stream.getAudioTracks()[0])stream.addTrack(dest.stream.getAudioTracks()[0]);
+  const mime=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t))||"";
+  const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6e6}:undefined),chunks=[];
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recording=true;$("rec").disabled=true;$("rec").textContent="書き出し中…";
+  media.pause();media.loop=false;media.muted=false;media.currentTime=0;await new Promise(r=>media.addEventListener("seeked",r,{once:true}));
+  const [x,y,w,h]=mediaRect();
+  const draw=()=>{rg.clearRect(0,0,rc.width,rc.height);rg.fillStyle="#000";rg.fillRect(0,0,rc.width,rc.height);rg.save();rg.scale(k,k);drawMedia(rg,x,y,w,h);rg.drawImage(cv,0,0);rg.restore();$("prog").style.width=(media.currentTime/(media.duration||1)*100).toFixed(1)+"%";if(recording)requestAnimationFrame(draw)};
+  rec.onstop=()=>{
+    recording=false;media.loop=true;media.muted=true;$("rec").disabled=false;$("rec").textContent="動画に重ねて書き出す（ベータ）";
+    const type=rec.mimeType||mime||"video/webm",ext=type.includes("mp4")?"mp4":"webm",blob=new Blob(chunks,{type});
+    $("recMsg").textContent=ext==="webm"?"できあがりました（WebM形式）。スマホで使う時はMP4への変換が必要なことがあります。":"できあがりました。";
+    lastVid={blob,name:MK.fname(`frame_${(V.d1||V.ll||"video").trim()}`,ext)};$("recSave").hidden=false;$("recSave").textContent=`書き出した動画を保存（${ext.toUpperCase()}）`;
+  };
+  media.onended=()=>setTimeout(()=>rec.state!=="inactive"&&rec.stop(),200);
+  rec.start(500);draw();$("recMsg").textContent="書き出し中です。終わるまでこのページを開いたままにしてください。";
+  await media.play();kick();
+});
+
+function show(){V=MK.vals(F);F.querySelectorAll("[data-sh]").forEach(el=>{el.hidden=!el.dataset.sh.split(" ").includes(V.sh)});$("shHint").textContent=(SH[V.sh]||SH.h2v).hint}
+const save=MK.later(()=>store.set(MK.vals(F)));
+const redo=MK.later(()=>{show();render();save()});
+F.addEventListener("input",e=>{if(e.target.type!=="file")redo()});
+F.addEventListener("change",e=>{if(e.target.tagName==="SELECT")redo()});
+MK.onSeg(F,()=>redo());
+const doSave=()=>MK.savePNG(cv,MK.fname(`frame_${V.sh}_${cv.width}x${cv.height}`,"png"));
+$("save").addEventListener("click",doSave);$("save2").addEventListener("click",doSave);
+show();render();kick();
+}
+</script>
+</body>
+</html>
