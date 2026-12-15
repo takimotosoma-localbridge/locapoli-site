@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>バナー・サムネメーカー｜ろかぽり</title>
+<meta name="claude:search" content="議員・候補者向けのバナーとサムネイルを作る画像メーカー。街頭演説会の告知、本日の活動予定、イベント告知、YouTubeサムネ、QRコード入りのSNS告知の5つの型から選び、配置・背景の柄・配色・書体・サイズを変えて、弁士の写真や名前、日時と場所を入れるとその場で画像ができる。ブラウザだけで動き、PNGで保存できる。">
+<meta name="description" content="街頭演説会の告知、YouTubeのサムネ、QRコード入りのSNS告知を、ブラウザだけで作れる無料のバナーメーカーです。">
+<link rel="canonical" href="https://locapoli.jp/kokumin/thumbnail/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ろかぽり">
+<meta property="og:title" content="バナー・サムネメーカー｜ろかぽり">
+<meta property="og:description" content="街頭演説会の告知、YouTubeのサムネ、QRコード入りのSNS告知を、ブラウザだけで作れる無料のバナーメーカーです。">
+<meta property="og:url" content="https://locapoli.jp/kokumin/thumbnail/">
+<meta property="og:image" content="https://locapoli.jp/assets/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&family=Zen+Old+Mincho:wght@700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/maker.css">
+</head>
+<body>
+
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html">Xまとめ</a>
+    <a href="../index.html#tools" aria-current="page">ツール</a>
+    <a class="cta" href="../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<section class="ph tph">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">ろかぽり</a> ／ <a href="../index.html">国民民主党エリア</a> ／ バナー・サムネメーカー</p>
+    <h1>バナー・サムネメーカー</h1>
+    <p class="lead">街頭演説会の告知から、YouTubeのサムネ、QRコード入りのSNS告知まで。日付・時間・場所・名前は、入れたとおりの文字で組みます。写真やロゴは端末の中だけで使い、どこにも送りません。</p>
+    <nav class="tnav" aria-label="ツール一覧">
+      <a href="index.html" aria-current="page">バナー・サムネ</a>
+      <a href="../frame/index.html">動画フレーム</a>
+      <a href="../video/index.html">ショート動画編集</a>
+      <a href="../ballot/index.html">投票用紙の書き方</a>
+      <a href="../day/index.html">1日の街頭予定</a>
+      <a href="../week/index.html">週間予定表</a>
+      <a href="../tamegaki/index.html">為書き</a>
+      <a href="../neta/index.html">動画ネタおみくじ</a>
+    </nav>
+  </div>
+</section>
+
+<section class="tool">
+  <div class="wrap lay">
+    <div class="form" id="F">
+
+      <div class="card">
+        <h2><span class="n">1</span>型をえらぶ</h2>
+        <div class="seg box" data-k="type" id="type"></div>
+        <p class="sub" id="hint"></p>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">2</span>デザインをえらぶ</h2>
+        <div class="seg box" data-k="pre" id="pre"></div>
+        <div><span class="fl">サイズ</span><div class="seg" data-k="size" id="size"></div></div>
+        <details class="more">
+          <summary>配置・背景・配色・書体を変える</summary>
+          <div>
+            <div><span class="fl">配置</span><div class="seg box" data-k="lay" id="lay"></div><p class="sub">配置DとEは、縦長のサイズ（4:5・3:4・9:16・A4）で使えます。</p></div>
+            <div><span class="fl">背景（柄14種・柄なし3種）</span><div class="seg" data-k="bg" id="bg"></div></div>
+            <div><span class="fl">配色</span><div class="sw" data-k="pal" id="pal"></div><p class="sub" id="palName"></p></div>
+            <div><span class="fl">書体</span><div class="seg" data-k="font" id="font"></div></div>
+            <div><span class="fl">党名・会の名前の見せ方</span><div class="seg" data-k="tag" id="tag"></div></div>
+            <div><span class="fl">題の見せ方</span><div class="seg" data-k="ts" id="ts"></div></div>
+            <label class="chk"><input type="checkbox" data-k="credit" checked>画像の隅に「ろかぽりでつくりました」と小さく入れる</label>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">3</span>中身を入れる</h2>
+        <p class="sub" style="margin:-6px 0 0">入れるとすぐ見本が変わります。長い文字は枠に合わせて縮みます。</p>
+        <div class="fi"><label for="party">党名・会の名前</label><input id="party" data-k="party" value="国民民主党"><p class="sub">空にすると札を出しません。</p></div>
+        <div class="fi"><label for="title">題（改行できます）</label><textarea id="title" data-k="title" rows="2">街頭演説会</textarea>
+          <div class="row" id="sug" style="margin-top:8px"></div></div>
+        <div class="fi" data-for="event yt sns"><label for="lead">ひとこと（改行できます）</label><textarea id="lead" data-k="lead" rows="2">参加無料・申し込み不要</textarea></div>
+        <div class="f2" data-for="gaito today event"><div class="fi"><label for="date">日付</label><input type="date" id="date" data-k="date"></div><div class="fi"><label for="dfree">日付を自由に書く（任意）</label><input id="dfree" data-k="dfree" placeholder="例：毎週土曜"></div></div>
+        <div class="f2" data-for="gaito event"><div class="fi"><label for="t1">開始</label><input type="time" id="t1" data-k="t1" value="17:00"></div><div class="fi"><label for="t2">終了（任意）</label><input type="time" id="t2" data-k="t2" value="18:00"></div></div>
+        <div class="fi" data-for="today"><label for="list">予定（1行に「時間 場所」）</label><textarea id="list" data-k="list" rows="4">7:00 ○○駅 北口
+12:00 ○○商店街
+17:30 ○○駅 南口</textarea></div>
+        <div class="fi" data-for="gaito event today"><label for="place">場所（下の帯）</label><input id="place" data-k="place" value="○○駅 北口ロータリー"></div>
+        <div class="f2" data-for="sns"><div class="fi"><label for="handle">アカウント名</label><input id="handle" data-k="handle" value="@locapoli"></div><div class="fi"><label for="url">QRコードにするURL</label><input id="url" data-k="url" inputmode="url" value="https://x.com/"></div></div>
+        <div class="pic">
+          <h3>弁士1</h3>
+          <div class="f2"><div class="fi"><label for="s1n">名前</label><input id="s1n" data-k="s1n" value="ろかぽり 太郎"></div><div class="fi"><label for="s1r">肩書き（2行まで）</label><textarea id="s1r" data-k="s1r" rows="2" style="min-height:46px">〇〇市議会議員</textarea></div></div>
+        </div>
+        <div class="pic" data-lay="A">
+          <h3>弁士2</h3>
+          <div class="f2"><div class="fi"><label for="s2n">名前</label><input id="s2n" data-k="s2n" value="ろかぽり 花子"></div><div class="fi"><label for="s2r">肩書き（2行まで）</label><textarea id="s2r" data-k="s2r" rows="2" style="min-height:46px">〇〇県議会議員</textarea></div></div>
+        </div>
+        <details class="more">
+          <summary>吹き出し・だるま（任意）</summary>
+          <div>
+            <div class="f2"><div class="fi"><label for="b1">吹き出し1</label><input id="b1" data-k="b1" placeholder="例：ぜひお越しください！"></div><div class="fi"><label for="b2">吹き出し2</label><input id="b2" data-k="b2" placeholder="例：質問もどうぞ"></div></div>
+            <div><span class="fl">ろかぽりのだるま</span><div class="seg" data-k="dp" id="dp"></div></div>
+            <div class="f2"><div><span class="fl">置き場</span><div class="seg" data-k="dpos" id="dpos"></div></div><div><span class="fl">大きさ</span><div class="seg" data-k="dsz" id="dsz"></div></div></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">4</span>写真・ロゴ</h2>
+        <div><span class="fl">写真の見せ方</span><div class="seg" data-k="ps" id="ps"></div><p class="sub">「切り抜き写真」は、背景を消した写真（透過PNG）をそのまま重ねます。iPhoneなら写真アプリで人物を長押し→「共有」→「画像を保存」で作れます。</p></div>
+        <div><span class="fl">写真の幅</span><div class="seg" data-k="pw" id="pw"></div></div>
+        <div class="pic">
+          <label class="fl" for="f1">弁士1の写真</label><input type="file" id="f1" accept="image/*">
+          <div class="row"><span class="fl">大きさ</span><input type="range" id="z1" min="100" max="300" value="100" aria-label="弁士1の写真の大きさ"><button class="btn t" type="button" id="r1">位置を戻す</button><button class="btn t" type="button" id="c1">外す</button></div>
+        </div>
+        <div class="pic" data-lay="A">
+          <label class="fl" for="f2">弁士2の写真</label><input type="file" id="f2" accept="image/*">
+          <div class="row"><span class="fl">大きさ</span><input type="range" id="z2" min="100" max="300" value="100" aria-label="弁士2の写真の大きさ"><button class="btn t" type="button" id="r2">位置を戻す</button><button class="btn t" type="button" id="c2">外す</button></div>
+        </div>
+        <p class="sub" style="margin:0">写真が無いときは人影で描きます。写真はプレビューの上でドラッグすると動き、ホイールや2本指で大きさを変えられます。</p>
+        <div class="pic">
+          <label class="fl" for="fl">ロゴ（党・後援会などのお持ちのロゴ画像）</label><input type="file" id="fl" accept="image/*">
+          <div><span class="fl">置き場</span><div class="seg" data-k="lpos" id="lpos"></div></div>
+          <div class="row"><div class="seg" data-k="lsz" id="lsz"></div><label class="chk" style="margin-left:6px"><input type="checkbox" data-k="lbase" checked>白い台を敷く</label><button class="btn t" type="button" id="cl">外す</button></div>
+          <p class="sub" style="margin:0">ロゴは使ってよいものだけを入れてください（色や形を変えずにそのまま入ります）。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">5</span>保存する</h2>
+        <div class="row"><button class="btn p" type="button" id="save2">PNGを保存</button></div>
+        <div class="row">
+          <button class="btn t" type="button" id="exp">設定をファイルに保存</button>
+          <label class="btn t" for="imp" style="margin:0">設定を読み込む</label><input type="file" id="imp" accept=".json,application/json" hidden>
+          <button class="btn t" type="button" id="rst">初期値に戻す</button>
+        </div>
+        <p class="sub" style="margin:0">入力した文字はこの端末のブラウザに自動で残ります（写真は残りません）。写真ごと残したい時は「設定をファイルに保存」を使ってください。</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="cvw"><canvas id="cv" class="main" width="1920" height="1080" aria-label="バナーのプレビュー"></canvas><canvas id="ov" class="ov" width="1920" height="1080" aria-hidden="true"></canvas></div>
+      <div class="acts"><button class="btn p" type="button" id="save">PNGを保存</button><label class="chk"><input type="checkbox" id="guide">切れる範囲を見る</label></div>
+      <p class="msg" id="msg"></p>
+    </div>
+  </div>
+</section>
+
+<footer class="gf"><div class="wrap">
+  <div>
+    <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+    <p>チラシやポスター、本格的な動画はろかぽりの制作チームがお手伝いします。</p>
+  </div>
+  <div><b>ツール</b><a href="index.html">バナー・サムネメーカー</a><a href="../frame/index.html">動画フレームメーカー</a><a href="../video/index.html">ショート動画 自動編集</a><a href="../ballot/index.html">投票用紙の書き方メーカー</a><a href="../day/index.html">1日の街頭予定メーカー</a><a href="../week/index.html">週間活動予定表メーカー</a><a href="../tamegaki/index.html">為書きメーカー</a><a href="../neta/index.html">動画ネタおみくじ</a></div>
+  <div><b>ろかぽり</b><a href="../../index.html">トップ</a><a href="../index.html">国民民主党エリア</a><a href="../x/index.html">議員・予定候補者 Xまとめ</a><a href="../../index.html#entry">制作を相談する</a></div>
+  <p class="copy"><a href="../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="../../assets/vendor/qrcode.js"></script>
+<script src="../../assets/maker.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),F=$("F"),cv=$("cv"),ctx=cv.getContext("2d"),ov=$("ov"),octx=ov.getContext("2d");
+const TY={
+  gaito:{n:"街頭演説会",s:"日時・場所・弁士",title:"街頭演説会",hint:"おすすめは横長16:9か正方形。弁士2人なら配置A、1人なら配置Bが見やすいです。",lay:"A"},
+  today:{n:"本日の活動予定",s:"時間と場所を並べる",title:"本日の活動予定",hint:"1日の予定をもっと細かく載せるなら「1日の街頭予定」もどうぞ。",lay:"B"},
+  event:{n:"イベント告知",s:"タウンミーティングなど",title:"タウンミーティング",lead:"参加無料・申し込み不要",hint:"ひとことに「参加無料」などを入れると伝わりやすくなります。",lay:"B"},
+  yt:{n:"YouTubeサムネ",s:"大きな題と写真",title:"子育て支援、\nここが変わる！",lead:"9月議会で質問しました",hint:"YouTube（1280×720）がおすすめ。題は2行くらいが読みやすいです。",lay:"B",size:"1280x720",ts:"marker"},
+  sns:{n:"SNSの告知",s:"QRコード入り",title:"Xはじめました",lead:"活動のようすを毎日発信しています",hint:"QRコードは読み取りやすい大きさで入ります。チラシにも使えます。",lay:"B"}
+};
+const SUG=["街頭演説会","街頭活動","駅立ち","タウンミーティング","国政報告会","市政報告会","県政報告会","ポスティング大会","政策説明会","ミニ集会"];
+const PRE=[["p1","ろかぽりブルー","ウェーブ",{bg:"wave",pal:"blue",tag:"tagY",ts:"shadow",font:"goth"}],["p2","青空と黄色","流線",{bg:"flow",pal:"sky",tag:"tagN",ts:"edge",font:"goth"}],["p3","紺とオレンジ","斜めライン",{bg:"diag",pal:"navy",tag:"tagY",ts:"band",font:"goth"}],["p4","すっきり白","ドット",{bg:"dots",pal:"clean",tag:"round",ts:"marker",font:"maru"}]];
+MK.opts($("type"),Object.entries(TY).map(([k,v])=>[k,v.n,v.s]),"gaito");
+MK.opts($("pre"),PRE.map(p=>[p[0],"おすすめ"+p[0].slice(1)+"："+p[1],p[2]]),"p1");
+MK.opts($("size"),[["1920x1080","16:9"],["1280x720","YouTube"],["1080x1080","正方形"],["1080x1350","縦 4:5"],["1080x1440","縦 3:4"],["1080x1920","縦長 9:16"],["2480x3508","A4 縦"]],"1920x1080");
+MK.opts($("lay"),[["A","配置A","弁士2人（左右に写真）"],["B","配置B","弁士1人（写真を大きく）"],["C","配置C","写真なし（文字を大きく）"],["D","配置D","写真を大きく上に"],["E","配置E","縦書きの題"]],"A");
+MK.opts($("bg"),MK.BG.map(b=>[b[0],b[1]]),"wave");
+$("pal").innerHTML=Object.entries(MK.PAL).map(([k,p])=>`<button type="button" data-v="${k}" aria-pressed="${k==="blue"}" aria-label="${p.name}" title="${p.name}" style="background:linear-gradient(135deg,${p.bg} 50%,${p.ac} 50%)"></button>`).join("");
+MK.opts($("font"),[["goth","ゴシック太"],["maru","丸ゴシック"],["min","明朝"]],"goth");
+MK.opts($("tag"),[["tagY","札（強調色）"],["tagN","札（濃い色）"],["round","白い丸札"],["band","上の帯"],["under","字だけ・下線"],["none","出さない"]],"tagY");
+MK.opts($("ts"),[["shadow","強調色の影"],["edge","白フチ＋下線"],["marker","マーカー"],["band","斜めの帯に白抜き"],["two","2色に塗り分け"]],"shadow");
+MK.opts($("dp"),[["none","なし"],["kata","片目（願かけ）"],["ryo","両目（にっこり）"]],"none");
+MK.opts($("dpos"),[["rb","右下"],["lb","左下"],["rt","右上"],["lt","左上"]],"rb");
+MK.opts($("dsz"),[["s","小"],["m","中"],["l","大"]],"m");
+MK.opts($("ps"),[["fade","下を溶かす"],["round","角丸"],["circle","丸"],["cut","切り抜き写真"]],"fade");
+MK.opts($("pw"),[["1","標準"],["2","広め"],["3","さらに広め"]],"1");
+MK.opts($("lpos"),[["rt","右上"],["lt","左上"],["band","下の帯の右端"]],"rt");
+MK.opts($("lsz"),[["s","小"],["m","中"],["l","大"]],"m");
+$("sug").innerHTML=SUG.map(s=>`<button class="btn t" type="button" data-s="${s}">${s}</button>`).join("");
+{const d=MK.today();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));$("date").value=MK.iso(d)}
+
+const S={s1:MK.slot(),s2:MK.slot(),logo:MK.slot()};
+const DEF=MK.vals(F),store=MK.store("locapoli-banner-v1");
+let V=DEF,touchedLay=false;
+MK.fill(F,store.get());
+
+function show(){
+  V=MK.vals(F);
+  F.querySelectorAll("[data-for]").forEach(el=>{el.hidden=!el.dataset.for.split(" ").includes(V.type)});
+  F.querySelectorAll("[data-lay]").forEach(el=>{el.hidden=V.lay!=="A"});
+  const [W,H]=V.size.split("x").map(Number),port=W/H<.9;
+  $("lay").querySelectorAll("button").forEach(b=>{b.disabled=!port&&(b.dataset.v==="D"||b.dataset.v==="E")});
+  $("hint").textContent=TY[V.type].hint;
+  $("palName").textContent="いまの配色："+(MK.PAL[V.pal]||MK.PAL.blue).name;
+}
+
+function render(){
+  V=MK.vals(F);
+  const [W,H]=V.size.split("x").map(Number);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;ov.width=W;ov.height=H}
+  const P=MK.PAL[V.pal]||MK.PAL.blue,u=Math.min(W,H)/100,ar=W/H,land=ar>=1.25,port=ar<.9;
+  let lay=V.lay;if((lay==="D"||lay==="E")&&!port)lay="B";
+  const type=V.type,fam=V.font,bgk=V.bg,clear=bgk==="clear";
+  const lightBg=bgk==="white"||(!clear&&MK.light(P.bg));
+  const ink=bgk==="white"?P.dark:P.ink;
+  const edge=clear?"rgba(11,14,20,.55)":null;
+  ctx.clearRect(0,0,W,H);
+  MK.bg(ctx,bgk,0,0,W,H,P);
+  const m=5*u,party=V.party.trim(),tag=party&&V.tag!=="none"?V.tag:"";
+  const place=["gaito","event","today"].includes(type)?V.place.trim():"";
+  const bh=place?(land?12:port?8.5:10)*u:0,cH=H-bh;
+  const top=tag==="band"?8*u+m*.6:tag?m+9*u:m;
+  const pwk=[1,1.14,1.28][(+V.pw||1)-1];
+  let PR=[],TR,al="center",VT=null;
+  if(lay==="A"){
+    if(land){const pw=W*.27*pwk,ph=cH*.86;PR=[{x:0,y:cH-ph,w:pw,h:ph},{x:W-pw,y:cH-ph,w:pw,h:ph}];TR={x:pw+u*2,y:top,w:W-pw*2-u*4,h:cH-top-m*.7}}
+    else{const th=cH*(port?.46:.44),pw=Math.min((W-u)/2,(W-2*m)/2*pwk);TR={x:m,y:top,w:W-2*m,h:th-top-u};PR=[{x:W/2-u*.5-pw,y:th,w:pw,h:cH-th},{x:W/2+u*.5,y:th,w:pw,h:cH-th}]}
+  }else if(lay==="B"){
+    if(!port){const pw=Math.min(W*.62,W*(land?.4:.46)*pwk),py=land?0:cH*.08;PR=[{x:W-pw,y:py,w:pw,h:cH-py}];TR={x:m,y:top,w:W-pw-m-u*2,h:cH-top-m*.7};al="left"}
+    else{const ph=Math.min(cH*.62,cH*.48*pwk);PR=[{x:0,y:cH-ph,w:W,h:ph}];TR={x:m,y:top,w:W-2*m,h:cH-ph-top-u}}
+  }else if(lay==="C"){TR={x:m,y:top,w:W-2*m,h:cH-top-m}}
+  else if(lay==="D"){const ph=Math.min(cH*.62,cH*.5*pwk);PR=[{x:0,y:0,w:W,h:ph}];TR={x:m,y:ph+u*2,w:W-2*m,h:cH-ph-u*2-m}}
+  else{const cw=W*.3;VT={x:W-cw-m*.6,y:top,w:cw,h:cH-top-m*.8};PR=[{x:0,y:cH*.42,w:W-cw-m*.4,h:cH*.58}];TR={x:m,y:top,w:W-cw-m*2.2,h:cH*.42-top-u};al="left"}
+
+  /* 写真 */
+  const slots=[S.s1,S.s2];S.s1.r=S.s2.r=null;
+  PR.forEach((r,i)=>photo(slots[i],r,i,P,lay,land,port,u,lightBg));
+  PR.forEach((r,i)=>plate(r,i,P,u,land,fam));
+
+  /* 文字の並び */
+  const T0=(land?11:port?10.5:10)*u;
+  let k=1,it=[];
+  for(let n=0;n<8;n++){it=items(k,T0,TR,P,ink,edge,u,fam,lay,lightBg,clear);const tot=it.reduce((a,b)=>a+b.h,0);if(n===0&&tot<TR.h*.5){k=Math.min(1.45,TR.h*.6/tot);continue}if(tot<=TR.h||k<.4)break;k*=Math.max(.6,TR.h/tot)*.98}
+  const tot=it.reduce((a,b)=>a+b.h,0);let y=TR.y+Math.max(0,(TR.h-tot)/2);
+  const ax=al==="center"?TR.x+TR.w/2:TR.x;
+  it.forEach(o=>{o.d(ax,y,al);y+=o.h});
+  if(VT)vtitle(VT,P,ink,edge,u,fam,lightBg);
+
+  /* 下の帯（場所） */
+  const lg=S.logo.img?logoBox(W,H,u,m,bh,top):null;
+  if(place){
+    ctx.fillStyle=P.band;ctx.fillRect(0,cH,W,bh);
+    const cs={w:900,s:bh*.3,f:fam},lab="場所",lw=MK.tw(ctx,cs,lab)+bh*.5,ch=bh*.5;
+    const chipBg=P.ac===P.band||MK.light(P.band)?"#FFFFFF":P.ac,chipInk=chipBg==="#FFFFFF"?P.band:P.tagInk;
+    ctx.fillStyle=chipBg;MK.rr(ctx,m,cH+(bh-ch)/2,lw,ch,ch*.22);ctx.fill();
+    MK.draw(ctx,lab,m+lw/2,cH+bh/2+cs.s*.36,{...cs,fill:chipInk},"center");
+    const room=W-m*2-lw-u*2-(lg&&V.lpos==="band"?lg.w+u*2:0)-(V.credit&&!(lg&&V.lpos==="band")?u*23:0);
+    MK.line(ctx,place,m+lw+u*2,cH+bh/2+bh*.16,{w:900,s:bh*.44,f:fam,fill:P.bandInk},room);
+  }
+
+  /* 党名の札 */
+  if(tag){
+    let tx=m;if(lg&&V.lpos==="lt")tx=lg.x+lg.w+u*2;
+    const ts={w:900,s:4.4*u,f:fam};
+    if(tag==="band"){
+      ctx.fillStyle=P.band;ctx.fillRect(0,0,W,8*u);
+      const b2=MK.fitW(ctx,party,W-m*2-(lg&&V.lpos!=="band"?lg.w+u*2:0),{...ts,fill:P.bandInk},u*2);
+      MK.draw(ctx,party,W/2,4*u+b2.s*.36,b2,"center");
+    }else{
+      const maxW=(lg&&V.lpos==="rt"?lg.x-u*2:W-m)-tx;
+      const t2=MK.fitW(ctx,party,maxW-u*4,ts,u*2),tw=MK.tw(ctx,t2,party),hh=t2.s*1.6,y0=m*.85;
+      if(tag==="under"){MK.draw(ctx,party,tx,y0+t2.s*1.05,{...t2,fill:ink,stroke:edge},"left");ctx.fillStyle=P.ac===ink?P.bg2:P.ac;ctx.fillRect(tx,y0+t2.s*1.3,tw,u*.7)}
+      else{
+        const fill=tag==="tagY"?P.tag:tag==="tagN"?(P.dark===P.bg?P.band:P.dark):"#FFFFFF";
+        const tink=tag==="tagY"?P.tagInk:tag==="tagN"?(P.ac===fill?"#FFFFFF":P.ac):P.dark;
+        ctx.save();if(!lightBg){ctx.shadowColor="rgba(0,0,0,.18)";ctx.shadowBlur=u}
+        ctx.fillStyle=fill;MK.rr(ctx,tx,y0,tw+u*4,hh,tag==="round"?hh/2:u*.8);ctx.fill();ctx.restore();
+        if(tag==="round"){ctx.lineWidth=u*.5;ctx.strokeStyle=P.dark;MK.rr(ctx,tx,y0,tw+u*4,hh,hh/2);ctx.stroke()}
+        MK.draw(ctx,party,tx+u*2,y0+hh/2+t2.s*.36,{...t2,fill:tink},"left");
+      }
+    }
+  }
+
+  /* ロゴ */
+  if(lg){
+    if(V.lbase){ctx.save();ctx.shadowColor="rgba(0,0,0,.15)";ctx.shadowBlur=u;ctx.fillStyle="#FFFFFF";MK.rr(ctx,lg.x-u*.8,lg.y-u*.8,lg.w+u*1.6,lg.h+u*1.6,u);ctx.fill();ctx.restore()}
+    ctx.drawImage(S.logo.img,lg.x,lg.y,lg.w,lg.h);
+  }
+
+  /* 吹き出し */
+  const bs={w:900,s:3.3*u,f:fam};
+  [V.b1,V.b2].forEach((t,i)=>{
+    t=(t||"").trim();if(!t)return;
+    const r=PR[i]||PR[0];
+    if(r){const mw=Math.min(r.w*.86,40*u);MK.bubble(ctx,t,r.x+r.w*.07,Math.max(r.y+u*2.2,top+u)+(PR[i]?0:i*9*u),mw,bs,"down","#FFFFFF",P.dark)}
+    else MK.bubble(ctx,t,W-m-44*u,top+u+i*10*u,44*u,bs,"left","#FFFFFF",P.dark);
+  });
+
+  /* だるま */
+  if(V.dp!=="none"){
+    const dh={s:12,m:17,l:23}[V.dsz]*u,ps=V.dpos;
+    const dx=ps[0]==="r"?W-m-dh*.5:m+dh*.5,by=ps[1]==="b"?cH-u*1.2:top+dh;
+    MK.daruma(ctx,dx,by,dh,V.dp,V.pal==="red"?"#2068B0":"#D7263D");
+  }
+
+  /* クレジット */
+  if(V.credit){
+    const cs={w:700,s:Math.max(14,1.9*u),f:"goth"},txt="ろかぽりでつくりました";
+    if(place&&!(lg&&V.lpos==="band"))MK.draw(ctx,txt,W-m*.7,cH+bh/2+cs.s*.36,{...cs,fill:MK.rgba(MK.light(P.band)?"#0B0E14":"#FFFFFF",.75)},"right");
+    else MK.draw(ctx,txt,m*.5,H-m*.4,{...cs,fill:clear?"rgba(11,14,20,.6)":MK.rgba(lightBg?P.dark:"#FFFFFF",.7)},"left");
+  }
+  guide(W,H,u);
+  MK.touch&&MK.touch();
+  MK.loadFonts(render);
+}
+
+function photo(sl,r,i,P,lay,land,port,u,lightBg){
+  const ps=V.ps;
+  if(!sl.img){
+    const col=lightBg?MK.rgba(P.bg2,.95):"rgba(255,255,255,.36)";
+    if(ps==="circle"){const R=Math.min(r.w,r.h*.9)/2*.9,cx=r.x+r.w/2,cy=r.y+R+u;ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=lightBg?MK.rgba(P.bg2,.5):"rgba(255,255,255,.14)";ctx.fill();ctx.clip();MK.silhouette(ctx,cx-R,cy-R*.75,R*2,R*1.75,col);ctx.restore()}
+    else MK.silhouette(ctx,r.x+r.w*.08,r.y+r.h*.04,r.w*.84,r.h*.74,col);
+    sl.r=r;return;
+  }
+  if(ps==="fade"){
+    const f=lay==="A"?(land?(i?{b:.25,l:.18}:{b:.25,r:.18}):{t:.16,l:.1,r:.1,b:0}):lay==="B"?(port?{t:.22,b:0}:{b:.22,l:.22}):lay==="D"?{b:.3}:{t:.2,r:.15,b:0};
+    MK.photoFade(ctx,sl,r.x,r.y,r.w,r.h,f);
+  }
+  else if(ps==="cut")MK.photo(ctx,sl,r.x,r.y,r.w,r.h,{mode:"fit"});
+  else if(ps==="round"){const x=r.x+u*1.2,y=r.y+u*1.2,w=r.w-u*2.4,h=r.h-u*2.4;ctx.save();ctx.shadowColor="rgba(0,0,0,.22)";ctx.shadowBlur=u*1.6;ctx.fillStyle="#FFFFFF";MK.rr(ctx,x-u*.6,y-u*.6,w+u*1.2,h+u*1.2,u*2.4);ctx.fill();ctx.restore();ctx.save();MK.rr(ctx,x,y,w,h,u*2);ctx.clip();MK.photo(ctx,sl,x,y,w,h);ctx.restore();sl.r=r}
+  else{const R=Math.min(r.w,r.h*.9)/2*.9,cx=r.x+r.w/2,cy=r.y+R+u;ctx.save();ctx.beginPath();ctx.arc(cx,cy,R+u*.8,0,Math.PI*2);ctx.fillStyle="#FFFFFF";ctx.fill();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.clip();MK.photo(ctx,sl,cx-R,cy-R,R*2,R*2);ctx.restore();sl.r=r}
+}
+function plate(r,i,P,u,land,fam){
+  const nm=(i?V.s2n:V.s1n).trim(),rl=(i?V.s2r:V.s1r).trim();
+  if(!nm&&!rl)return;
+  const pw=Math.min(r.w*.9,46*u),x=r.x+r.w/2;
+  const ns=MK.fitW(ctx,nm,pw-u*3,{w:900,s:(land?6.4:5.6)*u,f:fam,fill:P.plateInk},u*2);
+  const rls=rl?rl.split("\n").slice(0,2):[];
+  let rs={w:700,s:2.6*u,f:fam,fill:P.plateInk};
+  rs={...rs,s:Math.min(rs.s,...rls.map(l=>MK.fitW(ctx,l,pw-u*3,rs,u*1.2).s))};
+  const h=u*1.4+rls.length*rs.s*1.32+(nm?ns.s*1.16:0)+u*1.1,y=r.y+r.h-h-u*1.6;
+  ctx.save();ctx.shadowColor="rgba(0,0,0,.22)";ctx.shadowBlur=u*1.2;ctx.fillStyle=P.plate;MK.rr(ctx,x-pw/2,y,pw,h,u*1.4);ctx.fill();ctx.restore();
+  let yy=y+u*1.4;rls.forEach(l=>{MK.draw(ctx,l,x,yy,rs,"center","top");yy+=rs.s*1.32});
+  if(nm)MK.draw(ctx,nm,x,yy,ns,"center","top");
+}
+function items(k,T0,TR,P,ink,edge,u,fam,lay,lightBg,clear){
+  const T=T0*k,out=[],type=V.type,W=TR.w;
+  if(lay!=="E"){
+    const lines=V.title.split("\n").map(s=>s.trim()).filter(Boolean);
+    if(lines.length){
+      const ts=V.ts,lh=ts==="band"?1.42:1.17,mw=W-(ts==="band"||ts==="marker"?T*.6:0);
+      const st=lines.map(l=>MK.fitW(ctx,l,mw,{w:900,s:T*(lines.length>2?.8:1),f:fam},T*.3));
+      const h=st.reduce((a,s)=>a+s.s*lh,0)+(ts==="edge"?u*2.2:0)+T*.12;
+      out.push({h,d:(x,y,al)=>{let yy=y;const ws=[];lines.forEach((l,i)=>{ws.push(tline(l,i,x,yy,st[i],al,P,ink,edge,u,lightBg,clear));yy+=st[i].s*lh});
+        if(ts==="edge"){const w=Math.min(Math.max(...ws)*.7,W);ctx.fillStyle=P.ac===ink?P.bg2:P.ac;ctx.fillRect(al==="center"?x-w/2:x,yy+u*.4,w,u*1.1)}}});
+    }
+  }
+  const lead=V.lead.trim();
+  if(lead&&["event","yt","sns"].includes(type)){
+    const fb=MK.fitBox(ctx,lead,W,T*1.5,{w:700,s:T*.4,f:fam,fill:ink,stroke:edge,sw:T*.06},1.4,T*.2);
+    out.push({h:fb.lines.length*fb.st.s*1.4+T*.18,d:(x,y,al)=>{fb.lines.forEach((l,i)=>MK.draw(ctx,l,x,y+T*.1+i*fb.st.s*1.4,fb.st,al,"top"))}});
+  }
+  if(["gaito","today","event"].includes(type)){
+    const df=V.dfree.trim(),d=MK.date(V.date);
+    let sg=null;
+    if(df)sg=MK.segs(df,{w:900,s:T*.62,f:fam,fill:ink,stroke:edge});
+    else if(d){
+      sg=[{t:MK.md(d),st:{w:700,s:T*1.02,f:"num",fill:ink,stroke:edge}},{t:"（"+MK.wd(d)+"）",st:{w:900,s:T*.42,f:fam,fill:ink,stroke:edge}}];
+    }
+    if(sg){const w=MK.richW(ctx,sg);if(w>W)sg=MK.scale(sg,W/w);const s0=sg[0].st.s;out.push({h:s0*1.12,d:(x,y,al)=>MK.rich(ctx,sg,x,y+s0*.92,al)})}
+  }
+  if(type==="gaito"||type==="event"){
+    const t1=MK.hm(V.t1),t2=MK.hm(V.t2);
+    if(t1){const txt=t1+"〜"+t2;let sg=[{t:txt,st:{w:700,s:T*.56,f:"num",fill:ink,stroke:edge}}];const w=MK.richW(ctx,sg);if(w>W)sg=MK.scale(sg,W/w);const s0=sg[0].st.s;out.push({h:s0*1.25,d:(x,y,al)=>MK.rich(ctx,sg,x,y+s0*.98,al)})}
+  }
+  if(type==="today"){
+    const rows=V.list.split("\n").map(s=>s.trim()).filter(Boolean).slice(0,6);
+    const rs=T*(rows.length>4?.36:.44);
+    rows.forEach(rw=>{
+      const m2=/^(\d{1,2}[:：]\d{2}(?:\s*[〜~\-－]\s*\d{1,2}[:：]\d{2})?)\s*(.*)$/.exec(rw);
+      let sg=m2?[{t:m2[1].replace(/：/g,":").replace(/[~\-－]/,"〜"),st:{w:700,s:rs*1.08,f:"num",fill:P.ac,stroke:edge},gap:rs*.5},{t:m2[2],st:{w:900,s:rs,f:fam,fill:ink,stroke:edge}}]:[{t:rw,st:{w:900,s:rs,f:fam,fill:ink,stroke:edge}}];
+      const w=MK.richW(ctx,sg);if(w>W)sg=MK.scale(sg,W/w);
+      out.push({h:rs*1.5,d:(x,y,al)=>MK.rich(ctx,sg,x,y+rs*1.12,al)});
+    });
+  }
+  if(type==="sns"){
+    const hd=V.handle.trim();
+    if(hd){let st=MK.fitW(ctx,hd,W,{w:700,s:T*.7,f:"num",fill:ink,stroke:edge},T*.2);out.push({h:st.s*1.35,d:(x,y,al)=>MK.draw(ctx,hd,x,y+st.s*1.05,st,al)})}
+    const url=V.url.trim();
+    if(url){const q=Math.min(W*.6,T*2.6,TR.h*.55);out.push({h:q+T*.5,d:(x,y,al)=>{const qx=al==="center"?x-q/2:x;ctx.save();ctx.shadowColor="rgba(0,0,0,.16)";ctx.shadowBlur=u;ctx.fillStyle="#FFFFFF";MK.rr(ctx,qx,y+T*.2,q,q,u*1.2);ctx.fill();ctx.restore();MK.qr(ctx,url,qx+q*.04,y+T*.2+q*.04,q*.92,"#0B0E14","#FFFFFF")}})}
+  }
+  if(V.lay==="C"){
+    [[V.s1n,V.s1r],[V.s2n,V.s2r]].forEach(([n,r])=>{n=n.trim();r=r.trim().replace(/\n/g," ");if(!n)return;
+      let sg=[{t:n,st:{w:900,s:T*.5,f:fam,fill:ink,stroke:edge}},{t:r?"（"+r+"）":"",st:{w:700,s:T*.3,f:fam,fill:ink,stroke:edge}}];
+      const w=MK.richW(ctx,sg);if(w>W)sg=MK.scale(sg,W/w);const s0=sg[0].st.s;out.push({h:s0*1.45,d:(x,y,al)=>MK.rich(ctx,sg,x,y+s0*1.15,al)})});
+  }
+  return out;
+}
+function tline(l,i,x,y,st,al,P,ink,edge,u,lightBg,clear){
+  const ts=V.ts,w=MK.tw(ctx,st,l),x0=al==="center"?x-w/2:x,s=st.s,base=y+s*.9;
+  if(ts==="shadow")MK.draw(ctx,l,x,base,{...st,fill:ink,shadow:P.ac===ink?P.dark:P.ac,sx:s*.06,sy:s*.06,stroke:edge},al);
+  else if(ts==="edge")MK.draw(ctx,l,x,base,{...st,fill:lightBg?P.ac:P.dark,stroke:"#FFFFFF",sw:s*.2},al);
+  else if(ts==="marker"){ctx.fillStyle=P.hi;ctx.beginPath();ctx.moveTo(x0-s*.16,y+s*.36);ctx.lineTo(x0+w+s*.2,y+s*.3);ctx.lineTo(x0+w+s*.16,y+s*1.06);ctx.lineTo(x0-s*.2,y+s*1.1);ctx.closePath();ctx.fill();MK.draw(ctx,l,x,base,{...st,fill:P.dark,stroke:MK.light(P.hi)?null:"#FFFFFF",sw:s*.12},al)}
+  else if(ts==="band"){const sk=s*.22,bx=x0-s*.3,bw=w+s*.6;ctx.fillStyle=P.band===P.bg?P.dark:P.band;ctx.beginPath();ctx.moveTo(bx+sk,y+s*.04);ctx.lineTo(bx+bw+sk,y+s*.04);ctx.lineTo(bx+bw-sk,y+s*1.3);ctx.lineTo(bx-sk,y+s*1.3);ctx.closePath();ctx.fill();MK.draw(ctx,l,x,y+s*1.03,{...st,fill:"#FFFFFF"},al)}
+  else{
+    const c1=ink,c2=P.ac===ink?P.bg2:P.ac,stk=lightBg?null:P.dark===P.bg?"rgba(0,0,0,.35)":P.dark;
+    const lines=V.title.split("\n").filter(t=>t.trim()).length;
+    if(lines>1)MK.draw(ctx,l,x,base,{...st,fill:i%2?c2:c1,stroke:stk,sw:s*.12},al);
+    else{const a=[...l],h=Math.ceil(a.length/2),s1=a.slice(0,h).join(""),s2=a.slice(h).join("");MK.rich(ctx,[{t:s1,st:{...st,fill:c1,stroke:stk,sw:s*.12}},{t:s2,st:{...st,fill:c2,stroke:stk,sw:s*.12}}],x,base,al)}
+  }
+  return w;
+}
+function vtitle(R,P,ink,edge,u,fam,lightBg){
+  const lines=V.title.split("\n").map(s=>s.trim()).filter(Boolean);if(!lines.length)return;
+  let s=R.w/lines.length/1.3;
+  lines.forEach(l=>{const st=MK.vfit(ctx,l,R.h,{w:900,s,f:fam},u*2);s=Math.min(s,st.s)});
+  const ts=V.ts,colW=s*1.3,tw=colW*lines.length;let cx=R.x+R.w/2+tw/2-colW/2;
+  lines.forEach((l,i)=>{
+    const st={w:900,s,f:fam},h=MK.vh(ctx,l,st),y=R.y+(R.h-h)/2;
+    if(ts==="marker"||ts==="band"){ctx.fillStyle=ts==="marker"?P.hi:(P.band===P.bg?P.dark:P.band);ctx.fillRect(cx-s*.62,y-s*.25,s*1.24,h+s*.5)}
+    const fill=ts==="marker"?P.dark:ts==="band"?"#FFFFFF":ts==="edge"?(lightBg?P.ac:P.dark):ts==="two"&&i%2?(P.ac===ink?P.bg2:P.ac):ink;
+    MK.vdraw(ctx,l,cx,y,{...st,fill,stroke:ts==="edge"?"#FFFFFF":edge,sw:ts==="edge"?s*.2:undefined,shadow:ts==="shadow"?(P.ac===ink?P.dark:P.ac):null});
+    cx-=colW;
+  });
+}
+function logoBox(W,H,u,m,bh,top){
+  const im=S.logo.img,iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
+  let h={s:6.5,m:9.5,l:13.5}[V.lsz]*u,w=h*iw/ih;if(w>36*u){w=36*u;h=w*ih/iw}
+  if(V.lpos==="band"){if(bh){h=Math.min(h,bh*.68);w=h*iw/ih;return{x:W-m*.6-w,y:H-bh+(bh-h)/2,w,h}}return{x:W-m-w,y:H-m-h,w,h}}
+  const y=V.tag==="band"&&V.party.trim()?9*u:m*.8;
+  return V.lpos==="lt"?{x:m,y,w,h}:{x:W-m-w,y,w,h};
+}
+function guide(W,H,u){
+  octx.clearRect(0,0,W,H);if(!$("guide").checked)return;
+  octx.save();octx.lineWidth=Math.max(3,u*.45);octx.setLineDash([u*2,u*1.4]);
+  const box=(w,h,col,label,ly)=>{const x=(W-w)/2,y=(H-h)/2;octx.strokeStyle=col;octx.strokeRect(x,y,w,h);octx.fillStyle=col;octx.font=MK.font(700,Math.max(16,u*2.6),"goth");octx.textAlign="left";octx.textBaseline="top";octx.fillText(label,x+u,ly??y+u)};
+  if(W/H<1.7)box(W,W*9/16,"#FF2E63","横長（16:9）で切り取られた時に見える範囲");
+  if(W/H<.95)box(W,W,"#00B894","正方形で切り取られた時",(H-W)/2+u*4);
+  if(W/H<.7){octx.setLineDash([]);octx.fillStyle="rgba(255,46,99,.18)";octx.fillRect(0,0,W,H*.12);octx.fillRect(0,H*.8,W,H*.2);octx.fillStyle="#FF2E63";octx.fillText("ボタンや説明文で隠れやすい所",u*2,H*.8+u*2)}
+  if(W/H>=1.7){octx.strokeStyle="#FF2E63";octx.strokeRect(u*3,u*3,W-u*6,H-u*6);octx.fillStyle="#FF2E63";octx.font=MK.font(700,u*2.6,"goth");octx.textBaseline="top";octx.fillText("端に寄せすぎない目安",u*4,u*4)}
+  octx.restore();
+}
+
+MK.touch=MK.pan(cv,()=>[S.s1,S.s2],render);
+MK.onPan=()=>{};
+MK.bindSlot(S.s1,{file:"f1",zoom:"z1",reset:"r1",clear:"c1"},render);
+MK.bindSlot(S.s2,{file:"f2",zoom:"z2",reset:"r2",clear:"c2"},render);
+MK.bindSlot(S.logo,{file:"fl",clear:"cl"},render);
+const save=MK.later(()=>store.set(MK.vals(F)));
+const redo=MK.later(()=>{show();render();save()});
+F.addEventListener("input",e=>{if(e.target.type!=="file")redo()});
+F.addEventListener("change",e=>{if(e.target.type==="checkbox")redo()});
+MK.onSeg(F,(k,v)=>{
+  if(k==="pre"){const p=PRE.find(x=>x[0]===v);if(p)MK.fill(F,p[3])}
+  else if(["bg","pal","tag","ts","font"].includes(k))MK.pick($("pre"),"");
+  if(k==="lay")touchedLay=true;
+  if(k==="type"){
+    const t=TY[v],old=Object.values(TY);
+    if(!$("title").value.trim()||old.some(o=>o.title===$("title").value))$("title").value=t.title;
+    if(!$("lead").value.trim()||old.some(o=>o.lead===$("lead").value))$("lead").value=t.lead||"";
+    if(!touchedLay)MK.pick($("lay"),t.lay);
+    if(t.size){const [w,h]=MK.vals(F).size.split("x").map(Number);if(w/h<1.25)MK.pick($("size"),t.size)}
+    if(t.ts)MK.pick($("ts"),t.ts);
+  }
+  if(k==="size"){const [w,h]=v.split("x").map(Number),cur=MK.vals(F).lay;if(w/h>=.9&&(cur==="D"||cur==="E"))MK.pick($("lay"),"B")}
+  redo();
+});
+$("sug").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("title").value=b.dataset.s;redo()});
+$("guide").addEventListener("change",render);
+const doSave=()=>{const t=V.title.split("\n")[0]||"banner";MK.savePNG(cv,MK.fname(`${t}_${cv.width}x${cv.height}`,"png"))};
+$("save").addEventListener("click",doSave);$("save2").addEventListener("click",doSave);
+$("exp").addEventListener("click",()=>MK.saveJSON({tool:"banner",v:MK.vals(F),s1:MK.slotData(S.s1),s2:MK.slotData(S.s2),logo:MK.slotData(S.logo)},"banner-settings.json"));
+$("imp").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const d=await MK.readJSON(f);if(d.tool!=="banner")throw 0;MK.fill(F,d.v);await Promise.all([MK.slotLoad(S.s1,d.s1),MK.slotLoad(S.s2,d.s2),MK.slotLoad(S.logo,d.logo)]);redo();MK.toast("設定を読み込みました")}catch(_){MK.toast("このファイルは読み込めませんでした")}e.target.value=""});
+$("rst").addEventListener("click",()=>{MK.fill(F,DEF);touchedLay=false;redo();MK.toast("初期値に戻しました")});
+show();render();
+}
+</script>
+</body>
+</html>
