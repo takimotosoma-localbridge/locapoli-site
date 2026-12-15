@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>ショート動画 自動編集｜ろかぽり</title>
+<meta name="claude:search" content="議員・候補者向けのショート動画自動編集ツール（ベータ）。スマホで撮った動画を選び、名前とテロップを入れると、縦型9:16の画面に名前帯と字幕を自動で配置して書き出す。ブラウザだけで動く簡易動画エディター。">
+<meta name="description" content="スマホで撮った動画を、名前帯とテロップ入りの縦型ショートにする無料ツール（ベータ版）です。">
+<link rel="canonical" href="https://locapoli.jp/kokumin/video/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ろかぽり">
+<meta property="og:title" content="ショート動画 自動編集｜ろかぽり">
+<meta property="og:description" content="スマホで撮った動画を、名前帯とテロップ入りの縦型ショートにする無料ツール（ベータ版）です。">
+<meta property="og:url" content="https://locapoli.jp/kokumin/video/">
+<meta property="og:image" content="https://locapoli.jp/assets/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/maker.css">
+</head>
+<body>
+
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html">Xまとめ</a>
+    <a href="../index.html#tools" aria-current="page">ツール</a>
+    <a class="cta" href="../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<style>
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.steps li{display:flex;gap:14px;font-size:14px}
+.steps .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bluel);color:var(--blue);font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps b{display:block;color:var(--ink);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:16px}}
+</style>
+<section class="ph" style="padding-bottom:48px">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">ろかぽり</a> ／ <a href="../index.html">国民民主党エリア</a> ／ ショート動画 自動編集</p>
+    <h1>ショート動画 自動編集 <span class="chip" style="font-size:13px">ベータ版</span></h1>
+    <p class="lead">スマホで撮った動画を、名前帯とテロップ入りの縦型ショートに。動画は端末の中だけで処理され、どこにも送られません。</p>
+    <ol class="steps">
+      <li><span class="n">1</span><span><b>動画を選ぶ</b>横でも縦でもOK。60秒以内がおすすめです</span></li>
+      <li><span class="n">2</span><span><b>名前とテロップを入れる</b>1行が1枚の字幕になります</span></li>
+      <li><span class="n">3</span><span><b>書き出す</b>再生しながら録画するので、動画の長さだけ待ちます</span></li>
+    </ol>
+    <nav class="tnav" aria-label="ツール一覧">
+      <a href="../thumbnail/index.html">バナー・サムネ</a>
+      <a href="../frame/index.html">動画フレーム</a>
+      <a href="index.html" aria-current="page">ショート動画編集</a>
+      <a href="../ballot/index.html">投票用紙の書き方</a>
+      <a href="../day/index.html">1日の街頭予定</a>
+      <a href="../week/index.html">週間予定表</a>
+      <a href="../tamegaki/index.html">為書き</a>
+      <a href="../neta/index.html">動画ネタおみくじ</a>
+    </nav>
+  </div>
+</section>
+
+<style>
+.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:32px;align-items:start}
+.form{background:#fff;border-radius:20px;padding:28px;display:grid;gap:20px}
+.sw{display:flex;gap:12px}
+.sw button{width:44px;height:44px;border-radius:50%;border:1px solid #D5DCE5;cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--blue)}
+.stage{position:sticky;top:92px;display:block}
+.stage canvas{width:100%;max-width:360px;aspect-ratio:9/16;height:auto;display:block;margin:0 auto;border-radius:16px;background:var(--bluel);box-shadow:0 10px 30px rgba(11,14,20,.08)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:center}
+.bar{height:6px;border-radius:99px;background:#DCE5EF;overflow:hidden;margin-top:16px}
+.bar i{display:block;height:100%;width:0;background:var(--blue)}
+.msg{font-size:13px;color:var(--sub);margin-top:10px;text-align:center;min-height:1.6em}
+.res{margin-top:16px;text-align:center}
+.res video{width:100%;max-width:280px;border-radius:14px}
+.res a{margin-top:10px}
+.pro{margin-top:8px;padding-top:24px;border-top:1px solid var(--line)}
+.pro b{display:block;color:var(--ink);font-size:16px}
+.pro ul{margin:8px 0 16px;padding-left:1.2em;color:var(--sub);font-size:14px}
+@media(max-width:900px){.lay{grid-template-columns:1fr}.stage{position:static;order:-1;margin:0;padding:0;background:none;box-shadow:none}}
+</style>
+<section class="sec t" style="padding-block:56px 104px">
+  <div class="wrap lay">
+    <div class="form">
+      <div><label for="file">動画ファイル</label><input id="file" type="file" accept="video/*"></div>
+      <div><label for="role">肩書き</label><input id="role" value="〇〇市議会議員"></div>
+      <div><label for="name">名前</label><input id="name" value="ろかぽり 太郎"></div>
+      <div><label for="caps">テロップ（1行＝1枚。「0:05 テキスト」と書くとその秒数から表示）</label><textarea id="caps" rows="6">こんにちは、ろかぽり太郎です
+今日は駅前で朝の街頭活動
+子育て世代の声を議会に届けます
+応援よろしくお願いします！</textarea></div>
+      <div><label>配色</label><div class="sw" id="tpl">
+        <button type="button" data-t="0" aria-pressed="true" style="background:linear-gradient(135deg,#2068B0 50%,#fff 50%)" aria-label="青と白"></button>
+        <button type="button" data-t="1" aria-pressed="false" style="background:linear-gradient(135deg,#ffd200 50%,#14305c 50%)" aria-label="黄色と紺"></button>
+        <button type="button" data-t="2" aria-pressed="false" style="background:linear-gradient(135deg,#fff 50%,#e8452c 50%)" aria-label="白と赤"></button>
+      </div></div>
+      <div><label for="ovf">フレーム（PNG）を重ねる（任意）</label><input id="ovf" type="file" accept="image/png,image/*"><p class="hint" style="margin-top:6px">「<a href="../frame/index.html">動画フレームメーカー</a>」で作った縦型のフレームを入れると、名前帯とテロップの代わりにフレームを重ね、動画を窓に合わせて入れます。</p><button class="btn s" type="button" id="ovc" hidden style="margin-top:8px">フレームを外す</button></div>
+      <div class="pro">
+        <b>フル版（ろかぽり制作サービス）でできること</b>
+        <ul><li>話している言葉から字幕を自動で起こす</li><li>言いよどみ・無音部分の自動カット</li><li>BGM・効果音、エンディングカードの追加</li><li>選挙期間中の公開ルールのチェック</li></ul>
+        <a class="btn" href="../../index.html#entry">フル版の制作を相談する</a>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="cv" width="720" height="1280" aria-label="縦型動画のプレビュー"></canvas>
+      <div class="acts"><button class="btn" id="play" type="button" disabled>プレビュー再生</button><button class="btn p" id="rec" type="button" disabled>動画を書き出す</button></div>
+      <div class="bar"><i id="prog"></i></div>
+      <p class="msg" id="msg">動画ファイルを選んでください</p>
+      <div class="res" id="res"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="gf"><div class="wrap">
+  <div>
+    <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+    <p>ベータ版のため、端末やブラウザによっては書き出せない場合があります（パソコン版Chromeを推奨）。</p>
+  </div>
+  <div><b>ツール</b><a href="../thumbnail/index.html">バナー・サムネメーカー</a><a href="../frame/index.html">動画フレームメーカー</a><a href="index.html">ショート動画 自動編集</a><a href="../ballot/index.html">投票用紙の書き方メーカー</a><a href="../day/index.html">1日の街頭予定メーカー</a><a href="../week/index.html">週間活動予定表メーカー</a><a href="../tamegaki/index.html">為書きメーカー</a><a href="../neta/index.html">動画ネタおみくじ</a></div>
+  <div><b>ろかぽり</b><a href="../../index.html">トップ</a><a href="../index.html">国民民主党エリア</a><a href="../x/index.html">議員・予定候補者 Xまとめ</a><a href="../../index.html#entry">制作を相談する</a></div>
+  <p class="copy"><a href="../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="../../assets/maker.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const cv=$("cv"),ctx=cv.getContext("2d"),W=720,H=1280;
+const small=document.createElement("canvas");small.width=36;small.height=64;const sctx=small.getContext("2d");
+const T=[
+  {band:"#2068B0",bandInk:"#fff",role:"#ffffff",roleInk:"#2068B0",cap:"#ffffff",capInk:"#0B0E14",mark:"#42A5F5"},
+  {band:"#ffd200",bandInk:"#14305c",role:"#14305c",roleInk:"#ffd200",cap:"#14305c",capInk:"#ffffff",mark:"#ffd200"},
+  {band:"#ffffff",bandInk:"#1a1a1a",role:"#e8452c",roleInk:"#fff",cap:"#e8452c",capInk:"#ffffff",mark:"#e8452c"}
+];
+const F='"Zen Kaku Gothic New","Hiragino Sans",sans-serif';
+const v=document.createElement("video");v.playsInline=true;v.preload="auto";
+let t=0,ready=false,actx=null,dest=null,recording=false,ovImg=null,win=null;
+function findWin(im){const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");g.drawImage(im,0,0,W,H);const d=g.getImageData(W>>1,0,1,H).data;let best=[0,0],s=-1;for(let y=0;y<=H;y++){const tr=y<H&&d[y*4+3]<20;if(tr&&s<0)s=y;if(!tr&&s>=0){if(y-s>best[1]-best[0])best=[s,y];s=-1}}return best[1]-best[0]>H*.1?{y:best[0],h:best[1]-best[0]}:null}
+
+function parseCaps(dur){
+  const raw=$("caps").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  const items=raw.map(s=>{const m=s.match(/^(\d+):(\d{1,2})\s+(.*)$/);return m?{at:+m[1]*60+ +m[2],text:m[3]}:{at:null,text:s}});
+  let i=0;
+  while(i<items.length){
+    if(items[i].at!==null){i++;continue}
+    let j=i;while(j<items.length&&items[j].at===null)j++;
+    const a=i===0?0:items[i-1].at,b=j<items.length?items[j].at:dur,n=j-i+(i===0?0:1);
+    for(let k=i;k<j;k++)items[k].at=a+(b-a)*((k-i+(i===0?0:1))/Math.max(1,n));
+    i=j;
+  }
+  return items.map((it,k)=>({...it,end:k+1<items.length?items[k+1].at:dur}));
+}
+function wrap(text,maxW,size){ctx.font=`900 ${size}px ${F}`;const out=[];let line="";for(const ch of text){if(ctx.measureText(line+ch).width>maxW&&line){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function frame(){
+  const c=T[t];
+  ctx.fillStyle="#EAF2FB";ctx.fillRect(0,0,W,H);
+  if(ready&&v.videoWidth){
+    const vw=v.videoWidth,vh=v.videoHeight;
+    const s=Math.max(36/vw,64/vh);sctx.drawImage(v,(36-vw*s)/2,(64-vh*s)/2,vw*s,vh*s);
+    ctx.imageSmoothingEnabled=true;ctx.drawImage(small,0,0,W,H);
+    ctx.fillStyle="rgba(11,14,20,.2)";ctx.fillRect(0,0,W,H);
+    if(ovImg&&win&&win.h<H*.6){const k=Math.max(W/vw,win.h/vh),dw=vw*k,dh=vh*k;ctx.save();ctx.beginPath();ctx.rect(0,win.y,W,win.h);ctx.clip();ctx.drawImage(v,(W-dw)/2,win.y+(win.h-dh)/2,dw,dh);ctx.restore()}
+    else if(vw/vh<0.75){const k=Math.max(W/vw,H/vh);ctx.drawImage(v,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k)}
+    else{const k=W/vw,h=vh*k,y=Math.round(H*.5-h/2);ctx.drawImage(v,0,y,W,h)}
+  }
+  if(ovImg){ctx.drawImage(ovImg,0,0,W,H);if(!ready){ctx.fillStyle="#2068B0";ctx.font=`700 34px ${F}`;ctx.textAlign="center";ctx.fillText("ここに動画が入ります",W/2,win?win.y+win.h/2:H/2);ctx.textAlign="left"}if(ready&&v.duration)$("prog").style.width=(v.currentTime/v.duration*100).toFixed(1)+"%";return}
+  const role=$("role").value.trim(),name=$("name").value.trim();
+  ctx.fillStyle=c.band;ctx.fillRect(0,0,W,210);
+  ctx.fillStyle=c.mark;ctx.fillRect(0,210,W,8);
+  ctx.textBaseline="middle";
+  if(role){ctx.font=`700 32px ${F}`;const rw=Math.min(W-80,ctx.measureText(role).width+40);ctx.fillStyle=c.role;rr(40,48,rw,50,25);ctx.fill();ctx.fillStyle=c.roleInk;ctx.fillText(role,60,74,rw-40)}
+  if(name){let s=74;ctx.font=`900 ${s}px ${F}`;while(ctx.measureText(name).width>W-80&&s>36){s-=2;ctx.font=`900 ${s}px ${F}`}ctx.fillStyle=c.bandInk;ctx.fillText(name,40,role?150:105)}
+  if(ready){
+    const cur=parseCaps(v.duration||0).find(x=>v.currentTime>=x.at&&v.currentTime<x.end);
+    if(cur){const lines=wrap(cur.text,W-120,54).slice(0,3),lh=72,bh=lines.length*lh+44,by=H-180-bh;ctx.fillStyle=c.cap;rr(30,by,W-60,bh,22);ctx.fill();ctx.fillStyle=c.capInk;ctx.textAlign="center";ctx.font=`900 54px ${F}`;lines.forEach((l,i)=>ctx.fillText(l,W/2,by+22+lh/2+i*lh));ctx.textAlign="left"}
+  }else{ctx.fillStyle="#2068B0";ctx.font=`700 34px ${F}`;ctx.textAlign="center";ctx.fillText("ここに動画が入ります",W/2,H/2);ctx.textAlign="left"}
+  ctx.fillStyle="rgba(255,255,255,.9)";ctx.font=`700 24px ${F}`;ctx.textAlign="right";ctx.fillText("ろかぽり",W-30,H-40);ctx.textAlign="left";
+  if(ready&&v.duration)$("prog").style.width=(v.currentTime/v.duration*100).toFixed(1)+"%";
+}
+function loop(){frame();if(!v.paused&&!v.ended)requestAnimationFrame(loop)}
+function audio(){if(actx)return;try{const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();const src=actx.createMediaElementSource(v);dest=actx.createMediaStreamDestination();src.connect(dest);src.connect(actx.destination)}catch(e){actx=null;dest=null}}
+
+$("file").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  ready=false;$("res").innerHTML="";$("msg").textContent="読み込み中…";
+  v.src=URL.createObjectURL(f);
+  v.onloadeddata=()=>{ready=true;v.currentTime=0;$("play").disabled=false;$("rec").disabled=false;$("msg").textContent=`${Math.round(v.duration)}秒の動画を読み込みました`;frame()};
+  v.onerror=()=>{$("msg").textContent="この動画は読み込めませんでした。別の形式（MP4など）でお試しください"};
+});
+v.addEventListener("seeked",frame);
+$("play").addEventListener("click",async()=>{
+  if(recording)return;audio();if(actx&&actx.state==="suspended")await actx.resume();
+  if(v.paused){if(v.ended)v.currentTime=0;await v.play();$("play").textContent="一時停止";loop()}else{v.pause();$("play").textContent="プレビュー再生"}
+});
+v.addEventListener("ended",()=>{$("play").textContent="プレビュー再生"});
+$("rec").addEventListener("click",async()=>{
+  if(recording||!ready)return;
+  if(!window.MediaRecorder||!cv.captureStream){$("msg").textContent="このブラウザは書き出しに対応していません。パソコン版Chromeでお試しください";return}
+  audio();if(actx&&actx.state==="suspended")await actx.resume();
+  const stream=cv.captureStream(30);
+  if(dest&&dest.stream.getAudioTracks()[0])stream.addTrack(dest.stream.getAudioTracks()[0]);
+  const types=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"];
+  const mime=types.find(x=>MediaRecorder.isTypeSupported(x))||"";
+  const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:5e6}:undefined);
+  const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onstop=()=>{
+    recording=false;$("play").disabled=false;$("rec").disabled=false;$("rec").textContent="動画を書き出す";
+    const type=rec.mimeType||mime||"video/webm",ext=type.includes("mp4")?"mp4":"webm";
+    const blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob);
+    const name=MK.fname(($("name").value.trim()||"short")+"_short",ext);
+    $("res").innerHTML="";const vid=document.createElement("video");vid.src=url;vid.controls=true;vid.playsInline=true;
+    const a=document.createElement("button");a.type="button";a.className="btn p";a.textContent=`保存する（${ext.toUpperCase()}）`;a.onclick=()=>MK.saveBlob(blob,name);
+    $("res").append(vid,document.createElement("br"),a);
+    $("msg").textContent=ext==="webm"?"できあがりました。WebM形式のため、スマホで使う場合はMP4への変換が必要なことがあります":"できあがりました";
+  };
+  recording=true;$("play").disabled=true;$("rec").disabled=true;$("rec").textContent="書き出し中…";$("res").innerHTML="";
+  v.pause();v.currentTime=0;
+  await new Promise(r=>v.addEventListener("seeked",r,{once:true}));
+  rec.start(500);$("msg").textContent="書き出し中です。終わるまでこのタブを開いたままにしてください";
+  v.onended=()=>{setTimeout(()=>rec.state!=="inactive"&&rec.stop(),200)};
+  await v.play();loop();
+});
+$("ovf").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{ovImg=await MK.readImg(f);win=findWin(ovImg);$("ovc").hidden=false;frame()}catch(_){MK.toast("この画像は読み込めませんでした")}});
+$("ovc").addEventListener("click",()=>{ovImg=null;win=null;$("ovf").value="";$("ovc").hidden=true;frame()});
+$("tpl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;[...$("tpl").children].forEach(x=>x.setAttribute("aria-pressed",x===b));t=+b.dataset.t;frame()});
+["role","name","caps"].forEach(id=>$(id).addEventListener("input",frame));
+frame();
+if(document.fonts)document.fonts.load(`900 40px "Zen Kaku Gothic New"`).then(frame).catch(()=>{});
+}
+</script>
+</body>
+</html>
