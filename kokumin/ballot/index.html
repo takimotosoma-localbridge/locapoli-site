@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>投票用紙の書き方メーカー｜ろかぽり</title>
+<meta name="claude:search" content="投票用紙に書く名前の見本画像を作るツール。選挙の地域と選挙名、候補者名、期日前投票の期間と投票日を入れ、候補者の写真をのせると、縦書きの名前が入った投票用紙の見本つき告知画像（1080×1350）ができる。3つの配色と、ゴシック・明朝・筆の書体から選べる。">
+<meta name="description" content="投票用紙に書く名前の見本と、期日前投票・投票日を1枚の画像にする無料ツールです。">
+<link rel="canonical" href="https://locapoli.jp/kokumin/ballot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ろかぽり">
+<meta property="og:title" content="投票用紙の書き方メーカー｜ろかぽり">
+<meta property="og:description" content="投票用紙に書く名前の見本と、期日前投票・投票日を1枚の画像にする無料ツールです。">
+<meta property="og:url" content="https://locapoli.jp/kokumin/ballot/">
+<meta property="og:image" content="https://locapoli.jp/assets/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Old+Mincho:wght@700;900&family=Yuji+Syuku&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/maker.css">
+</head>
+<body>
+
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html">Xまとめ</a>
+    <a href="../index.html#tools" aria-current="page">ツール</a>
+    <a class="cta" href="../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<section class="ph tph">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">ろかぽり</a> ／ <a href="../index.html">国民民主党エリア</a> ／ 投票用紙の書き方メーカー</p>
+    <h1>投票用紙の書き方メーカー</h1>
+    <p class="lead">投票用紙に書く名前の見本画像を作ります。名前は、投票用紙に書いてほしい表記のとおりに入れてください。写真は端末の中だけで使い、どこにも送りません。</p>
+    <nav class="tnav" aria-label="ツール一覧">
+      <a href="../thumbnail/index.html">バナー・サムネ</a>
+      <a href="../frame/index.html">動画フレーム</a>
+      <a href="../video/index.html">ショート動画編集</a>
+      <a href="index.html" aria-current="page">投票用紙の書き方</a>
+      <a href="../day/index.html">1日の街頭予定</a>
+      <a href="../week/index.html">週間予定表</a>
+      <a href="../tamegaki/index.html">為書き</a>
+      <a href="../neta/index.html">動画ネタおみくじ</a>
+    </nav>
+  </div>
+</section>
+
+<section class="tool">
+  <div class="wrap lay">
+    <div class="form" id="F">
+      <div class="card">
+        <h2><span class="n">1</span>選挙と名前</h2>
+        <div class="fi"><label for="area">選挙の地域</label><input id="area" data-k="area" value="〇〇県〇〇市"></div>
+        <div class="fi"><label for="elec">選挙名</label><input id="elec" data-k="elec" value="〇〇市議会議員選挙"></div>
+        <div class="fi"><label for="name">候補者名（投票用紙に書く表記のとおり）</label><input id="name" data-k="name" value="ろかぽり太郎"><p class="sub">ひらがな・カタカナの表記で届け出ている時は、その表記で入れてください。</p></div>
+        <div class="f2"><div class="fi"><label for="e1">期日前投票 はじまり</label><input type="date" id="e1" data-k="e1" value="2027-04-19"></div><div class="fi"><label for="e2">期日前投票 おわり</label><input type="date" id="e2" data-k="e2" value="2027-04-24"></div></div>
+        <div class="f2"><div class="fi"><label for="vd">投票日</label><input type="date" id="vd" data-k="vd" value="2027-04-25"></div><div class="fi"><label for="hrs">投票の時間（任意）</label><input id="hrs" data-k="hrs" placeholder="例：7:00〜20:00"></div></div>
+        <p class="sub" style="margin:0">日付は見本です。告示日・期日前投票の期間・投票時間は、選挙管理委員会の発表で必ず確かめてください。</p>
+      </div>
+      <div class="card">
+        <h2><span class="n">2</span>写真とデザイン</h2>
+        <div class="pic">
+          <label class="fl" for="f1">候補者の写真（なくても作れます）</label><input type="file" id="f1" accept="image/*">
+          <div class="row"><span class="fl">大きさ</span><input type="range" id="z1" min="30" max="250" value="100" aria-label="写真の大きさ"><button class="btn t" type="button" id="r1">位置を戻す</button><button class="btn t" type="button" id="c1">外す</button></div>
+          <p class="sub" style="margin:0">背景を消した写真（透過PNG）だと、左下にそのまま人物が入ります。ふつうの写真も使えます。iPhoneなら写真アプリで人物を長押し→「共有」→「画像を保存」で作れます。プレビューの上でドラッグすると動きます。</p>
+        </div>
+        <div><span class="fl">配色</span><div class="seg" data-k="pal" id="pal"></div></div>
+        <div><span class="fl">名前の書体</span><div class="seg" data-k="nf" id="nf"></div></div>
+      </div>
+      <div class="card">
+        <h2><span class="n">3</span>保存する</h2>
+        <div class="row"><button class="btn p" type="button" id="save2">PNGを保存（1080×1350）</button><button class="btn t" type="button" id="rst">初期値に戻す</button></div>
+        <div class="warn"><b>公開のタイミングに気をつけて</b><br>「〇〇と書いてください」と投票を呼びかける画像は選挙運動にあたります。SNSにのせられるのは、立候補の届出のあとから投票日の前日までです。告示前と投票日当日はのせないでください。</div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="cvw"><canvas id="cv" class="main" width="1080" height="1350" aria-label="投票用紙の書き方のプレビュー"></canvas></div>
+      <div class="acts"><button class="btn p" type="button" id="save">PNGを保存</button></div>
+      <p class="msg">写真はプレビューの上でドラッグ、ホイールや2本指で大きさを変えられます。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="gf"><div class="wrap">
+  <div>
+    <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+    <p>選挙ポスターや選挙公報、チラシの制作は、ろかぽりの制作チームがお手伝いします。</p>
+  </div>
+  <div><b>ツール</b><a href="../thumbnail/index.html">バナー・サムネメーカー</a><a href="../frame/index.html">動画フレームメーカー</a><a href="../video/index.html">ショート動画 自動編集</a><a href="index.html">投票用紙の書き方メーカー</a><a href="../day/index.html">1日の街頭予定メーカー</a><a href="../week/index.html">週間活動予定表メーカー</a><a href="../tamegaki/index.html">為書きメーカー</a><a href="../neta/index.html">動画ネタおみくじ</a></div>
+  <div><b>ろかぽり</b><a href="../../index.html">トップ</a><a href="../index.html">国民民主党エリア</a><a href="../x/index.html">議員・予定候補者 Xまとめ</a><a href="../../index.html#entry">制作を相談する</a></div>
+  <p class="copy"><a href="../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="../../assets/maker.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),F=$("F"),cv=$("cv"),ctx=cv.getContext("2d"),W=1080,H=1350;
+const PL={
+  blue:{n:"青",bg:"#2068B0",bg2:"#4FA8E8",band:"#0B3D73",ink:"#FFFFFF",ac:"#FFD23F",acInk:"#0B2A4F",chip:"#0B3D73",chipInk:"#FFFFFF"},
+  lemon:{n:"黄色と紺",bg:"#FFD23F",bg2:"#FFE88A",band:"#0F2B5B",ink:"#0F2B5B",ac:"#0F2B5B",acInk:"#FFD23F",chip:"#0F2B5B",chipInk:"#FFFFFF"},
+  white:{n:"白と赤",bg:"#FFFFFF",bg2:"#FDE2E4",band:"#D7263D",ink:"#1C1C1C",ac:"#D7263D",acInk:"#FFFFFF",chip:"#D7263D",chipInk:"#FFFFFF"}
+};
+MK.opts($("pal"),Object.entries(PL).map(([k,v])=>[k,v.n]),"blue");
+MK.opts($("nf"),[["goth","ゴシック"],["min","明朝"],["fude","筆"]],"min");
+const S=MK.slot(),DEF=MK.vals(F),store=MK.store("locapoli-ballot-v1");MK.fill(F,store.get());
+let V=DEF;
+const fmt=v=>{const d=MK.date(v);return d?{md:MK.md(d),wd:MK.wd(d),d}:null};
+
+function render(){
+  V=MK.vals(F);const P=PL[V.pal]||PL.blue;
+  ctx.clearRect(0,0,W,H);
+  MK.bg(ctx,"diag",0,0,W,H,{bg:P.bg,bg2:P.bg2,ac:P.bg2});
+  /* 上の帯 */
+  ctx.fillStyle=P.band;ctx.fillRect(0,0,W,230);
+  ctx.fillStyle=P.ac===P.band?"#FFFFFF":P.ac;ctx.fillRect(0,230,W,10);
+  const area=V.area.trim(),elec=V.elec.trim();
+  if(area)MK.line(ctx,area,60,92,{w:700,s:40,f:"goth",fill:"#FFFFFF"},W-120);
+  if(elec)MK.line(ctx,elec,60,area?180:150,{w:900,s:72,f:"goth",fill:"#FFFFFF"},W-120);
+  /* 写真（左下） */
+  const pr={x:0,y:640,w:560,h:H-640};
+  if(S.img){MK.photo(ctx,S,pr.x,pr.y,pr.w,pr.h,{mode:"fit"})}else S.r=pr;
+  /* 投票用紙の見本（右） */
+  const name=V.name.trim();
+  ctx.save();ctx.translate(800,690);ctx.rotate(-.035);
+  const cw=420,ch=820,cx=-cw/2,cy=-ch/2;
+  ctx.shadowColor="rgba(0,0,0,.25)";ctx.shadowBlur=30;ctx.shadowOffsetY=10;ctx.fillStyle="#FFFDF6";ctx.fillRect(cx,cy,cw,ch);ctx.shadowColor="transparent";
+  ctx.strokeStyle="#C9B98F";ctx.lineWidth=3;ctx.strokeRect(cx+22,cy+22,cw-44,ch-44);
+  ctx.fillStyle="#F3EBD3";ctx.fillRect(cx+22,cy+22,cw-44,96);ctx.strokeRect(cx+22,cy+22,cw-44,96);
+  MK.draw(ctx,"候補者氏名",0,cy+82,{w:700,s:40,f:"goth",fill:"#3B3326"},"center");
+  if(name){let st={w:V.nf==="fude"?400:900,s:200,f:V.nf,fill:"#1A1A1A"};st=MK.vfit(ctx,name,ch-200,st,40,1.04);st.s=Math.min(st.s,cw*.52);const h=MK.vh(ctx,name,st,1.04);MK.vdraw(ctx,name,0,cy+118+(ch-118-22-h)/2,st,1.04)}
+  ctx.save();ctx.translate(cx+cw-70,cy+ch-80);ctx.rotate(.2);ctx.strokeStyle="#D7263D";ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,52,0,Math.PI*2);ctx.stroke();MK.draw(ctx,"記入例",0,12,{w:900,s:30,f:"goth",fill:"#D7263D"},"center");ctx.restore();
+  ctx.restore();
+  /* 「〇〇」とお書きください（左上） */
+  const lx=60,lw=500;
+  MK.draw(ctx,"投票用紙には",lx,330,{w:900,s:50,f:"goth",fill:P.ink},"left");
+  if(name){let st=MK.fitW(ctx,"「"+name+"」",lw,{w:900,s:96,f:"goth"},40);const tw=MK.tw(ctx,st,"「"+name+"」");ctx.fillStyle=P.ac;MK.rr(ctx,lx-10,370,tw+20,st.s*1.3,16);ctx.fill();MK.draw(ctx,"「"+name+"」",lx,370+st.s*1.0,{...st,fill:P.acInk},"left")}
+  MK.draw(ctx,"とお書きください",lx,560,{w:900,s:50,f:"goth",fill:P.ink},"left");
+  /* 日付（右下） */
+  const e1=fmt(V.e1),e2=fmt(V.e2),vd=fmt(V.vd),bx=575,bw=470,by=1098,bh=H-by-14;
+  const chip=(t,x,yy,h)=>{const st={w:900,s:h*.56,f:"goth"},tw=MK.tw(ctx,st,t);ctx.fillStyle=P.chip;MK.rr(ctx,x,yy,tw+h*.7,h,h/2);ctx.fill();MK.draw(ctx,t,x+h*.35,yy+h*.71,{...st,fill:P.chipInk},"left");return tw+h*.7};
+  ctx.save();ctx.shadowColor="rgba(0,0,0,.16)";ctx.shadowBlur=18;ctx.fillStyle="#FFFFFF";MK.rr(ctx,bx,by,bw,bh,26);ctx.fill();ctx.restore();
+  const ix=bx+26,iw=bw-52;
+  if(e1&&e2){chip("期日前投票",ix,by+20,42);MK.line(ctx,`${e1.md}（${e1.wd}）〜${e2.md}（${e2.wd}）`,ix,by+104,{w:900,s:38,f:"goth",fill:"#1C1C1C"},iw)}
+  if(vd){const yy=by+(e1&&e2?122:30),cw=chip("投票日",ix,yy+16,42);let sg=[{t:vd.md,st:{w:700,s:72,f:"num",fill:P.band}},{t:`（${vd.wd}）`,st:{w:900,s:32,f:"goth",fill:"#1C1C1C"}}];const w=MK.richW(ctx,sg),mw=iw-cw-18;if(w>mw)sg=MK.scale(sg,mw/w);MK.rich(ctx,sg,ix+cw+18,yy+64,"left");if(V.hrs.trim())MK.line(ctx,"投票時間 "+V.hrs.trim(),ix+cw+18,yy+98,{w:700,s:22,f:"goth",fill:"#334155"},mw)}
+  MK.touch&&MK.touch();
+  MK.loadFonts(render);
+}
+MK.touch=MK.pan(cv,()=>[S],render);
+MK.bindSlot(S,{file:"f1",zoom:"z1",reset:"r1",clear:"c1"},render);
+const save=MK.later(()=>store.set(MK.vals(F)));
+const redo=MK.later(()=>{render();save()});
+F.addEventListener("input",e=>{if(e.target.type!=="file")redo()});
+MK.onSeg(F,()=>redo());
+const doSave=()=>MK.savePNG(cv,MK.fname(`投票用紙の書き方_${V.name}`,"png"));
+$("save").addEventListener("click",doSave);$("save2").addEventListener("click",doSave);
+$("rst").addEventListener("click",()=>{MK.fill(F,DEF);redo()});
+render();
+}
+</script>
+</body>
+</html>
