@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>週間活動予定表メーカー｜ろかぽり</title>
+<meta name="claude:search" content="1週間の駅立ち・街頭活動の予定を、1枚の表の画像にするツール。最大3人まで、いつもの朝活・夕活の時間と場所を入れておくと各日に反映され、違う日だけ変更、休みの日はお休みにできる。総支部名やタイトル、週の始まりの日、注意書きとハッシュタグも入り、4:5か9:16の画像で保存できる。">
+<meta name="description" content="最大3人の1週間の駅立ち・街頭活動を、1枚の予定表の画像にする無料ツールです。">
+<link rel="canonical" href="https://locapoli.jp/kokumin/week/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ろかぽり">
+<meta property="og:title" content="週間活動予定表メーカー｜ろかぽり">
+<meta property="og:description" content="最大3人の1週間の駅立ち・街頭活動を、1枚の予定表の画像にする無料ツールです。">
+<meta property="og:url" content="https://locapoli.jp/kokumin/week/">
+<meta property="og:image" content="https://locapoli.jp/assets/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/maker.css">
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:inherit;font-size:13px;font-weight:700;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid #D5DCE5;background:#fff;color:var(--text);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs button:disabled{opacity:.4;cursor:not-allowed}
+.dayr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.dayr b{font-size:14px;color:var(--ink)}
+.dayr select,.dayr input{min-height:42px;padding:8px 10px}
+.dayr .chg{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.dayr small{display:block;font-size:11px;color:var(--sub)}
+</style>
+</head>
+<body>
+
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html">Xまとめ</a>
+    <a href="../index.html#tools" aria-current="page">ツール</a>
+    <a class="cta" href="../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<section class="ph tph">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">ろかぽり</a> ／ <a href="../index.html">国民民主党エリア</a> ／ 週間活動予定表メーカー</p>
+    <h1>週間活動予定表メーカー</h1>
+    <p class="lead">1週間の駅立ち・街頭活動を1枚の表にします。まず各メンバーの「いつもの活動」を入れると、毎日の欄にそのまま入ります。違う日だけ「この日は変更」、休みの日は「お休み」にしてください。</p>
+    <nav class="tnav" aria-label="ツール一覧">
+      <a href="../thumbnail/index.html">バナー・サムネ</a>
+      <a href="../frame/index.html">動画フレーム</a>
+      <a href="../video/index.html">ショート動画編集</a>
+      <a href="../ballot/index.html">投票用紙の書き方</a>
+      <a href="../day/index.html">1日の街頭予定</a>
+      <a href="index.html" aria-current="page">週間予定表</a>
+      <a href="../tamegaki/index.html">為書き</a>
+      <a href="../neta/index.html">動画ネタおみくじ</a>
+    </nav>
+  </div>
+</section>
+
+<section class="tool">
+  <div class="wrap lay">
+    <div class="form" id="F">
+      <div class="card">
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div id="basic" class="form" style="gap:14px">
+          <div class="fi"><label for="shibu">総支部名など（上の小さな文字）</label><input id="shibu" data-k="shibu" value="国民民主党 〇〇県第〇区総支部"></div>
+          <div class="fi"><label for="title">タイトル</label><input id="title" data-k="title" value="〇〇市の声を聴く"></div>
+          <div class="f2"><div class="fi"><label for="start">週のはじまりの日</label><input type="date" id="start" data-k="start"></div><div><span class="fl">日数</span><div class="seg" data-k="days" id="days"></div></div></div>
+          <div class="fi"><label for="note">注意書き</label><input id="note" data-k="note" value="※雨などで変わることがあります。最新の情報は各メンバーのXでお知らせします。"></div>
+          <div class="fi"><label for="tags">ハッシュタグ</label><input id="tags" data-k="tags" value="#街頭活動 #国民民主党"></div>
+          <div class="f2"><div><span class="fl">配色</span><div class="sw" data-k="pal" id="pal"></div></div><div><span class="fl">サイズ</span><div class="seg" data-k="size" id="size"></div><p class="sub">文字が小さい時は9:16に。</p></div></div>
+        </div>
+        <div id="mem" class="form" style="gap:14px" hidden></div>
+      </div>
+      <div class="card">
+        <h2><span class="n">✓</span>保存する</h2>
+        <div class="row"><button class="btn p" type="button" id="save2">PNGを保存</button><button class="btn t" type="button" id="rst">初期値に戻す</button><button class="btn t" type="button" id="clr">予定を全部いつもの活動に戻す</button></div>
+        <p class="sub" style="margin:0">入力した文字はこの端末のブラウザに自動で残ります（写真は残りません）。</p>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="cvw"><canvas id="cv" class="main" width="1080" height="1350" aria-label="週間予定表のプレビュー"></canvas></div>
+      <div class="acts"><button class="btn p" type="button" id="save">PNGを保存</button></div>
+      <p class="msg">メンバーの写真は、プレビューの上でドラッグすると位置、ホイールや2本指で大きさを変えられます。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="gf"><div class="wrap">
+  <div>
+    <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+    <p>街頭活動のスケジュール管理や、SNS発信の運用は、ろかぽりの制作チームがお手伝いします。</p>
+  </div>
+  <div><b>ツール</b><a href="../thumbnail/index.html">バナー・サムネメーカー</a><a href="../frame/index.html">動画フレームメーカー</a><a href="../video/index.html">ショート動画 自動編集</a><a href="../ballot/index.html">投票用紙の書き方メーカー</a><a href="../day/index.html">1日の街頭予定メーカー</a><a href="index.html">週間活動予定表メーカー</a><a href="../tamegaki/index.html">為書きメーカー</a><a href="../neta/index.html">動画ネタおみくじ</a></div>
+  <div><b>ろかぽり</b><a href="../../index.html">トップ</a><a href="../index.html">国民民主党エリア</a><a href="../x/index.html">議員・予定候補者 Xまとめ</a><a href="../../index.html#entry">制作を相談する</a></div>
+  <p class="copy"><a href="../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="../../assets/maker.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),F=$("F"),cv=$("cv"),ctx=cv.getContext("2d");
+const PALS=["blue","sky","navy","soft"];
+$("pal").innerHTML=PALS.map(k=>{const p=MK.PAL[k];return `<button type="button" data-v="${k}" aria-pressed="${k==="blue"}" aria-label="${p.name}" title="${p.name}" style="background:linear-gradient(135deg,${p.bg} 50%,${p.ac} 50%)"></button>`}).join("");
+MK.opts($("days"),[["7","7日間"],["5","5日間"]],"7");
+MK.opts($("size"),[["1350","4:5"],["1920","9:16"]],"1350");
+{const t=MK.today(),off=(t.getDay()+6)%7;$("start").value=MK.iso(MK.add(t,7-off))}
+const MODES=[["both","いつもの活動（朝夕）"],["am","いつもの活動（朝だけ）"],["pm","いつもの活動（夕だけ）"],["chg","この日は変更"],["off","お休み"]];
+const mkM=(name,role,amT,amP,pmT,pmP,places)=>({name,role,amT,amP,pmT,pmP,places,days:Array.from({length:7},()=>({m:"both",a:"",p:""}))});
+const DEFM=()=>{const a=mkM("ろかぽり 太郎","〇〇市議会議員","7:00-8:30","〇〇駅 北口","17:30-19:00","〇〇駅 南口","〇〇駅 北口\n〇〇駅 南口\n△△駅 東口"),b=mkM("ろかぽり 花子","〇〇市議会議員","7:30-9:00","△△駅 東口","","","△△駅 東口\n□□駅");b.days.forEach(d=>d.m="am");a.days[2].m="chg";a.days[2].a="7:00-8:30 △△駅 東口";a.days[2].p="18:00-19:00 □□駅";a.days[6].m="off";b.days[5].m="off";b.days[6].m="off";return[a,b]};
+const S=[MK.slot(),MK.slot(),MK.slot()],DEF=MK.vals($("basic")),store=MK.store("locapoli-week-v1");
+let M=DEFM(),tab=0,V=DEF;
+{const st=store.get();if(st){MK.fill($("basic"),st.v);if(Array.isArray(st.m)&&st.m.length)M=st.m.slice(0,3)}}
+
+const dates=()=>{const d0=MK.date(V.start)||MK.today();return Array.from({length:+V.days||7},(_,i)=>MK.add(d0,i))};
+const split=t=>{t=(t||"").trim();const m=/^(\d{1,2}[:：]\d{2}(?:\s*[-〜~－]\s*\d{1,2}[:：]\d{2})?)\s*(.*)$/.exec(t);return m?{t:m[1].replace(/：/g,":").replace(/\s*[-~－]\s*/,"〜"),p:m[2]}:{t:"",p:t}};
+const usual=(m,which)=>{const t=(which==="a"?m.amT:m.pmT).trim().replace(/\s*[-~－]\s*/,"〜"),p=(which==="a"?m.amP:m.pmP).trim();return t||p?{t,p}:null};
+function entries(m,d){
+  if(d.m==="off")return null;
+  const out=[];
+  if(d.m==="chg"){const a=split(d.a),p=split(d.p);if(a.t||a.p)out.push({k:"朝",...a});if(p.t||p.p)out.push({k:"夕",...p});return out}
+  if(d.m!=="pm"){const u=usual(m,"a");if(u)out.push({k:"朝",...u})}
+  if(d.m!=="am"){const u=usual(m,"p");if(u)out.push({k:"夕",...u})}
+  return out;
+}
+
+/* ---------- 入力欄 ---------- */
+function tabsUI(){
+  const t=$("tabs");t.innerHTML="";
+  const mk=(label,i,dis)=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",String(i===tab));b.textContent=label;if(dis)b.disabled=true;b.onclick=()=>{if(i==="add"){if(M.length<3){M.push(mkM("","","","","","",""));tab=M.length}}else tab=i;tabsUI();memUI();redo()};t.appendChild(b)};
+  mk("基本情報",0);M.forEach((m,i)=>mk(`${i+1}人目${m.name.trim()?"："+m.name.trim():""}`,i+1));mk("＋追加","add",M.length>=3);
+  $("basic").hidden=tab!==0;$("mem").hidden=tab===0;
+}
+function memUI(){
+  const box=$("mem");box.innerHTML="";if(!tab)return;
+  const i=tab-1,m=M[i],sl=S[i];
+  box.innerHTML=`<div class="f2"><div class="fi"><label for="mn">名前</label><input id="mn" data-m="name"></div><div class="fi"><label for="mr">肩書き</label><input id="mr" data-m="role"></div></div>
+<div class="pic"><label class="fl" for="mf">写真（丸く切り抜かれます）</label><input type="file" id="mf" accept="image/*"><div class="row"><span class="fl">大きさ</span><input type="range" id="mz" min="100" max="300" value="${Math.round(sl.z*100)}" aria-label="写真の大きさ"><button class="btn t" type="button" id="mrs">位置を戻す</button><button class="btn t" type="button" id="mcl">外す</button></div></div>
+<h3>いつもの活動</h3>
+<div class="f2"><div class="fi"><label for="mat">朝の時間</label><input id="mat" data-m="amT" placeholder="7:00-8:30"></div><div class="fi"><label for="map">朝の場所</label><input id="map" data-m="amP" list="pl${i}"></div></div>
+<div class="f2"><div class="fi"><label for="mpt">夕の時間</label><input id="mpt" data-m="pmT" placeholder="17:30-19:00"></div><div class="fi"><label for="mpp">夕の場所</label><input id="mpp" data-m="pmP" list="pl${i}"></div></div>
+<div class="fi"><label for="mpl">よく立つ場所（1行に1つ。日ごとの欄で選べます）</label><textarea id="mpl" data-m="places" rows="3"></textarea></div>
+<datalist id="pl${i}"></datalist>
+<h3>日ごとの予定</h3><div id="dl"></div>
+<button class="btn t" type="button" id="mdel">このメンバーを外す</button>`;
+  box.querySelectorAll("[data-m]").forEach(el=>{el.value=m[el.dataset.m]||"";el.addEventListener("input",()=>{m[el.dataset.m]=el.value;if(el.dataset.m==="places")dlist();if(el.dataset.m==="name")tabsUI();redo()})});
+  const dlist=()=>{const dl=box.querySelector("datalist");dl.innerHTML="";m.places.split("\n").map(s=>s.trim()).filter(Boolean).forEach(p=>{const o=document.createElement("option");o.value=p;dl.appendChild(o)})};dlist();
+  $("mf").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{sl.img=await MK.readImg(f);sl.px=sl.py=0;sl.z=1;$("mz").value=100;redo()}catch(_){MK.toast("この画像は読み込めませんでした")}});
+  $("mz").addEventListener("input",e=>{sl.z=e.target.value/100;redo()});
+  $("mrs").onclick=()=>{sl.px=sl.py=0;sl.z=1;$("mz").value=100;redo()};
+  $("mcl").onclick=()=>{sl.img=null;$("mf").value="";redo()};
+  sl.sync=()=>{const z=$("mz");if(z)z.value=Math.round(sl.z*100)};
+  $("mdel").onclick=()=>{M.splice(i,1);S.splice(i,1);S.push(MK.slot());tab=0;tabsUI();memUI();redo()};
+  const dl=$("dl");
+  dates().forEach((d,j)=>{
+    const dd=m.days[j]||(m.days[j]={m:"both",a:"",p:""});
+    const r=document.createElement("div");r.className="dayr";
+    r.innerHTML=`<b></b><select aria-label="この日の予定">${MODES.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select><div class="chg"><label style="margin:0;font-weight:500"><small>朝（時間 場所）</small><input data-x="a" list="pl${i}" placeholder="7:00-8:30 〇〇駅"></label><label style="margin:0;font-weight:500"><small>夕（時間 場所）</small><input data-x="p" list="pl${i}" placeholder="17:30-19:00 〇〇駅"></label></div>`;
+    r.querySelector("b").textContent=`${MK.md(d)}（${MK.wd(d)}）`;
+    const sel=r.querySelector("select"),chg=r.querySelector(".chg");sel.value=dd.m;chg.hidden=dd.m!=="chg";
+    r.querySelectorAll("[data-x]").forEach(inp=>{inp.value=dd[inp.dataset.x]||"";inp.addEventListener("input",()=>{dd[inp.dataset.x]=inp.value;redo()})});
+    sel.addEventListener("change",()=>{dd.m=sel.value;chg.hidden=dd.m!=="chg";
+      if(dd.m==="chg"){const ua=usual(m,"a"),up=usual(m,"p");if(!dd.a&&ua)dd.a=`${ua.t} ${ua.p}`.trim();if(!dd.p&&up)dd.p=`${up.t} ${up.p}`.trim();r.querySelectorAll("[data-x]").forEach(inp=>inp.value=dd[inp.dataset.x]||"")}
+      redo()});
+    dl.appendChild(r);
+  });
+}
+
+/* ---------- 描画 ---------- */
+function render(){
+  V=MK.vals($("basic"));
+  const W=1080,H=+V.size||1350;if(cv.height!==H){cv.height=H}
+  const P=MK.PAL[V.pal]||MK.PAL.blue,light=MK.light(P.bg),hInk=light?P.dark:"#FFFFFF",ds=dates(),n=Math.max(1,M.length);
+  ctx.clearRect(0,0,W,H);ctx.fillStyle="#FFFFFF";ctx.fillRect(0,0,W,H);
+  const hh=H>1500?300:232;MK.bg(ctx,"diag",0,0,W,hh,P);
+  if(V.shibu.trim())MK.line(ctx,V.shibu.trim(),60,74,{w:700,s:28,f:"goth",fill:hInk},W-120);
+  if(V.title.trim())MK.line(ctx,V.title.trim(),60,hh>260?190:166,{w:900,s:hh>260?92:80,f:"goth",fill:hInk},W-120);
+  if(ds.length){const a=ds[0],b=ds[ds.length-1];MK.line(ctx,`${MK.md(a)}（${MK.wd(a)}）〜${MK.md(b)}（${MK.wd(b)}）`,60,hh-30,{w:700,s:38,f:"goth",fill:hInk},W-120)}
+  /* メンバーの見出し */
+  const dw=150,gx=40+dw,cw=(W-40-gx)/n,y0=hh+14,mh=H>1500?176:166;
+  M.forEach((m,i)=>{
+    const cx=gx+cw*i+cw/2,r=48,cy=y0+58,sl=S[i];
+    ctx.save();ctx.beginPath();ctx.arc(cx,cy,r+6,0,Math.PI*2);ctx.fillStyle=P.bg;ctx.fill();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle="#EAF2FB";ctx.fill();ctx.clip();
+    if(sl.img)MK.photo(ctx,sl,cx-r,cy-r,r*2,r*2);else MK.silhouette(ctx,cx-r,cy-r*.8,r*2,r*1.8,"#B9CDE3");
+    ctx.restore();sl.r={x:cx-r,y:cy-r,w:r*2,h:r*2};
+    if(m.name.trim())MK.line(ctx,m.name.trim(),cx,y0+142,{w:900,s:32,f:"goth",fill:"#0B0E14"},cw-16,"center");
+    if(m.role.trim())MK.line(ctx,m.role.trim(),cx,y0+170,{w:700,s:20,f:"goth",fill:"#55657A"},cw-16,"center");
+  });
+  /* 日ごとの行 */
+  const fh=(V.note.trim()?44:0)+(V.tags.trim()?44:0)+(V.note.trim()||V.tags.trim()?28:0),top=y0+mh+10,bot=H-fh-14,rh=(bot-top)/ds.length;
+  ds.forEach((d,j)=>{
+    const ry=top+j*rh,mid=ry+rh/2;
+    ctx.fillStyle=j%2?"#FFFFFF":"#F3F8FD";ctx.fillRect(30,ry,W-60,rh);
+    const wc=MK.wdColor(d,P.dark);
+    MK.line(ctx,MK.md(d),40+dw/2,mid+4,{w:700,s:Math.min(44,rh*.36),f:"num",fill:"#0B0E14"},dw-20,"center");
+    const ws=Math.min(24,rh*.2),wt=MK.wd(d);ctx.fillStyle=wc;MK.rr(ctx,40+dw/2-ws*.9,mid+12,ws*1.8,ws*1.4,ws*.4);ctx.fill();MK.draw(ctx,wt,40+dw/2,mid+12+ws*1.05,{w:900,s:ws,f:"goth",fill:"#FFFFFF"},"center");
+    M.forEach((m,i)=>{
+      const x=gx+cw*i+12,w=cw-24,e=entries(m,m.days[j]||{m:"both"});
+      if(e===null){MK.draw(ctx,"お休み",x+w/2,mid+10,{w:700,s:Math.min(28,rh*.24),f:"goth",fill:"#9AA8B8"},"center");return}
+      if(!e.length)return;
+      const eh=rh/e.length;
+      e.forEach((it,k)=>{
+        const ey=ry+k*eh,ts=Math.min(30,eh*.34),ps=Math.min(34,eh*.4);
+        const tagc=it.k==="朝"?P.ac:P.bg,tagi=it.k==="朝"?(MK.light(P.ac)?P.dark:"#FFFFFF"):(light?P.dark:"#FFFFFF");
+        const ty=ey+eh*.08;
+        ctx.fillStyle=tagc;MK.rr(ctx,x,ty,ts*1.5,ts*1.3,ts*.35);ctx.fill();MK.draw(ctx,it.k,x+ts*.75,ty+ts*.98,{w:900,s:ts*.86,f:"goth",fill:tagi},"center");
+        if(it.t)MK.line(ctx,it.t,x+ts*1.75,ty+ts*1.0,{w:700,s:ts*.92,f:"num",fill:"#0B0E14"},w-ts*1.75);
+        if(it.p)MK.line(ctx,it.p,x,ty+ts*1.3+ps*.98,{w:900,s:ps,f:"goth",fill:"#0B0E14"},w);
+      });
+    });
+  });
+  ctx.strokeStyle="#DCE6F1";ctx.lineWidth=2;for(let i=0;i<=n;i++){const x=gx+cw*i;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bot);ctx.stroke()}
+  /* 注意書き・タグ */
+  if(fh){ctx.fillStyle=P.band;ctx.fillRect(0,H-fh,W,fh);let fy=H-fh+14;if(V.note.trim()){fy+=34;MK.line(ctx,V.note.trim(),W/2,fy,{w:700,s:24,f:"goth",fill:P.bandInk},W-80,"center")}if(V.tags.trim()){fy+=44;MK.line(ctx,V.tags.trim(),W/2,fy,{w:900,s:30,f:"goth",fill:MK.light(P.band)?P.dark:P.ac==="#FFFFFF"?"#FFFFFF":P.ac},W-80,"center")}}
+  MK.touch&&MK.touch();
+  MK.loadFonts(render);
+}
+MK.touch=MK.pan(cv,()=>S.slice(0,M.length),render);
+const save=MK.later(()=>store.set({v:MK.vals($("basic")),m:M}));
+const redo=MK.later(()=>{render();save()});
+$("basic").addEventListener("input",()=>{redo();if(tab)memUI()});
+MK.onSeg($("basic"),()=>{redo()});
+$("start").addEventListener("change",()=>{V=MK.vals($("basic"))});
+$("rst").addEventListener("click",()=>{MK.fill($("basic"),DEF);M=DEFM();tab=0;tabsUI();memUI();redo()});
+$("clr").addEventListener("click",()=>{M.forEach(m=>m.days.forEach(d=>{d.m="both";d.a="";d.p=""}));memUI();redo()});
+const doSave=()=>MK.savePNG(cv,MK.fname(`週間予定_${V.start}`,"png"));
+$("save").addEventListener("click",doSave);$("save2").addEventListener("click",doSave);
+V=MK.vals($("basic"));tabsUI();memUI();render();
+}
+</script>
+</body>
+</html>
