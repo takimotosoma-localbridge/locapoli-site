@@ -1,0 +1,391 @@
+/* ろかぽり ツール共通：文字の配置・縦書き・写真の移動・背景の柄・保存 */
+(()=>{
+"use strict";
+const MK=window.MK={};
+
+/* ---------- 書体 ---------- */
+const F=MK.F={
+  goth:'"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif',
+  maru:'"Zen Maru Gothic","Hiragino Maru Gothic ProN","Zen Kaku Gothic New","Noto Sans CJK JP",sans-serif',
+  min:'"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif',
+  fude:'"Yuji Syuku","Zen Old Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif',
+  num:'"Oswald","Zen Kaku Gothic New","Hiragino Sans","Noto Sans CJK JP",sans-serif'
+};
+MK.font=(w,s,f)=>`${w} ${Math.max(1,Math.round(s))}px ${F[f]||f}`;
+
+/* 使った文字だけ取り寄せ、届いたら描き直す */
+const want=new Map(),got=new Map();
+MK.need=(font,text)=>{
+  if(!document.fonts||!text)return;
+  const key=font.replace(/\b\d+(\.\d+)?px/,"16px");
+  let s=want.get(key);if(!s)want.set(key,s=new Set());
+  for(const c of String(text))s.add(c);
+};
+MK.loadFonts=cb=>{
+  if(!document.fonts)return;
+  const jobs=[];
+  for(const [key,set] of want){
+    let g=got.get(key);if(!g)got.set(key,g=new Set());
+    let t="";for(const c of set)if(!g.has(c)){g.add(c);t+=c}
+    if(t)jobs.push(document.fonts.load(key,t).catch(()=>{}));
+  }
+  want.clear();
+  if(jobs.length)Promise.all(jobs).then(()=>{cb&&cb()});
+};
+
+/* ---------- 文字 ---------- */
+MK.set=(ctx,st,text)=>{ctx.font=MK.font(st.w,st.s,st.f);MK.need(ctx.font,text)};
+MK.tw=(ctx,st,text)=>{MK.set(ctx,st,text);return ctx.measureText(String(text)).width};
+MK.fitW=(ctx,text,maxW,st,min=8)=>{const w=MK.tw(ctx,st,text);return w>maxW&&w>0?{...st,s:Math.max(min,st.s*maxW/w)}:st};
+MK.draw=(ctx,text,x,y,st,align="left",base="alphabetic")=>{
+  text=String(text);if(!text)return;
+  MK.set(ctx,st,text);ctx.textAlign=align;ctx.textBaseline=base;
+  if(st.shadow){ctx.fillStyle=st.shadow;ctx.fillText(text,x+(st.sx??st.s*.07),y+(st.sy??st.s*.07))}
+  if(st.stroke){ctx.save();ctx.lineJoin="round";ctx.miterLimit=2;ctx.strokeStyle=st.stroke;ctx.lineWidth=st.sw??st.s*.16;ctx.strokeText(text,x,y);ctx.restore()}
+  ctx.fillStyle=st.fill||"#000";ctx.fillText(text,x,y);
+};
+const NOHEAD="、。，．,.・：；？！?!ー〜～）」』】〕〉》”’ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ々…‥";
+MK.wrap=(ctx,text,maxW,st)=>{
+  MK.set(ctx,st,text);const out=[];
+  for(const para of String(text).split("\n")){
+    let line="";
+    for(const ch of para){
+      if(line&&ctx.measureText(line+ch).width>maxW){
+        if(NOHEAD.includes(ch)&&line.length>1){out.push(line.slice(0,-1));line=line.slice(-1)+ch}
+        else{out.push(line);line=ch}
+      }else line+=ch;
+    }
+    out.push(line);
+  }
+  return out;
+};
+/* 枠に収まるまで文字を小さくして折り返す */
+MK.fitBox=(ctx,text,maxW,maxH,st,lh=1.3,min=10)=>{
+  let s=st.s,lines=[];
+  for(let i=0;i<60;i++){
+    const t={...st,s};lines=MK.wrap(ctx,text,maxW,t);
+    if(lines.length*s*lh<=maxH||s<=min)break;
+    s=Math.max(min,s*.94);
+  }
+  return {st:{...st,s},lines};
+};
+/* 数字だけ英字書体にした行 */
+MK.segs=(text,st,numW)=>{
+  const out=[];const re=/([0-9０-９][0-9０-９:：.\/／〜~\-－]*)/g;let last=0,m;text=String(text);
+  while((m=re.exec(text))){
+    if(m.index>last)out.push({t:text.slice(last,m.index),st});
+    out.push({t:m[1].replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/：/g,":").replace(/／/g,"/").replace(/～/g,"〜"),st:{...st,f:"num",w:numW||700,s:st.s*1.08}});
+    last=m.index+m[1].length;
+  }
+  if(last<text.length)out.push({t:text.slice(last),st});
+  return out;
+};
+MK.richW=(ctx,segs)=>segs.reduce((a,g)=>a+MK.tw(ctx,g.st,g.t)+(g.gap||0),0);
+MK.scale=(segs,k)=>segs.map(g=>({...g,st:{...g.st,s:g.st.s*k},gap:(g.gap||0)*k,dy:(g.dy||0)*k}));
+MK.rich=(ctx,segs,x,y,align="left")=>{
+  const ws=segs.map(g=>MK.tw(ctx,g.st,g.t)+(g.gap||0));const W=ws.reduce((a,b)=>a+b,0);
+  let xx=align==="center"?x-W/2:align==="right"?x-W:x;
+  segs.forEach((g,i)=>{MK.draw(ctx,g.t,xx,y+(g.dy||0),g.st,"left","alphabetic");xx+=ws[i]});
+  return W;
+};
+/* 幅に収まるよう縮めて描く（数字は英字書体） */
+MK.line=(ctx,text,x,y,st,maxW,align="left",numW)=>{
+  let sg=MK.segs(text,st,numW);const w=MK.richW(ctx,sg);
+  if(maxW&&w>maxW)sg=MK.scale(sg,maxW/w);
+  return MK.rich(ctx,sg,x,y,align);
+};
+
+/* ---------- 縦書き ---------- */
+const ROT="ー－―‐-〜～…‥（）「」『』【】〔〕〈〉《》()[]{}＝=→←";
+const SMALL="ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ";
+const PUNC="、。，．";
+const units=text=>{
+  const u=[],a=[...String(text)];
+  for(let i=0;i<a.length;i++){
+    const c=a[i];
+    if(/[0-9A-Za-z!?]/.test(c)){let j=i;while(j<a.length&&/[0-9A-Za-z!?.:]/.test(a[j]))j++;const run=a.slice(i,j).join("");u.push({t:run,k:run.length<=2?"h":"r"});i=j-1;continue}
+    if(c===" "||c==="　"){u.push({t:c,k:"sp"});continue}
+    u.push({t:c,k:ROT.includes(c)?"r":SMALL.includes(c)?"s":PUNC.includes(c)?"p":"c"});
+  }
+  return u;
+};
+MK.vh=(ctx,text,st,lh=1.02)=>{
+  MK.set(ctx,st,text);let h=0;
+  for(const u of units(text))h+=u.k==="r"&&u.t.length>1?ctx.measureText(u.t).width+st.s*.12:u.k==="sp"?st.s*.5:st.s*lh;
+  return h;
+};
+MK.vfit=(ctx,text,maxH,st,min=10,lh=1.02)=>{const h=MK.vh(ctx,text,st,lh);return h>maxH&&h>0?{...st,s:Math.max(min,st.s*maxH/h)}:st};
+MK.vdraw=(ctx,text,cx,y,st,lh=1.02)=>{
+  MK.set(ctx,st,text);ctx.textAlign="center";ctx.textBaseline="middle";
+  const s=st.s;let yy=y;
+  const put=(t,x,yc,rot,sx)=>{
+    ctx.save();ctx.translate(x,yc);if(rot)ctx.rotate(Math.PI/2);if(sx)ctx.scale(sx,1);
+    if(st.shadow){ctx.fillStyle=st.shadow;ctx.fillText(t,s*.06,s*.06)}
+    if(st.stroke){ctx.lineJoin="round";ctx.strokeStyle=st.stroke;ctx.lineWidth=st.sw??s*.16;ctx.strokeText(t,0,0)}
+    ctx.fillStyle=st.fill||"#000";ctx.fillText(t,0,0);ctx.restore();
+  };
+  for(const u of units(text)){
+    if(u.k==="sp"){yy+=s*.5;continue}
+    if(u.k==="r"&&u.t.length>1){const w=ctx.measureText(u.t).width;put(u.t,cx,yy+w/2+s*.06,true);yy+=w+s*.12;continue}
+    const yc=yy+s*lh/2;
+    if(u.k==="r")put(u.t,cx,yc,true);
+    else if(u.k==="h"){const w=ctx.measureText(u.t).width;put(u.t,cx,yc,false,w>s*.96?s*.96/w:0)}
+    else if(u.k==="s")put(u.t,cx+s*.1,yc-s*.1);
+    else if(u.k==="p")put(u.t,cx+s*.56,yc-s*.56);
+    else put(u.t,cx,yc);
+    yy+=s*lh;
+  }
+  return yy-y;
+};
+
+/* ---------- 日付 ---------- */
+MK.date=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+MK.wd=d=>"日月火水木金土"[d.getDay()];
+MK.md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+MK.iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+MK.add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+MK.today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+MK.hm=v=>v?String(v).replace(/^0(\d)/,"$1"):"";
+MK.wdColor=(d,base,sat="#2F7FD8",sun="#E0464F")=>d.getDay()===0?sun:d.getDay()===6?sat:base;
+
+/* ---------- 図形・色 ---------- */
+MK.rr=(ctx,x,y,w,h,r)=>{r=Math.max(0,Math.min(r,w/2,h/2));ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
+MK.rgba=(c,a)=>{const n=parseInt(String(c).slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+MK.light=c=>{const n=parseInt(String(c).slice(1),16);return .299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255)>165};
+MK.checker=(ctx,x,y,w,h,sz=24)=>{ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.fillStyle="#F4F6F9";ctx.fillRect(x,y,w,h);ctx.fillStyle="#DDE3EA";for(let j=0;j*sz<h;j++)for(let i=(j%2);i*sz<w;i+=2)ctx.fillRect(x+i*sz,y+j*sz,sz,sz);ctx.restore()};
+MK.silhouette=(ctx,x,y,w,h,col)=>{
+  const s=Math.min(w/1.25,h),cx=x+w/2,by=y+h;
+  ctx.save();ctx.fillStyle=col;
+  ctx.beginPath();ctx.arc(cx,by-s*.66,s*.2,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.moveTo(cx-s*.46,by);ctx.bezierCurveTo(cx-s*.46,by-s*.3,cx-s*.3,by-s*.42,cx,by-s*.42);ctx.bezierCurveTo(cx+s*.3,by-s*.42,cx+s*.46,by-s*.3,cx+s*.46,by);ctx.closePath();ctx.fill();
+  ctx.restore();
+};
+/* ろかぽりのだるま（片目＝願かけ／両目＝にっこり） */
+const DB=typeof Path2D!=="undefined"?new Path2D("M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z"):null;
+MK.daruma=(ctx,cx,bottom,h,pose,col="#2068B0")=>{
+  if(!DB)return;const s=h/62;
+  ctx.save();ctx.translate(cx-32*s,bottom-61*s);ctx.scale(s,s);
+  ctx.fillStyle="rgba(0,0,0,.16)";ctx.beginPath();ctx.ellipse(32,60,19,2.6,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=col;ctx.fill(DB);ctx.lineWidth=1.6;ctx.strokeStyle="#fff";ctx.stroke(DB);
+  ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(32,28,14,11.5,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#0B0E14";ctx.beginPath();ctx.arc(26.5,27.5,3.6,0,Math.PI*2);ctx.fill();
+  if(pose==="ryo"){ctx.beginPath();ctx.arc(37.5,27.5,3.6,0,Math.PI*2);ctx.fill()}
+  else{ctx.strokeStyle="#0B0E14";ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(37.5,27.5,3.2,0,Math.PI*2);ctx.stroke()}
+  ctx.strokeStyle="#0B0E14";ctx.lineWidth=2;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(27,34);ctx.quadraticCurveTo(32,pose==="ryo"?38.5:36.8,37,34);ctx.stroke();
+  ctx.strokeStyle="#FFD23F";ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(21,47);ctx.quadraticCurveTo(32,53,43,47);ctx.stroke();
+  ctx.restore();
+};
+/* 吹き出し（しっぽの向き：down/left/right） */
+MK.bubble=(ctx,text,x,y,maxW,st,tail="down",fill="#fff",ink="#0B0E14")=>{
+  if(!text)return null;
+  const pad=st.s*.55,lh=1.3;
+  const fb=MK.fitBox(ctx,text,maxW-pad*2,st.s*lh*2.05,{...st,fill:ink},lh,st.s*.6);
+  const w=Math.min(maxW,Math.max(...fb.lines.map(l=>MK.tw(ctx,fb.st,l)))+pad*2),h=fb.lines.length*fb.st.s*lh+pad*1.5;
+  ctx.save();ctx.shadowColor="rgba(0,0,0,.18)";ctx.shadowBlur=st.s*.4;ctx.shadowOffsetY=st.s*.12;
+  ctx.fillStyle=fill;MK.rr(ctx,x,y,w,h,Math.min(h/2,st.s*.9));ctx.fill();
+  const t=st.s*.7;ctx.beginPath();
+  if(tail==="down"){ctx.moveTo(x+w*.3,y+h-1);ctx.lineTo(x+w*.3+t*.4,y+h+t*1.1);ctx.lineTo(x+w*.3+t*1.3,y+h-1)}
+  else if(tail==="left"){ctx.moveTo(x+1,y+h*.45);ctx.lineTo(x-t*1.1,y+h*.75);ctx.lineTo(x+1,y+h*.75)}
+  else{ctx.moveTo(x+w-1,y+h*.45);ctx.lineTo(x+w+t*1.1,y+h*.75);ctx.lineTo(x+w-1,y+h*.75)}
+  ctx.fill();ctx.restore();
+  fb.lines.forEach((l,i)=>MK.draw(ctx,l,x+w/2,y+pad*.75+i*fb.st.s*lh,fb.st,"center","top"));
+  return {x,y,w,h};
+};
+/* QRコード（qrcode.js を使う） */
+MK.qr=(ctx,text,x,y,size,dark="#0B0E14",light="#FFFFFF")=>{
+  if(!window.qrcode||!text)return false;
+  try{
+    window.qrcode.stringToBytes=window.qrcode.stringToBytesFuncs["UTF-8"]||window.qrcode.stringToBytes;
+    const q=window.qrcode(0,"M");q.addData(String(text),"Byte");q.make();
+    const n=q.getModuleCount(),qz=3,cell=size/(n+qz*2);
+    ctx.fillStyle=light;ctx.fillRect(x,y,size,size);ctx.fillStyle=dark;
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))ctx.fillRect(Math.floor(x+(c+qz)*cell),Math.floor(y+(r+qz)*cell),Math.ceil(cell),Math.ceil(cell));
+    return true;
+  }catch(e){return false}
+};
+
+/* ---------- 配色 ---------- */
+MK.PAL={
+  blue:{name:"ろかぽりブルー",bg:"#2068B0",bg2:"#4FA8E8",ac:"#FFD23F",ink:"#FFFFFF",dark:"#0B2A4F",sub:"#DDF0FF",band:"#0B3D73",bandInk:"#FFFFFF",tag:"#FFD23F",tagInk:"#0B2A4F",plate:"#FFFFFF",plateInk:"#0B2A4F",hi:"#FFD23F"},
+  sky:{name:"青空と黄色",bg:"#2E9DEB",bg2:"#A9DCFB",ac:"#FFE03A",ink:"#FFFFFF",dark:"#0B2C55",sub:"#F0FAFF",band:"#0B5CA8",bandInk:"#FFFFFF",tag:"#FFE03A",tagInk:"#0B2C55",plate:"#FFFFFF",plateInk:"#0B2C55",hi:"#FFE03A"},
+  navy:{name:"紺とオレンジ",bg:"#0F2B5B",bg2:"#2E5FA8",ac:"#FF8A1F",ink:"#FFFFFF",dark:"#0F2B5B",sub:"#D6E4FA",band:"#FF8A1F",bandInk:"#FFFFFF",tag:"#FF8A1F",tagInk:"#FFFFFF",plate:"#FFFFFF",plateInk:"#0F2B5B",hi:"#FF8A1F"},
+  clean:{name:"すっきり白",bg:"#FFFFFF",bg2:"#CFE5F7",ac:"#2068B0",ink:"#0B2A4F",dark:"#0B2A4F",sub:"#3D5878",band:"#2068B0",bandInk:"#FFFFFF",tag:"#2068B0",tagInk:"#FFFFFF",plate:"#2068B0",plateInk:"#FFFFFF",hi:"#A6DBFF"},
+  soft:{name:"やわらか",bg:"#FFF3E2",bg2:"#FFD6BF",ac:"#2E9DEB",ink:"#33295A",dark:"#33295A",sub:"#655A85",band:"#2E9DEB",bandInk:"#FFFFFF",tag:"#FF6F7D",tagInk:"#FFFFFF",plate:"#FFFFFF",plateInk:"#33295A",hi:"#FFE03A"},
+  red:{name:"紅白",bg:"#D7263D",bg2:"#F35B6D",ac:"#FFFFFF",ink:"#FFFFFF",dark:"#6E0B19",sub:"#FFE3E7",band:"#1C1C1C",bandInk:"#FFFFFF",tag:"#FFFFFF",tagInk:"#D7263D",plate:"#FFFFFF",plateInk:"#1C1C1C",hi:"#FFD23F"}
+};
+
+/* ---------- 背景の柄 ---------- */
+const rnd=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+MK.BG=[["wave","ウェーブ"],["flow","流線"],["diag","斜めライン"],["dots","ドット"],["burst","放射"],["poly","幾何学"],["circle","サークル"],["hex","ヘキサゴン"],["speed","集中線"],["ring","リング"],["stripe","ストライプ"],["check","チェック"],["sky","やわらかい空"],["grad","グラデーション"],["plain","単色"],["white","白（柄なし）"],["clear","透過（合成用）"]];
+MK.bg=(ctx,k,x,y,w,h,P)=>{
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+  if(k==="clear"){ctx.restore();return}
+  const u=Math.min(w,h)/100,r=rnd(11),A=MK.rgba,c2=P.bg2,ac=P.ac,X2=x+w,Y2=y+h,cx=x+w/2,L=Math.hypot(w,h),lt=MK.light(P.bg),wh=lt?A(c2,.55):"rgba(255,255,255,.14)";
+  ctx.fillStyle=k==="white"?"#FFFFFF":P.bg;ctx.fillRect(x,y,w,h);
+  const blob=(bx,by,br,col)=>{const g=ctx.createRadialGradient(bx,by,0,bx,by,br);g.addColorStop(0,col);g.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=g;ctx.fillRect(bx-br,by-br,br*2,br*2)};
+  switch(k){
+  case "wave":
+    for(let i=0;i<3;i++){const yy=y+h*(.6+i*.12);ctx.beginPath();ctx.moveTo(x,Y2);ctx.lineTo(x,yy);for(let t=0;t<=1.0001;t+=.01)ctx.lineTo(x+w*t,yy+Math.sin(t*Math.PI*2*(1.1+i*.35)+i*1.7)*u*(4.2-i));ctx.lineTo(X2,Y2);ctx.closePath();ctx.fillStyle=i===2?A(c2,.5):i===1?wh:A(c2,.28);ctx.fill()}
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+h*.1);for(let t=0;t<=1.0001;t+=.01)ctx.lineTo(x+w*t,y+h*.1+Math.sin(t*Math.PI*2.3+1)*u*2.4);ctx.lineTo(X2,y);ctx.closePath();ctx.fillStyle=A(c2,.3);ctx.fill();break;
+  case "flow":
+    for(let i=0;i<7;i++){ctx.beginPath();const y0=y+h*(.15+i*.13),amp=h*(.12+r()*.1);ctx.moveTo(x-w*.05,y0);ctx.bezierCurveTo(x+w*.3,y0-amp,x+w*.6,y0+amp,X2+w*.05,y0-amp*.4);ctx.lineWidth=u*(1.2+r()*5);ctx.strokeStyle=i===3?A(ac,.85):i%2?wh:A(c2,.4);ctx.stroke()}break;
+  case "diag":
+    ctx.translate(cx,y+h/2);ctx.rotate(-Math.PI/6);
+    ctx.fillStyle=A(c2,lt?.5:.3);for(let i=-L;i<L;i+=u*10)ctx.fillRect(i,-L,u*3.2,2*L);
+    ctx.fillStyle=ac;ctx.fillRect(-L,L*.24,2*L,u*2.2);ctx.fillStyle=A(c2,.55);ctx.fillRect(-L,-L*.3,2*L,u*1.2);break;
+  case "dots":{
+    const sp=u*4.2;for(let yy=y+sp/2;yy<Y2;yy+=sp)for(let xx=x+sp/2;xx<X2;xx+=sp){const d=Math.hypot(xx-X2,yy-Y2)/L,rr=sp*.42*Math.max(0,1-d*1.6);if(rr>.6){ctx.fillStyle=A(c2,lt?.75:.5);ctx.beginPath();ctx.arc(xx,yy,rr,0,Math.PI*2);ctx.fill()}const d2=Math.hypot(xx-x,yy-y)/L,r2=sp*.3*Math.max(0,1-d2*2.6);if(r2>.6){ctx.fillStyle=A(ac,.8);ctx.beginPath();ctx.arc(xx,yy,r2,0,Math.PI*2);ctx.fill()}}
+    break}
+  case "burst":{
+    const ox=cx,oy=y+h*.42,n=28;for(let i=0;i<n;i+=2){ctx.beginPath();ctx.moveTo(ox,oy);ctx.arc(ox,oy,L,i/n*Math.PI*2,(i+1)/n*Math.PI*2);ctx.closePath();ctx.fillStyle=A(c2,lt?.4:.22);ctx.fill()}
+    blob(ox,oy,Math.min(w,h)*.45,lt?"rgba(255,255,255,.9)":"rgba(255,255,255,.22)");break}
+  case "poly":
+    for(let i=0;i<16;i++){ctx.beginPath();const px=x+r()*w,py=y+r()*h,s=u*(14+r()*26);ctx.moveTo(px,py-s);ctx.lineTo(px+s*(.6+r()*.5),py+s*.6);ctx.lineTo(px-s*(.6+r()*.5),py+s*(.3+r()*.5));ctx.closePath();ctx.fillStyle=i%7===0?A(ac,.75):i%2?wh:A(c2,lt?.45:.24);ctx.fill()}break;
+  case "circle":
+    for(let i=0;i<7;i++){ctx.beginPath();ctx.arc(x+r()*w,y+r()*h,u*(10+r()*30),0,Math.PI*2);ctx.fillStyle=i%2?wh:A(c2,lt?.5:.28);ctx.fill()}
+    ctx.beginPath();ctx.arc(x+w*.86,y+h*.16,u*9,0,Math.PI*2);ctx.lineWidth=u*1.6;ctx.strokeStyle=ac;ctx.stroke();break;
+  case "hex":{
+    const R=u*6.5,dx=R*Math.sqrt(3),dy=R*1.5;let k2=0;
+    for(let row=-1;row*dy<h+R;row++)for(let col=-1;col*dx<w+dx;col++){const hx=x+col*dx+(row%2?dx/2:0),hy=y+row*dy;ctx.beginPath();for(let a=0;a<6;a++){const t=Math.PI/3*a+Math.PI/6;ctx.lineTo(hx+R*.92*Math.cos(t),hy+R*.92*Math.sin(t))}ctx.closePath();const f=r();k2++;if(f<.12){ctx.fillStyle=A(c2,lt?.6:.35);ctx.fill()}else if(f>.985){ctx.fillStyle=A(ac,.85);ctx.fill()}else{ctx.lineWidth=u*.25;ctx.strokeStyle=lt?A(c2,.8):"rgba(255,255,255,.16)";ctx.stroke()}}
+    break}
+  case "speed":{
+    const ox=cx,oy=y+h/2,R0=Math.min(w,h)*.42;for(let i=0;i<150;i++){const t=r()*Math.PI*2,wd=.004+r()*.012;ctx.beginPath();ctx.moveTo(ox+Math.cos(t)*R0*(1+r()*.4),oy+Math.sin(t)*R0*(1+r()*.4));ctx.lineTo(ox+Math.cos(t-wd)*L,oy+Math.sin(t-wd)*L);ctx.lineTo(ox+Math.cos(t+wd)*L,oy+Math.sin(t+wd)*L);ctx.closePath();ctx.fillStyle=lt?A(c2,.9):"rgba(255,255,255,.3)";ctx.fill()}
+    break}
+  case "ring":
+    for(const [ox,oy] of [[x,Y2],[X2,y]])for(let i=1;i<9;i++){ctx.beginPath();ctx.arc(ox,oy,u*6.5*i,0,Math.PI*2);ctx.lineWidth=u*(i%3===0?1.8:.9);ctx.strokeStyle=i===4?A(ac,.9):lt?A(c2,.9):A(c2,.42);ctx.stroke()}break;
+  case "stripe":
+    for(let i=0;x+i*u*12<X2;i++){ctx.fillStyle=lt?A(c2,.45):A(c2,.22);ctx.fillRect(x+i*u*12,y,u*6,h)}
+    ctx.fillStyle=ac;ctx.fillRect(x,Y2-u*1.6,w,u*1.6);break;
+  case "check":
+    ctx.fillStyle=lt?A(c2,.4):A(c2,.2);for(let i=0;x+i*u*16<X2;i++)ctx.fillRect(x+i*u*16,y,u*8,h);for(let j=0;y+j*u*16<Y2;j++)ctx.fillRect(x,y+j*u*16,w,u*8);break;
+  case "sky":{
+    const g=ctx.createLinearGradient(x,y,x,Y2);g.addColorStop(0,P.bg);g.addColorStop(1,lt?P.bg:c2);ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+    for(let i=0;i<9;i++)blob(x+r()*w,y+r()*h,u*(14+r()*26),lt?A(c2,.55):"rgba(255,255,255,.32)");break}
+  case "grad":{
+    const g=ctx.createLinearGradient(x,y,X2,Y2);g.addColorStop(0,P.bg);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+    blob(x+w*.2,y+h*.15,Math.min(w,h)*.6,"rgba(255,255,255,.18)");break}
+  }
+  ctx.restore();
+};
+
+/* ---------- 写真 ---------- */
+MK.readImg=file=>new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const k=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight));if(k>=1)return res(im);const c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c)};
+  im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("image"))};
+  im.src=url;
+});
+MK.slot=()=>({img:null,px:0,py:0,z:1,r:null});
+const dims=im=>[im.naturalWidth||im.width,im.naturalHeight||im.height];
+/* mode: cover（枠いっぱい）／fit（切り抜き写真を下にそろえる） */
+MK.photo=(ctx,sl,x,y,w,h,o={})=>{
+  sl.r={x:o.hx??x,y:o.hy??y,w:o.hw??w,h:o.hh??h};
+  if(!sl.img)return false;
+  const [iw,ih]=dims(sl.img),mode=o.mode||"cover";let s,dw,dh,dx,dy;
+  if(mode==="cover"){
+    s=Math.max(w/iw,h/ih)*Math.max(1,sl.z);dw=iw*s;dh=ih*s;
+    const bx=x+(w-dw)/2,by=y+(h-dh)*(o.fy??.22);
+    sl.px=Math.min(x-bx,Math.max(x+w-dw-bx,sl.px));sl.py=Math.min(y-by,Math.max(y+h-dh-by,sl.py));
+    dx=bx+sl.px;dy=by+sl.py;
+  }else{
+    s=Math.min(w/iw,h/ih)*sl.z;dw=iw*s;dh=ih*s;
+    sl.px=Math.max(-w,Math.min(w,sl.px));sl.py=Math.max(-h,Math.min(h,sl.py));
+    dx=x+(w-dw)/2+sl.px;dy=y+h-dh+sl.py;
+  }
+  ctx.drawImage(sl.img,dx,dy,dw,dh);return true;
+};
+/* 端を溶かす写真（t/b/l/r＝上下左右を溶かす幅の割合） */
+MK.photoFade=(ctx,sl,x,y,w,h,o={})=>{
+  if(!sl.img){sl.r={x,y,w,h};return false}
+  const c=sl.off||(sl.off=document.createElement("canvas"));c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));
+  const g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);
+  MK.photo(g,sl,0,0,c.width,c.height,{mode:o.mode||"cover",fy:o.fy});
+  const t=o.t||0,b=o.b??.28,l=o.l||0,r=o.r||0,Z="rgba(0,0,0,0)";
+  const mask=(gr,a0,a1)=>{gr.addColorStop(0,a0?Z:"#000");if(a0)gr.addColorStop(Math.min(.49,a0),"#000");if(a1)gr.addColorStop(Math.max(.51,1-a1),"#000");gr.addColorStop(1,a1?Z:"#000");g.fillStyle=gr;g.fillRect(0,0,c.width,c.height)};
+  g.globalCompositeOperation="destination-in";
+  if(t||b)mask(g.createLinearGradient(0,0,0,c.height),t,b);
+  if(l||r)mask(g.createLinearGradient(0,0,c.width,0),l,r);
+  g.globalCompositeOperation="source-over";
+  ctx.drawImage(c,x,y,w,h);sl.r={x,y,w,h};return true;
+};
+MK.bindSlot=(sl,ids,redraw)=>{
+  const g=id=>id?document.getElementById(id):null,f=g(ids.file),z=g(ids.zoom),r=g(ids.reset),x=g(ids.clear);
+  f&&f.addEventListener("change",async()=>{const file=f.files&&f.files[0];if(!file)return;try{sl.img=await MK.readImg(file);sl.px=sl.py=0;sl.z=1;if(z)z.value=100;redraw()}catch(e){MK.toast("この画像は読み込めませんでした（JPEG・PNGでお試しください）")}});
+  z&&z.addEventListener("input",()=>{sl.z=z.value/100;redraw()});
+  r&&r.addEventListener("click",()=>{sl.px=sl.py=0;sl.z=1;if(z)z.value=100;redraw()});
+  x&&x.addEventListener("click",()=>{sl.img=null;if(f)f.value="";redraw()});
+  sl.sync=()=>{if(z)z.value=Math.round(sl.z*100)};
+};
+/* プレビューの上でドラッグ＝位置、ホイール・2本指＝大きさ */
+MK.pan=(cv,getSlots,redraw)=>{
+  const pts=new Map();let act=null;
+  const P=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)*cv.width/b.width,y:(e.clientY-b.top)*cv.height/b.height}};
+  const hit=p=>{const ss=getSlots();for(let i=ss.length-1;i>=0;i--){const s=ss[i];if(s&&s.img&&s.r&&p.x>=s.r.x&&p.x<=s.r.x+s.r.w&&p.y>=s.r.y&&p.y<=s.r.y+s.r.h)return s}return null};
+  cv.addEventListener("pointerdown",e=>{const p=P(e);if(!pts.size){act=hit(p);if(!act)return}pts.set(e.pointerId,p);try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  cv.addEventListener("pointermove",e=>{
+    if(!act||!pts.has(e.pointerId))return;const p=P(e),q=pts.get(e.pointerId);
+    if(pts.size===1){act.px+=p.x-q.x;act.py+=p.y-q.y}
+    else{let o=null;for(const [k,v] of pts)if(k!==e.pointerId)o=v;const d0=Math.hypot(q.x-o.x,q.y-o.y),d1=Math.hypot(p.x-o.x,p.y-o.y);if(d0>4){act.z=Math.max(.3,Math.min(5,act.z*d1/d0));act.sync&&act.sync()}}
+    pts.set(e.pointerId,p);redraw();e.preventDefault();
+  });
+  const up=e=>{pts.delete(e.pointerId);if(!pts.size&&act){act=null;MK.onPan&&MK.onPan()}};
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  cv.addEventListener("wheel",e=>{const s=hit(P(e));if(!s)return;e.preventDefault();s.z=Math.max(.3,Math.min(5,s.z*Math.exp(-e.deltaY*.0015)));s.sync&&s.sync();redraw()},{passive:false});
+  return ()=>{const on=getSlots().some(s=>s&&s.img);cv.style.touchAction=on?"none":"auto";cv.style.cursor=on?"grab":"default"};
+};
+
+/* ---------- 入力の読み書き ---------- */
+MK.vals=root=>{
+  const o={};
+  root.querySelectorAll("[data-k]").forEach(el=>{
+    const k=el.dataset.k;
+    if(el.classList.contains("seg")||el.classList.contains("sw")){const b=el.querySelector("[aria-pressed=true]");o[k]=b?b.dataset.v:""}
+    else if(el.type==="checkbox")o[k]=el.checked;
+    else if(el.type!=="file")o[k]=el.value;
+  });
+  return o;
+};
+MK.fill=(root,o)=>{
+  if(!o)return;
+  root.querySelectorAll("[data-k]").forEach(el=>{
+    const k=el.dataset.k;if(!(k in o))return;const v=o[k];
+    if(el.classList.contains("seg")||el.classList.contains("sw")){if(el.querySelector(`[data-v="${CSS.escape(String(v))}"]`))el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===String(v))))}
+    else if(el.type==="checkbox")el.checked=!!v;
+    else if(el.type!=="file")el.value=v;
+  });
+};
+MK.pick=(g,v)=>{g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===String(v))))};
+MK.onSeg=(root,cb)=>{root.addEventListener("click",e=>{const b=e.target.closest(".seg button,.sw button");if(!b||b.disabled||!root.contains(b))return;const g=b.parentElement;if(!g.dataset.k)return;MK.pick(g,b.dataset.v);cb(g.dataset.k,b.dataset.v,b)})};
+MK.opts=(el,list,cur)=>{el.innerHTML=list.map(([v,t,sub])=>`<button type="button" data-v="${v}" aria-pressed="${v===cur}">${t}${sub?`<small>${sub}</small>`:""}</button>`).join("")};
+MK.store=key=>({get(){try{return JSON.parse(localStorage.getItem(key)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}},del(){try{localStorage.removeItem(key)}catch(e){}}});
+MK.later=fn=>{let q=false;return()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;fn()})}};
+
+/* ---------- 保存 ---------- */
+let DL=null;
+try{if(window.claude&&typeof window.claude.use==="function")window.claude.use("downloads").then(d=>{DL=d}).catch(()=>{})}catch(e){}
+MK.toast=(t,ms=2800)=>{let el=document.querySelector(".toast");if(!el){el=document.createElement("div");el.className="toast";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>{el.hidden=true},ms)};
+MK.sheet=(url,kind,label)=>{
+  const s=document.createElement("div");s.className="sheet";
+  s.innerHTML=`<div role="dialog" aria-modal="true" aria-label="できあがり"><b>できあがりました</b><p class="sub">保存されない時は、${kind==="video"?"下の動画のメニュー（︙）から保存してください。":"画像を長押し（パソコンは右クリック）して保存してください。"}</p>${kind==="video"?"<video controls playsinline></video>":"<img alt=\"\">"}<button class="btn" type="button">閉じる</button></div>`;
+  const m=s.querySelector(kind==="video"?"video":"img");m.src=url;if(kind!=="video")m.alt=label||"できあがった画像";
+  const close=()=>s.remove();s.querySelector("button").onclick=close;s.addEventListener("click",e=>{if(e.target===s)close()});
+  document.body.appendChild(s);s.querySelector("button").focus();
+};
+MK.saveBlob=async(blob,name)=>{
+  if(DL){
+    try{await DL.save({filename:name,data:blob});MK.toast("保存しました");return true}
+    catch(e){const c=e&&e.code;if(c==="declined")return false;if(c==="rate_limited"){MK.toast("少し待ってから、もう一度押してください");return false}}
+  }
+  const url=URL.createObjectURL(blob);
+  try{const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
+  if(/^(image|video)\//.test(blob.type))MK.sheet(url,blob.type.startsWith("video")?"video":"image",name);
+  return true;
+};
+MK.savePNG=(cv,name)=>new Promise(res=>cv.toBlob(b=>{if(!b){MK.toast("画像を作れませんでした");res(false);return}res(MK.saveBlob(b,name))},"image/png"));
+MK.fname=(s,ext)=>(String(s||"").trim().replace(/[\\/:*?"<>|#&'%()（）「」［］\[\]\s]+/g,"_").replace(/^_+|_+$/g,"").slice(0,40)||"locapoli")+"."+ext;
+/* 設定ファイル（写真も含めて保存・読み込み） */
+MK.slotData=sl=>{if(!sl||!sl.img)return null;const [iw,ih]=dims(sl.img),k=Math.min(1,1400/Math.max(iw,ih)),c=document.createElement("canvas");c.width=Math.round(iw*k);c.height=Math.round(ih*k);c.getContext("2d").drawImage(sl.img,0,0,c.width,c.height);return{src:c.toDataURL("image/png"),px:sl.px,py:sl.py,z:sl.z}};
+MK.slotLoad=(sl,d)=>new Promise(res=>{if(!d||!d.src){sl.img=null;res();return}const im=new Image();im.onload=()=>{sl.img=im;sl.px=d.px||0;sl.py=d.py||0;sl.z=d.z||1;sl.sync&&sl.sync();res()};im.onerror=()=>res();im.src=d.src});
+MK.saveJSON=(obj,name)=>MK.saveBlob(new Blob([JSON.stringify(obj)],{type:"application/json"}),name);
+MK.readJSON=file=>file.text().then(t=>JSON.parse(t));
+})();
