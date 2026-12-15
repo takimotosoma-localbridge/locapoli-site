@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>為書きメーカー｜ろかぽり</title>
+<meta name="claude:search" content="応援する候補者に贈る為書きを、はがきに近いA4の4分の1サイズ（105×148mm）の縦書き画像で作るツール。祈必勝の文字、肩書きと宛名、応援メッセージ、送る人の丸い写真と名前を入れ、ゴシック・丸ゴシック・筆の書体と2つのデザインから選べる。届いた為書きをA4に4面付けした印刷用シートも作れる。">
+<meta name="description" content="応援する候補者への為書きを、縦書きの画像で作れる無料ツールです。A4に4面付けする印刷シートも作れます。">
+<link rel="canonical" href="https://locapoli.jp/kokumin/tamegaki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ろかぽり">
+<meta property="og:title" content="為書きメーカー｜ろかぽり">
+<meta property="og:description" content="応援する候補者への為書きを、縦書きの画像で作れる無料ツールです。A4に4面付けする印刷シートも作れます。">
+<meta property="og:url" content="https://locapoli.jp/kokumin/tamegaki/">
+<meta property="og:image" content="https://locapoli.jp/assets/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/maker.css">
+<style>
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.slots .pic{gap:6px;padding:10px}
+.slots .pic input{font-size:13px;min-height:40px;padding:6px}
+#sheet{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+</style>
+</head>
+<body>
+
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html">Xまとめ</a>
+    <a href="../index.html#tools" aria-current="page">ツール</a>
+    <a class="cta" href="../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<section class="ph tph">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">ろかぽり</a> ／ <a href="../index.html">国民民主党エリア</a> ／ 為書きメーカー</p>
+    <h1>為書きメーカー</h1>
+    <p class="lead">応援する候補者への為書きを、A4の4分の1（105×148mm）の大きさの画像で作ります。届いた為書きをA4に4面付けする、事務所用の印刷シートも作れます。</p>
+    <nav class="tnav" aria-label="ツール一覧">
+      <a href="../thumbnail/index.html">バナー・サムネ</a>
+      <a href="../frame/index.html">動画フレーム</a>
+      <a href="../video/index.html">ショート動画編集</a>
+      <a href="../ballot/index.html">投票用紙の書き方</a>
+      <a href="../day/index.html">1日の街頭予定</a>
+      <a href="../week/index.html">週間予定表</a>
+      <a href="index.html" aria-current="page">為書き</a>
+      <a href="../neta/index.html">動画ネタおみくじ</a>
+    </nav>
+  </div>
+</section>
+
+<section class="tool">
+  <div class="wrap lay">
+    <div class="form" id="F">
+      <div class="warn"><b>必ず守ってください</b>
+        <ul>
+          <li>為書きの画像をSNSにのせられるのは、立候補の届出のあとから投票日の前日まで（選挙運動の期間）です。告示前と投票日当日はのせないでください。</li>
+          <li>18歳未満の方と、選挙運動が禁じられている立場の方（選挙管理委員会の職員、警察官など）は、為書きを送ったりSNSにのせたりできません。</li>
+          <li>送る時期や、事務所での貼り方は、陣営に確かめてください。作るのはいつでも大丈夫です。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2><span class="n">1</span>デザインと書体</h2>
+        <div><span class="fl">デザイン</span><div class="seg" data-k="ds" id="ds"></div></div>
+        <div><span class="fl">右の大きな文字</span><div class="seg" data-k="hd" id="hd"></div></div>
+        <div><span class="fl">書体</span><div class="seg" data-k="fn" id="fn"></div></div>
+      </div>
+      <div class="card">
+        <h2><span class="n">2</span>候補者の名前</h2>
+        <div class="f2"><div class="fi"><label for="role">肩書き</label><input id="role" data-k="role" value="〇〇市議会議員候補"></div><div class="fi"><label for="rs">大きさ</label><select id="rs" data-k="rs"></select></div></div>
+        <div class="f2"><div class="fi"><label for="to">宛名</label><input id="to" data-k="to" value="ろかぽり太郎"></div><div class="fi"><label for="ns">大きさ</label><select id="ns" data-k="ns"></select></div></div>
+        <div><span class="fl">敬称</span><div class="seg" data-k="hon" id="hon"></div></div>
+      </div>
+      <div class="card">
+        <h2><span class="n">3</span>応援メッセージ</h2>
+        <div class="fi"><label for="msg">メッセージ（縦書き・5行くらいまで）</label><textarea id="msg" data-k="msg" rows="4">地元の声を
+市政に届けてください
+心から応援しています</textarea></div>
+        <div class="fi"><label for="ms">文字の大きさ</label><select id="ms" data-k="ms"></select><p class="sub">行が多い時は、はみ出さないよう自動で少し小さくなります。</p></div>
+      </div>
+      <div class="card">
+        <h2><span class="n">4</span>送る人</h2>
+        <div class="pic">
+          <label class="fl" for="f1">あなたの写真（丸く切り抜かれます・任意）</label><input type="file" id="f1" accept="image/*">
+          <div class="row"><span class="fl">大きさ</span><input type="range" id="z1" min="100" max="300" value="100" aria-label="写真の大きさ"><button class="btn t" type="button" id="r1">位置を戻す</button><button class="btn t" type="button" id="c1">外す</button></div>
+        </div>
+        <div class="f2"><div class="fi"><label for="fid">肩書き・IDなど</label><input id="fid" data-k="fid" value="@locapoli_support"></div><div class="fi"><label for="fnm">名前</label><input id="fnm" data-k="fnm" value="ろかぽり 応援団"></div></div>
+      </div>
+      <div class="card">
+        <h2><span class="n">5</span>保存する</h2>
+        <label class="chk"><input type="checkbox" id="ok1">上の注意を読みました。守ります。</label>
+        <label class="chk"><input type="checkbox" id="ok2">18歳以上で、選挙運動が禁じられている立場ではありません。</label>
+        <div class="row"><button class="btn p" type="button" id="save2" disabled>画像を保存（1240×1754）</button></div>
+        <p class="sub" style="margin:0">印刷する時は、下の「印刷用シート」でA4に4面付けするとちょうどよい大きさになります。</p>
+      </div>
+      <div class="card">
+        <h2><span class="n">＋</span>印刷用シート（A4に4面付け）</h2>
+        <p class="sub" style="margin:-6px 0 0">届いた為書きの画像を4枚まで並べます。真ん中の十字の線で切ると4枚に分かれます。</p>
+        <div class="slots" id="slots"></div>
+        <div class="row"><button class="btn t" type="button" id="put">いま作った為書きを空いている枠に入れる</button><button class="btn t" type="button" id="allclr">全部外す</button></div>
+        <canvas id="sheet" width="2480" height="3508" aria-label="印刷用シートのプレビュー"></canvas>
+        <div class="row"><button class="btn p" type="button" id="psave">印刷用シートを保存（A4・2480×3508）</button></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="cvw"><canvas id="cv" class="main" width="1240" height="1754" aria-label="為書きのプレビュー"></canvas></div>
+      <div class="acts"><button class="btn p" type="button" id="save" disabled>画像を保存</button></div>
+      <p class="msg" id="msg2">保存するには、左の「保存する」の2つのチェックを入れてください。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="gf"><div class="wrap">
+  <div>
+    <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+    <p>為書き・名刺・のぼりなど、選挙で使う印刷物は、ろかぽりの制作チームがお手伝いします。</p>
+  </div>
+  <div><b>ツール</b><a href="../thumbnail/index.html">バナー・サムネメーカー</a><a href="../frame/index.html">動画フレームメーカー</a><a href="../video/index.html">ショート動画 自動編集</a><a href="../ballot/index.html">投票用紙の書き方メーカー</a><a href="../day/index.html">1日の街頭予定メーカー</a><a href="../week/index.html">週間活動予定表メーカー</a><a href="index.html">為書きメーカー</a><a href="../neta/index.html">動画ネタおみくじ</a></div>
+  <div><b>ろかぽり</b><a href="../../index.html">トップ</a><a href="../index.html">国民民主党エリア</a><a href="../x/index.html">議員・予定候補者 Xまとめ</a><a href="../../index.html#entry">制作を相談する</a></div>
+  <p class="copy"><a href="../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="../../assets/maker.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),F=$("F"),cv=$("cv"),ctx=cv.getContext("2d"),W=1240,H=1754;
+MK.opts($("ds"),[["teiban","定番（白と朱）"],["blue","ろかぽりブルー"]],"teiban");
+MK.opts($("hd"),[["祈必勝","祈必勝"],["必勝","必勝"],["祈当選","祈当選"]],"祈必勝");
+MK.opts($("fn"),[["goth","ゴシック"],["maru","丸ゴシック"],["fude","筆"]],"fude");
+MK.opts($("hon"),[["殿","殿"],["様","様"],["先生","先生"],["","なし"]],"殿");
+const SZ=[["s","小"],["m","中"],["l","大"],["xl","特大"]],K={s:.8,m:1,l:1.2,xl:1.42};
+for(const [id,v] of [["rs","m"],["ns","l"],["ms","m"]])$(id).innerHTML=SZ.map(([k,t])=>`<option value="${k}"${k===v?" selected":""}>${t}</option>`).join("");
+const S=MK.slot(),DEF=MK.vals(F),store=MK.store("locapoli-tamegaki-v1");MK.fill(F,store.get());
+let V=DEF;
+
+function paper(D){
+  if(V.ds==="blue"){
+    ctx.fillStyle="#FFFFFF";ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#EEF6FD";[[0,0,1,1],[W,0,-1,1],[0,H,1,-1],[W,H,-1,-1]].forEach(([x,y,sx,sy])=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+sx*300,y);ctx.lineTo(x,y+sy*300);ctx.closePath();ctx.fill()});
+    ctx.strokeStyle="#2068B0";ctx.lineWidth=10;ctx.strokeRect(40,40,W-80,H-80);ctx.strokeStyle="#28B8F0";ctx.lineWidth=4;ctx.strokeRect(60,60,W-120,H-120);
+  }else{
+    ctx.fillStyle="#FBF7EE";ctx.fillRect(0,0,W,H);
+    let s=3;const r=()=>{s=s*16807%2147483647;return s/2147483647};
+    for(let i=0;i<1400;i++){ctx.strokeStyle=`rgba(150,120,80,${.04+r()*.06})`;ctx.lineWidth=1+r()*1.5;ctx.beginPath();const x=r()*W,y=r()*H,a=r()*Math.PI;ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*(8+r()*30),y+Math.sin(a)*(8+r()*30));ctx.stroke()}
+    ctx.strokeStyle="#C8102E";ctx.lineWidth=10;ctx.strokeRect(40,40,W-80,H-80);ctx.lineWidth=4;ctx.strokeRect(60,60,W-120,H-120);
+  }
+}
+function render(){
+  V=MK.vals(F);const blue=V.ds==="blue",red=blue?"#2068B0":"#C8102E",ink="#1A1A1A",bar=blue?"#28B8F0":"#E3B448";
+  const fam=V.fn,wt=fam==="fude"?400:900;
+  ctx.clearRect(0,0,W,H);paper();
+  const top=120,yMax=1290,right=W-110;let x=right;
+  /* 祈必勝 */
+  if(V.hd){let st={w:wt,s:250,f:fam,fill:red};st=MK.vfit(ctx,V.hd,yMax-top-40,st,80,1.0);const h=MK.vh(ctx,V.hd,st,1.0);MK.vdraw(ctx,V.hd,x-st.s/2,top+(yMax-top-h)/2-10,st,1.0);x-=st.s+50}
+  /* 肩書き */
+  const role=V.role.trim();
+  if(role){let st={w:wt,s:54*K[V.rs],f:fam,fill:ink};st=MK.vfit(ctx,role,yMax-top,st,24);MK.vdraw(ctx,role,x-st.s/2,top+10,st);x-=st.s+26}
+  /* 宛名＋敬称 */
+  const to=V.to.trim();
+  if(to){const txt=to+(V.hon?"　"+V.hon:"");let st={w:wt,s:160*K[V.ns],f:fam,fill:ink};st=MK.vfit(ctx,txt,yMax-top-(role?110:30),st,40);MK.vdraw(ctx,txt,x-st.s/2,top+(role?110:30),st);x-=st.s+70}
+  /* メッセージ */
+  const lines=V.msg.split("\n").map(s=>s.trim()).filter(Boolean).slice(0,8);
+  if(lines.length){
+    let ms=60*K[V.ms];const room=x-120,colW=s=>s*1.55;
+    if(colW(ms)*lines.length>room)ms=room/lines.length/1.55;
+    lines.forEach(l=>{const st=MK.vfit(ctx,l,yMax-top-40,{w:wt,s:ms,f:fam},20);ms=Math.min(ms,st.s)});
+    ctx.fillStyle=bar;ctx.fillRect(x,top+20,10,yMax-top-60);
+    let cx=x-30-ms*.7;
+    lines.forEach(l=>{MK.vdraw(ctx,l,cx,top+40,{w:wt,s:ms,f:fam,fill:ink});cx-=colW(ms)});
+  }
+  /* 送る人 */
+  const by=1440,hasP=!!S.img;let tx=120;
+  if(hasP){const cx=250,cy=by+40,r=130;ctx.save();ctx.beginPath();ctx.arc(cx,cy,r+10,0,Math.PI*2);ctx.fillStyle=red;ctx.fill();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();MK.photo(ctx,S,cx-r,cy-r,r*2,r*2);ctx.restore();S.r={x:cx-r,y:cy-r,w:r*2,h:r*2};tx=420}
+  else S.r=null;
+  ctx.strokeStyle=blue?"#BFD8F0":"#E5D6BC";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(110,1340);ctx.lineTo(W-110,1340);ctx.stroke();
+  const fid=V.fid.trim(),fnm=V.fnm.trim();
+  if(fid)MK.line(ctx,fid,tx,by-10,{w:700,s:38,f:fam==="fude"?"goth":fam,fill:"#55657A"},W-130-tx);
+  if(fnm)MK.line(ctx,fnm,tx,by+86,{w:wt,s:80,f:fam,fill:ink},W-130-tx);
+  MK.touch&&MK.touch();
+  MK.loadFonts(render);
+}
+MK.touch=MK.pan(cv,()=>[S],render);
+MK.bindSlot(S,{file:"f1",zoom:"z1",reset:"r1",clear:"c1"},render);
+const save=MK.later(()=>store.set(MK.vals(F)));
+const redo=MK.later(()=>{render();save()});
+F.addEventListener("input",e=>{if(e.target.type!=="file"&&!e.target.closest("#slots"))redo()});
+F.addEventListener("change",e=>{if(e.target.tagName==="SELECT")redo()});
+MK.onSeg(F,()=>redo());
+const gate=()=>{const ok=$("ok1").checked&&$("ok2").checked;$("save").disabled=$("save2").disabled=!ok;$("msg2").textContent=ok?"保存できます。":"保存するには、左の「保存する」の2つのチェックを入れてください。"};
+$("ok1").addEventListener("change",gate);$("ok2").addEventListener("change",gate);
+const doSave=()=>{if(!$("ok1").checked||!$("ok2").checked)return;MK.savePNG(cv,MK.fname(`為書き_${V.to}`,"png"))};
+$("save").addEventListener("click",doSave);$("save2").addEventListener("click",doSave);
+
+/* 印刷用シート */
+const sh=$("sheet"),sctx=sh.getContext("2d"),SL=[null,null,null,null];
+$("slots").innerHTML=[1,2,3,4].map(i=>`<div class="pic"><label class="fl" for="t${i}">${i}枚目</label><input type="file" id="t${i}" accept="image/*"><button class="btn t" type="button" data-x="${i}">外す</button></div>`).join("");
+[1,2,3,4].forEach(i=>{$("t"+i).addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{SL[i-1]=await MK.readImg(f);sheet()}catch(_){MK.toast("この画像は読み込めませんでした")}})});
+$("slots").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;const i=+b.dataset.x;SL[i-1]=null;$("t"+i).value="";sheet()});
+$("put").addEventListener("click",()=>{const i=SL.findIndex(x=>!x);if(i<0){MK.toast("4枠ともうまっています");return}const c=document.createElement("canvas");c.width=W;c.height=H;c.getContext("2d").drawImage(cv,0,0);SL[i]=c;sheet();MK.toast(`${i+1}枚目に入れました`)});
+$("allclr").addEventListener("click",()=>{SL.fill(null);[1,2,3,4].forEach(i=>$("t"+i).value="");sheet()});
+function sheet(){
+  const SW=2480,SH=3508,cw=SW/2,chh=SH/2;
+  sctx.fillStyle="#FFFFFF";sctx.fillRect(0,0,SW,SH);
+  SL.forEach((im,i)=>{const x=(i%2)*cw,y=Math.floor(i/2)*chh;
+    if(im){const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,k=Math.min(cw/iw,chh/ih),dw=iw*k,dh=ih*k;sctx.drawImage(im,x+(cw-dw)/2,y+(chh-dh)/2,dw,dh)}
+    else{sctx.fillStyle="#F3F6FA";sctx.fillRect(x+40,y+40,cw-80,chh-80);MK.draw(sctx,`${i+1}枚目`,x+cw/2,y+chh/2,{w:700,s:80,f:"goth",fill:"#9AA8B8"},"center")}});
+  sctx.save();sctx.setLineDash([30,20]);sctx.strokeStyle="#9AA8B8";sctx.lineWidth=4;sctx.beginPath();sctx.moveTo(cw,0);sctx.lineTo(cw,SH);sctx.moveTo(0,chh);sctx.lineTo(SW,chh);sctx.stroke();sctx.restore();
+}
+$("psave").addEventListener("click",()=>{if(!SL.some(Boolean)){MK.toast("画像を1枚以上入れてください");return}MK.savePNG(sh,"為書き_印刷用シート_A4.png")});
+render();sheet();gate();
+}
+</script>
+</body>
+</html>
