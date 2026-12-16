@@ -71,6 +71,13 @@
 .sw button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--blue)}
 .stage{position:sticky;top:92px;display:block}
 .stage canvas{width:100%;max-width:360px;aspect-ratio:9/16;height:auto;display:block;margin:0 auto;border-radius:16px;background:var(--bluel);box-shadow:0 10px 30px rgba(11,14,20,.08)}
+.pv{position:relative;max-width:360px;margin:0 auto}
+.tc{position:absolute;right:10px;bottom:7.5%;background:rgba(11,14,20,.74);color:#fff;font-size:14px;font-weight:700;line-height:1;padding:7px 10px;border-radius:9px;font-variant-numeric:tabular-nums;letter-spacing:.02em;pointer-events:none}
+.seekw{display:flex;align-items:center;gap:8px;max-width:360px;margin:10px auto 0}
+.seekw input{flex:1;width:auto}
+.seekw .btn{min-height:36px;padding:0 10px;font-size:12px;flex:none}
+.stampw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.stampw .hint{font-size:12px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:center}
 .bar{height:6px;border-radius:99px;background:#DCE5EF;overflow:hidden;margin-top:16px}
 .bar i{display:block;height:100%;width:0;background:var(--blue)}
@@ -89,10 +96,11 @@
       <div><label for="file">動画ファイル</label><input id="file" type="file" accept="video/*"></div>
       <div><label for="role">肩書き</label><input id="role" value="〇〇市議会議員"></div>
       <div><label for="name">名前</label><input id="name" value="ろかぽり 太郎"></div>
-      <div><label for="caps">テロップ（1行＝1枚。「0:05 テキスト」と書くとその秒数から表示）</label><textarea id="caps" rows="6">こんにちは、ろかぽり太郎です
+      <div><label for="caps">テロップ（1行＝1枚。「0:05 テキスト」と書くとその秒数から表示。「0:12」だけの行でテロップを消せます）</label><textarea id="caps" rows="6">こんにちは、ろかぽり太郎です
 今日は駅前で朝の街頭活動
 子育て世代の声を議会に届けます
-応援よろしくお願いします！</textarea></div>
+応援よろしくお願いします！</textarea>
+        <div class="stampw"><button class="btn s" type="button" id="stamp" disabled>⏱ <span id="stampT">0:00</span> を行の先頭に入れる</button><span class="hint">プレビューを止めた位置の時間を、カーソルがある行に入れます。その行のテロップはこの時間から出ます。</span></div></div>
       <div><label>配色</label><div class="sw" id="tpl">
         <button type="button" data-t="0" aria-pressed="true" style="background:linear-gradient(135deg,#2068B0 50%,#fff 50%)" aria-label="青と白"></button>
         <button type="button" data-t="1" aria-pressed="false" style="background:linear-gradient(135deg,#ffd200 50%,#14305c 50%)" aria-label="黄色と紺"></button>
@@ -106,9 +114,9 @@
       </div>
     </div>
     <div class="stage">
-      <canvas id="cv" width="720" height="1280" aria-label="縦型動画のプレビュー"></canvas>
+      <div class="pv"><canvas id="cv" width="720" height="1280" aria-label="縦型動画のプレビュー"></canvas><span class="tc" id="tc" hidden>0:00 / 0:00</span></div>
+      <div class="seekw"><button class="btn" id="back" type="button" disabled aria-label="1秒もどる">◀ 1秒</button><input type="range" id="seek" min="0" max="1000" step="1" value="0" disabled aria-label="再生位置"><button class="btn" id="fwd" type="button" disabled aria-label="1秒すすむ">1秒 ▶</button></div>
       <div class="acts"><button class="btn" id="play" type="button" disabled>プレビュー再生</button><button class="btn p" id="rec" type="button" disabled>動画を書き出す</button></div>
-      <div class="bar"><i id="prog"></i></div>
       <p class="msg" id="msg">動画ファイルを選んでください</p>
       <div class="res" id="res"></div>
     </div>
@@ -141,9 +149,18 @@ const v=document.createElement("video");v.playsInline=true;v.preload="auto";
 let t=0,ready=false,actx=null,dest=null,recording=false,ovImg=null,win=null;
 function findWin(im){const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");g.drawImage(im,0,0,W,H);const d=g.getImageData(W>>1,0,1,H).data;let best=[0,0],s=-1;for(let y=0;y<=H;y++){const tr=y<H&&d[y*4+3]<20;if(tr&&s<0)s=y;if(!tr&&s>=0){if(y-s>best[1]-best[0])best=[s,y];s=-1}}return best[1]-best[0]>H*.1?{y:best[0],h:best[1]-best[0]}:null}
 
+const fmt=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+":"+String(x%60).padStart(2,"0")};
+let seeking=false;
+function updT(){
+  const d=ready&&v.duration?v.duration:0,c=ready?v.currentTime:0;
+  $("tc").hidden=!ready;$("tc").textContent=`${fmt(c)} / ${fmt(d)}`;
+  if(!seeking&&d)$("seek").value=Math.round(c/d*1000);
+  $("stampT").textContent=fmt(c);
+}
+function lock(on){["seek","back","fwd","stamp"].forEach(id=>$(id).disabled=on)}
 function parseCaps(dur){
   const raw=$("caps").value.split("\n").map(s=>s.trim()).filter(Boolean);
-  const items=raw.map(s=>{const m=s.match(/^(\d+):(\d{1,2})\s+(.*)$/);return m?{at:+m[1]*60+ +m[2],text:m[3]}:{at:null,text:s}});
+  const items=raw.map(s=>{const m=s.match(/^(\d+):(\d{1,2})(?:\s+(.*))?$/);return m?{at:+m[1]*60+ +m[2],text:(m[3]||"").trim()}:{at:null,text:s}});
   let i=0;
   while(i<items.length){
     if(items[i].at!==null){i++;continue}
@@ -168,7 +185,7 @@ function frame(){
     else if(vw/vh<0.75){const k=Math.max(W/vw,H/vh);ctx.drawImage(v,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k)}
     else{const k=W/vw,h=vh*k,y=Math.round(H*.5-h/2);ctx.drawImage(v,0,y,W,h)}
   }
-  if(ovImg){ctx.drawImage(ovImg,0,0,W,H);if(!ready){ctx.fillStyle="#2068B0";ctx.font=`700 34px ${F}`;ctx.textAlign="center";ctx.fillText("ここに動画が入ります",W/2,win?win.y+win.h/2:H/2);ctx.textAlign="left"}if(ready&&v.duration)$("prog").style.width=(v.currentTime/v.duration*100).toFixed(1)+"%";return}
+  if(ovImg){ctx.drawImage(ovImg,0,0,W,H);if(!ready){ctx.fillStyle="#2068B0";ctx.font=`700 34px ${F}`;ctx.textAlign="center";ctx.fillText("ここに動画が入ります",W/2,win?win.y+win.h/2:H/2);ctx.textAlign="left"}updT();return}
   const role=$("role").value.trim(),name=$("name").value.trim();
   ctx.fillStyle=c.band;ctx.fillRect(0,0,W,210);
   ctx.fillStyle=c.mark;ctx.fillRect(0,210,W,8);
@@ -177,10 +194,10 @@ function frame(){
   if(name){let s=74;ctx.font=`900 ${s}px ${F}`;while(ctx.measureText(name).width>W-80&&s>36){s-=2;ctx.font=`900 ${s}px ${F}`}ctx.fillStyle=c.bandInk;ctx.fillText(name,40,role?150:105)}
   if(ready){
     const cur=parseCaps(v.duration||0).find(x=>v.currentTime>=x.at&&v.currentTime<x.end);
-    if(cur){const lines=wrap(cur.text,W-120,54).slice(0,3),lh=72,bh=lines.length*lh+44,by=H-180-bh;ctx.fillStyle=c.cap;rr(30,by,W-60,bh,22);ctx.fill();ctx.fillStyle=c.capInk;ctx.textAlign="center";ctx.font=`900 54px ${F}`;lines.forEach((l,i)=>ctx.fillText(l,W/2,by+22+lh/2+i*lh));ctx.textAlign="left"}
+    if(cur&&cur.text){const lines=wrap(cur.text,W-120,54).slice(0,3),lh=72,bh=lines.length*lh+44,by=H-180-bh;ctx.fillStyle=c.cap;rr(30,by,W-60,bh,22);ctx.fill();ctx.fillStyle=c.capInk;ctx.textAlign="center";ctx.font=`900 54px ${F}`;lines.forEach((l,i)=>ctx.fillText(l,W/2,by+22+lh/2+i*lh));ctx.textAlign="left"}
   }else{ctx.fillStyle="#2068B0";ctx.font=`700 34px ${F}`;ctx.textAlign="center";ctx.fillText("ここに動画が入ります",W/2,H/2);ctx.textAlign="left"}
   ctx.fillStyle="rgba(255,255,255,.9)";ctx.font=`700 24px ${F}`;ctx.textAlign="right";ctx.fillText("ろかぽり",W-30,H-40);ctx.textAlign="left";
-  if(ready&&v.duration)$("prog").style.width=(v.currentTime/v.duration*100).toFixed(1)+"%";
+  updT();
 }
 function loop(){frame();if(!v.paused&&!v.ended)requestAnimationFrame(loop)}
 function audio(){if(actx)return;try{const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();const src=actx.createMediaElementSource(v);dest=actx.createMediaStreamDestination();src.connect(dest);src.connect(actx.destination)}catch(e){actx=null;dest=null}}
@@ -189,7 +206,7 @@ $("file").addEventListener("change",e=>{
   const f=e.target.files[0];if(!f)return;
   ready=false;$("res").innerHTML="";$("msg").textContent="読み込み中…";
   v.src=URL.createObjectURL(f);
-  v.onloadeddata=()=>{ready=true;v.currentTime=0;$("play").disabled=false;$("rec").disabled=false;$("msg").textContent=`${Math.round(v.duration)}秒の動画を読み込みました`;frame()};
+  v.onloadeddata=()=>{ready=true;v.currentTime=0;$("play").disabled=false;$("rec").disabled=false;lock(false);$("msg").textContent=`${Math.round(v.duration)}秒の動画を読み込みました`;frame()};
   v.onerror=()=>{$("msg").textContent="この動画は読み込めませんでした。別の形式（MP4など）でお試しください"};
 });
 v.addEventListener("seeked",frame);
@@ -209,7 +226,7 @@ $("rec").addEventListener("click",async()=>{
   const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:5e6}:undefined);
   const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   rec.onstop=()=>{
-    recording=false;$("play").disabled=false;$("rec").disabled=false;$("rec").textContent="動画を書き出す";
+    recording=false;$("play").disabled=false;$("rec").disabled=false;lock(false);$("rec").textContent="動画を書き出す";
     const type=rec.mimeType||mime||"video/webm",ext=type.includes("mp4")?"mp4":"webm";
     const blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob);
     const name=MK.fname(($("name").value.trim()||"short")+"_short",ext);
@@ -218,7 +235,7 @@ $("rec").addEventListener("click",async()=>{
     $("res").append(vid,document.createElement("br"),a);
     $("msg").textContent=ext==="webm"?"できあがりました。WebM形式のため、スマホで使う場合はMP4への変換が必要なことがあります":"できあがりました";
   };
-  recording=true;$("play").disabled=true;$("rec").disabled=true;$("rec").textContent="書き出し中…";$("res").innerHTML="";
+  recording=true;$("play").disabled=true;$("rec").disabled=true;lock(true);$("rec").textContent="書き出し中…";$("res").innerHTML="";
   v.pause();v.currentTime=0;
   await new Promise(r=>v.addEventListener("seeked",r,{once:true}));
   rec.start(500);$("msg").textContent="書き出し中です。終わるまでこのタブを開いたままにしてください";
@@ -228,6 +245,20 @@ $("rec").addEventListener("click",async()=>{
 $("ovf").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{ovImg=await MK.readImg(f);win=findWin(ovImg);$("ovc").hidden=false;frame()}catch(_){MK.toast("この画像は読み込めませんでした")}});
 $("ovc").addEventListener("click",()=>{ovImg=null;win=null;$("ovf").value="";$("ovc").hidden=true;frame()});
 $("tpl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;[...$("tpl").children].forEach(x=>x.setAttribute("aria-pressed",x===b));t=+b.dataset.t;frame()});
+$("seek").addEventListener("input",()=>{if(!ready||recording||!v.duration)return;seeking=true;v.currentTime=$("seek").value/1000*v.duration;updT()});
+$("seek").addEventListener("change",()=>{seeking=false;updT()});
+$("back").addEventListener("click",()=>{if(ready&&!recording)v.currentTime=Math.max(0,v.currentTime-1)});
+$("fwd").addEventListener("click",()=>{if(ready&&!recording)v.currentTime=Math.min(v.duration||0,v.currentTime+1)});
+$("stamp").addEventListener("click",()=>{
+  if(!ready||recording)return;
+  const ta=$("caps"),val=ta.value,pos=Math.min(ta.selectionStart??val.length,val.length);
+  const st=pos>0?val.lastIndexOf("\n",pos-1)+1:0;let en=val.indexOf("\n",pos);if(en<0)en=val.length;
+  const line=val.slice(st,en).replace(/^\s*\d+:\d{1,2}\s+/,"");
+  const nl=fmt(v.currentTime)+" "+line;
+  ta.value=val.slice(0,st)+nl+val.slice(en);
+  const caret=st+nl.length;ta.focus();ta.setSelectionRange(caret,caret);
+  frame();MK.toast(`${fmt(v.currentTime)} からのテロップにしました`);
+});
 ["role","name","caps"].forEach(id=>$(id).addEventListener("input",frame));
 frame();
 if(document.fonts)document.fonts.load(`900 40px "Zen Kaku Gothic New"`).then(frame).catch(()=>{});
