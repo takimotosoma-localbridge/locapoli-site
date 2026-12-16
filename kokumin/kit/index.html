@@ -49,6 +49,7 @@
 .acts .btn.p{min-height:56px;padding:0 26px;font-size:16px;box-shadow:0 10px 24px rgba(32,104,176,.25)}
 .acts label.btn{cursor:pointer}
 .acts .st{font-size:13px;color:var(--sub)}
+.ios{margin:10px 0 0;font-size:13px;color:var(--sub)}
 .posts{margin-top:24px;display:grid;gap:10px}
 .posts h3{font-size:17px}
 .pt{background:var(--b50);border-radius:14px;padding:14px 16px}
@@ -131,6 +132,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ga=(n,p)=>{try{if(typeof window.gtag==="function")window.gtag("event",n,p||{})}catch(e){}};
 const CONTACT="takimoto.soma@localbridge.jp";
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 // 日付（日本時間）
 const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
 const W="日月火水木金土";
@@ -160,7 +162,7 @@ function pill(x,t,cx,cy,p,bgc,fg,w=900){setF(x,w,p);const tw=x.measureText(t).wi
 function photo(x,img,cx,cy,r,ring,name){
   x.save();x.beginPath();x.arc(cx,cy,r+ring,0,7);x.fillStyle="#fff";x.shadowColor="rgba(11,42,79,.25)";x.shadowBlur=r*.18;x.shadowOffsetY=r*.04;x.fill();x.restore();
   x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();
-  if(img){const s=Math.max(2*r/img.width,2*r/img.height),w=img.width*s,h=img.height*s;x.drawImage(img,cx-w/2,cy-h/2,w,h)}
+  if(img){const s=Math.max(2*r/img.width,2*r/img.height),w=img.width*s,h=img.height*s;x.drawImage(img,cx-w/2,h>w?cy-r-(h-2*r)*.3:cy-h/2,w,h)}
   else{x.fillStyle=PALE;x.fillRect(cx-r,cy-r,2*r,2*r);setF(x,900,r*.9);x.fillStyle=BLUE;x.textAlign="center";x.textBaseline="middle";x.fillText([...name][0]||"",cx,cy+r*.04);x.textBaseline="alphabetic"}
   x.restore()}
 const mk=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return[c,c.getContext("2d")]};
@@ -252,30 +254,34 @@ const blobOf=cv=>new Promise(r=>cv.toBlob(r,"image/png"));
 function save(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
 
 const ST=new Map();
-async function paint(id){const s=ST.get(id);for(const K of KINDS){const cv=K.fn(s.e,s.c,s.img);const box=s.el.querySelector(`[data-k="${K.k}"] .cvw`);box.replaceChildren(cv);s.cv[K.k]=cv}}
+function paint(id){const s=ST.get(id),v=(s.v=(s.v||0)+1);s.blob={};
+  for(const K of KINDS){const cv=K.fn(s.e,s.c,s.img);s.el.querySelector(`[data-k="${K.k}"] .cvw`).replaceChildren(cv);s.cv[K.k]=cv}
+  (async()=>{for(const K of KINDS){const b=await blobOf(s.cv[K.k]);if(s.v!==v)return;s.blob[K.k]=b}})()}
 async function card(e,c,wrap){
   const id=e.id+"/"+c.h,el=document.createElement("div");el.className="cand";
   const ps=posts(e,c);
   el.innerHTML=`<div class="ch"><span class="av" aria-hidden="true"><b>${esc([...c.name.replace(/[\s\u3000]/g,"")][0]||"")}</b>${c.icon?`<img src="https://pbs.twimg.com/profile_images/${esc(c.icon.replace(/(\.\w+)?$/,m=>"_200x200"+m))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><div><div class="nm">${esc(c.name)}</div><div class="sub"><span class="chip">${esc(c.party)}</span>${c.kubun?`<span>${esc(c.kubun)}</span>`:""}<a href="https://x.com/${encodeURIComponent(c.h)}" target="_blank" rel="noopener">@${esc(c.h)}</a></div></div></div>
   <div class="pvs">${KINDS.map(K=>`<figure class="pv ${K.cls}" data-k="${K.k}"><div class="cvw"></div><figcaption><span>${K.label}</span><button type="button" data-dl="${K.k}">保存</button></figcaption></figure>`).join("")}</div>
-  <div class="acts"><button class="btn p zip" type="button">6点をまとめて保存（ZIP）</button><label class="btn">写真を変える<input type="file" accept="image/*" hidden></label><span class="st" role="status" aria-live="polite"></span></div>
+  <div class="acts"><button class="btn p zip" type="button">6点をまとめて保存（ZIP）</button><label class="btn">写真を変える<input type="file" accept="image/*" hidden></label><span class="st" role="status" aria-live="polite"></span></div>${IOS?`<p class="ios">iPhoneは、画像の下の「保存」から「画像を保存」を選ぶと写真アプリに入ります（ZIPは「ファイル」アプリに保存されます）。</p>`:""}
   <div class="posts"><h3>投稿文</h3>${ps.map(([k,t],i)=>`<div class="pt"><div class="k"><span>${esc(k)}</span><button type="button" data-cp="${i}">コピー</button></div><pre>${esc(t)}</pre></div>`).join("")}</div>`;
   wrap.append(el);
   const s={e,c,el,img:null,cv:{}};ST.set(id,s);
   const chars=[c.name,c.nameJ,c.party,e.name,e.short,e.tag,e.hours,md(e.vote),md(e.early[1]),mds(e.vote),mds(e.early[1]),"0123456789/（）月日はです投票日に、あなたの一票を。期日前投票まで時間わたしは応援していますを"].join("");
   try{await Promise.all([document.fonts.load(`900 64px ${FONT}`,chars),document.fonts.load(`700 40px ${FONT}`,chars)])}catch(_){}
-  await paint(id);
+  paint(id);
   xPhoto(c).then(img=>{if(img&&!s.custom){s.img=img;paint(id)}});
   const stt=el.querySelector(".st");
   el.addEventListener("click",async ev=>{
     const dl=ev.target.closest("[data-dl]"),cp=ev.target.closest("[data-cp]"),zp=ev.target.closest(".zip");
-    if(dl){const K=KINDS.find(k=>k.k===dl.dataset.dl);save(await blobOf(s.cv[K.k]),`${e.short}_${c.nameJ}_${K.file.replace(/^\d_/,"")}`);ga("kit_png",{kind:K.k})}
+    if(dl){const K=KINDS.find(k=>k.k===dl.dataset.dl),nm=`${e.short}_${c.nameJ}_${K.file.replace(/^\d_/,"")}`,b=s.blob[K.k];ga("kit_png",{kind:K.k});
+      if(IOS&&b&&navigator.canShare){const f=new File([b],nm,{type:"image/png"});if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}}
+      save(b||await blobOf(s.cv[K.k]),nm)}
     if(cp){const t=ps[+cp.dataset.cp][1];try{await navigator.clipboard.writeText(t);cp.textContent="コピーしました";setTimeout(()=>cp.textContent="コピー",1600)}catch(_){const r=document.createRange();r.selectNodeContents(cp.closest(".pt").querySelector("pre"));const se=getSelection();se.removeAllRanges();se.addRange(r)}ga("kit_copy",{n:+cp.dataset.cp})}
     if(zp){if(!window.JSZip){stt.textContent="ZIPを作れませんでした。画像を1つずつ保存してください。";return}
       zp.disabled=true;stt.textContent="ZIPを作っています…";
       try{const z=new JSZip(),f=z.folder(`応援キット_${e.short}_${c.nameJ}`);
         f.file("0_はじめに読んでください.txt",readme(e,c));
-        for(const K of KINDS)f.file(K.file,await blobOf(s.cv[K.k]));
+        for(const K of KINDS)f.file(K.file,s.blob[K.k]||await blobOf(s.cv[K.k]));
         f.file("5_投稿文.txt",ps.map(([k,t])=>`【${k}】\r\n${t.replace(/\n/g,"\r\n")}`).join("\r\n\r\n"));
         save(await z.generateAsync({type:"blob"}),`応援キット_${e.short}_${c.nameJ}.zip`);stt.textContent="ダウンロードしました。";ga("kit_zip",{id:e.id})}
       catch(_){stt.textContent="うまく作れませんでした。画像を1つずつ保存してください。"}
