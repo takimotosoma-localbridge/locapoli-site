@@ -397,7 +397,7 @@
       <p class="label">CONTACT</p>
       <h2>制作のお見積もり・<br>ご相談は無料です。</h2>
       <p class="lead">選挙の時期が決まっていなくても大丈夫です。必要な制作物の洗い出しとスケジュール案をご提案します。アプリのPoC参加もこちらから。</p>
-      <ul class="cl"><li>地方議会議員（市議・町議・県議）、首長選の予定候補者・陣営</li><li>2営業日以内にご連絡します</li><li>メールでも受付中：<a href="mailto:ohzono.shota@localbridge.jp">ohzono.shota@localbridge.jp</a></li></ul>
+      <ul class="cl"><li>地方議会議員（市議・町議・県議）、首長選の予定候補者・陣営</li><li>2営業日以内にご連絡します</li><li>メールでも受付中：<a href="mailto:takimoto.soma@localbridge.jp">takimoto.soma@localbridge.jp</a></li></ul>
     </div>
     <form class="f" id="form" novalidate>
       <p class="done" id="done" hidden></p>
@@ -506,8 +506,8 @@ $("form").addEventListener("submit",e=>{
   if(!$("agree").checked){done.textContent="プライバシーポリシーへの同意にチェックしてください。";return}
   const needs=[...f.querySelectorAll("input[name=need]:checked")].map(x=>x.value).join("・")||"（未選択）";
   const body=`ご用件：${needs}\nお名前：${f.name.value}\n議員名・陣営名：${f.camp.value}\n予定している選挙：${f.elec.value}\n選挙の時期：${f.when.value}\nメール：${f.email.value}\n電話：${f.tel.value}\nシミュレーターで選択中：${$("selNames").textContent}\n概算（初期・税込）：${$("one").textContent}円〜／月額：${$("mon").textContent}円〜\n\nご相談内容：\n${f.body.value}`;
-  location.href="mailto:ohzono.shota@localbridge.jp?subject="+encodeURIComponent("【ろかぽり】見積もり・相談 "+f.name.value)+"&body="+encodeURIComponent(body);
-  done.textContent="メールアプリで送信内容を開きました。開かない場合は ohzono.shota@localbridge.jp まで直接お送りください。";
+  location.href="mailto:takimoto.soma@localbridge.jp?subject="+encodeURIComponent("【ろかぽり】見積もり・相談 "+f.name.value)+"&body="+encodeURIComponent(body);
+  done.textContent="メールアプリで送信内容を開きました。開かない場合は takimoto.soma@localbridge.jp まで直接お送りください。";
 });
 }
 </script>
