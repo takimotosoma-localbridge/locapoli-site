@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5TLKPS74BD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5TLKPS74BD');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>当選ラインの目安計算｜ろかぽり</title>
+<meta name="claude:search" content="地方選挙の当選ラインを計算する無料ツール。議員の選挙と首長の選挙（都道府県・指定都市・市と特別区・町村）を選び、定数、有権者数、投票率の見込み、無効票の割合を入れると、有効投票数、確実に当選できる票数（有効投票数÷（定数＋1）＋1、首長は過半数）、法定得票数（議員は有効投票数÷定数×1/4、首長は1/4）、供託金の没収点（1/10）と供託金の額（知事300万円、指定都市の市長240万円、市長100万円、町村長50万円、都道府県議会60万円、指定都市の議会50万円、市議会30万円、町村議会15万円）を出す。前回の最下位当選者の得票と投票率から、今回の投票率に合わせた当選ラインも換算。投票率を前後5ポイントずつ変えた表つき。">
+<meta name="description" content="定数・有権者数・投票率から、確実に当選できる票数、法定得票数、供託金の没収点、前回の当選ラインの換算を計算する無料ツールです。">
+<link rel="canonical" href="https://locapoli.jp/kokumin/line/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ろかぽり">
+<meta property="og:title" content="当選ラインの目安計算｜ろかぽり">
+<meta property="og:description" content="定数・有権者数・投票率から、確実に当選できる票数、法定得票数、供託金の没収点、前回の当選ラインの換算を計算する無料ツールです。">
+<meta property="og:url" content="https://locapoli.jp/kokumin/line/">
+<meta property="og:image" content="https://locapoli.jp/assets/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/maker.css">
+</head>
+<body>
+
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html">Xまとめ</a>
+    <a href="../index.html#tools" aria-current="page">ツール</a>
+    <a class="cta" href="../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<section class="ph tph">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">ろかぽり</a> ／ <a href="../index.html">国民民主党エリア</a> ／ 当選ラインの目安計算</p>
+    <h1>当選ラインの目安計算</h1>
+    <p class="lead">定数・有権者数・投票率を入れると、確実に当選できる票数や法定得票数、供託金の没収点がわかります。</p>
+    <nav class="tnav" aria-label="ツール一覧" data-cur="line">
+      <a href="../thumbnail/index.html">バナー・サムネ</a>
+      <a href="../profile/index.html">Xプロフィール</a>
+      <a href="../post/index.html">投稿文テンプレート</a>
+      <a href="../cards/index.html">政策カード</a>
+      <a href="../frame/index.html">動画フレーム</a>
+      <a href="../video/index.html">ショート動画編集</a>
+      <a href="../prompter/index.html">撮影用カンペ</a>
+      <a href="../neta/index.html">動画ネタおみくじ</a>
+      <a href="../ballot/index.html">投票用紙の書き方</a>
+      <a href="../day/index.html">1日の街頭予定</a>
+      <a href="../week/index.html">週間予定表</a>
+      <a href="../tamegaki/index.html">為書き</a>
+      <a href="../qrcard/index.html">QR付きカード</a>
+      <a href="../schedule/index.html">日程とSNSルール</a>
+      <a href="../line/index.html" aria-current="page">当選ライン計算</a>
+    </nav>
+  </div>
+</section>
+
+<style>
+.res{display:grid;gap:10px}
+.kp{background:#fff;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;box-shadow:inset 5px 0 0 var(--c,#2068B0)}
+.kp b{font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums;font-family:Oswald,"Zen Kaku Gothic New",sans-serif;font-weight:700;text-align:right}
+.kp b small{font-size:14px;font-family:"Zen Kaku Gothic New",sans-serif;margin-left:2px}
+.kp span{font-size:14px;font-weight:700;color:var(--ink)}
+.kp p{grid-column:1/-1;font-size:12px;color:var(--sub);line-height:1.6}
+.bars{background:#fff;border-radius:16px;padding:16px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7.5em 1fr;gap:10px;align-items:center;font-size:12px;font-weight:700;color:var(--text)}
+.bar i{display:block;height:22px;border-radius:6px;background:var(--c);min-width:3px;position:relative}
+.bar i em{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;color:var(--ink);white-space:nowrap}
+.sc{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:14px;overflow:hidden}
+.sc th,.sc td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.sc th:first-child,.sc td:first-child{text-align:left}
+.sc thead th{background:var(--bluel);color:var(--blue);font-size:12px;line-height:1.35;white-space:nowrap;vertical-align:bottom}
+.sc caption{caption-side:bottom;font-size:11px;color:var(--sub);text-align:left;padding:8px 2px 0}
+.sc tr.me td{font-weight:900;color:var(--ink);background:#F5FAFF}
+[data-g][hidden]{display:none!important}
+</style>
+<section class="tool">
+  <div class="wrap lay">
+    <div class="form" id="F">
+      <div class="card">
+        <h2><span class="n">1</span>選挙の種類</h2>
+        <div class="seg" data-k="kd" id="kd"></div>
+        <div class="seg box" data-k="lv" id="lv"></div>
+      </div>
+      <div class="card">
+        <h2><span class="n">2</span>今回の見込み</h2>
+        <div class="f2"><div class="fi" data-g="gikai"><label for="ss">定数（選ぶ人数）</label><input type="number" id="ss" data-k="ss" value="30" min="1" inputmode="numeric"></div><div class="fi"><label for="vt">有権者数</label><input type="number" id="vt" data-k="vt" value="150000" min="1" inputmode="numeric"></div></div>
+        <div class="f2"><div class="fi"><label for="tr">投票率の見込み（%）</label><input type="number" id="tr" data-k="tr" value="40" min="1" max="100" step="0.1" inputmode="decimal"></div><div class="fi"><label for="iv">無効票の割合（%）</label><input type="number" id="iv" data-k="iv" value="1.5" min="0" max="20" step="0.1" inputmode="decimal"></div></div>
+        <div class="fi"><label for="nc">立候補する人の見込み（任意）</label><input type="number" id="nc" data-k="nc" placeholder="例：36" min="1" inputmode="numeric"></div>
+      </div>
+      <div class="card">
+        <h2><span class="n">3</span>前回の結果（任意）</h2>
+        <div class="f2"><div class="fi"><label for="pl" id="pll">前回の最下位当選者の得票</label><input type="number" id="pl" data-k="pl" placeholder="例：1450" min="0" inputmode="numeric"></div><div class="fi"><label for="pt">前回の投票率（%）</label><input type="number" id="pt" data-k="pt" placeholder="例：42.3" min="1" max="100" step="0.1" inputmode="decimal"></div></div>
+        <p class="sub" style="margin:0">前回の結果は、選挙管理委員会のホームページで見られます。前回の投票率も入れると、今回の投票率に合わせて前回の当選ラインを換算します。</p>
+      </div>
+      <div class="card">
+        <h2><span class="n">4</span>計算のしかた</h2>
+        <ul class="sub" style="margin:0;padding-left:1.2em;font-size:13px;line-height:1.8">
+          <li>有効投票数＝有権者数×投票率×（1−無効票の割合）</li>
+          <li id="m1"></li>
+          <li id="m2"></li>
+          <li id="m3"></li>
+        </ul>
+        <div class="note">実際の当落は、候補者の数や票の分かれ方で大きく変わります。ここで出すのは目安です。<br>地域ごとの票読みや、当選ラインの分析は、<a href="../../index.html#entry">ろかぽりの制作チーム</a>にご相談ください。</div>
+      </div>
+    </div>
+    <div class="stage txt">
+      <div class="res" id="res"></div>
+      <div class="bars" id="bars"></div>
+      <table class="sc" id="sc"></table>
+    </div>
+  </div>
+</section>
+
+<footer class="gf"><div class="wrap">
+  <div>
+    <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+    <p>SNSの運用や選挙の広報物の制作は、ろかぽりの制作チームがお手伝いします。</p>
+  </div>
+  <div class="ftools"><b>ツール</b><a href="../thumbnail/index.html">バナー・サムネメーカー</a><a href="../profile/index.html">Xプロフィール一式メーカー</a><a href="../post/index.html">投稿文テンプレート</a><a href="../cards/index.html">政策カードメーカー</a><a href="../frame/index.html">動画フレームメーカー</a><a href="../video/index.html">ショート動画 自動編集</a><a href="../prompter/index.html">動画撮影用カンペ</a><a href="../neta/index.html">動画ネタおみくじ</a><a href="../ballot/index.html">投票用紙の書き方メーカー</a><a href="../day/index.html">1日の街頭予定メーカー</a><a href="../week/index.html">週間活動予定表メーカー</a><a href="../tamegaki/index.html">為書きメーカー</a><a href="../qrcard/index.html">QR付き配布カードメーカー</a><a href="../schedule/index.html">選挙日程とSNSルール早見表</a><a href="../line/index.html">当選ラインの目安計算</a></div>
+  <div><b>ろかぽり</b><a href="../../index.html">トップ</a><a href="../index.html">国民民主党エリア</a><a href="../x/index.html">議員・予定候補者 Xまとめ</a><a href="../../index.html#entry">制作を相談する</a></div>
+  <p class="copy"><a href="../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="../../assets/maker.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),F=$("F");
+/* 供託金（公職選挙法92条）。特別区は市と同じ扱い */
+const LV={
+  pref:{gi:["都道府県議会",60],ch:["知事",300]},
+  smc:{gi:["指定都市の議会",50],ch:["指定都市の市長",240]},
+  city:{gi:["市・特別区の議会",30],ch:["市長・特別区長",100]},
+  town:{gi:["町村議会",15],ch:["町村長",50]}
+};
+const LVN={pref:"都道府県",smc:"指定都市",city:"市・特別区",town:"町村"};
+MK.opts($("kd"),[["gi","議員の選挙"],["ch","首長の選挙"]],"gi");
+function lvOpts(kd,cur){MK.opts($("lv"),Object.keys(LV).map(k=>[k,LV[k][kd][0],`供託金 ${LV[k][kd][1]}万円`]),cur)}
+lvOpts("gi","city");
+const DEF=MK.vals(F),store=MK.store("locapoli-line-v1"),saved=store.get();
+if(saved){if(saved.kd)lvOpts(saved.kd==="ch"?"ch":"gi",saved.lv||"city");MK.fill(F,saved)}
+const n=v=>{const x=parseFloat(String(v).replace(/[,，\s]/g,""));return isFinite(x)?x:NaN};
+const fm=x=>Math.round(x).toLocaleString("ja-JP");
+const up=x=>Math.ceil(x-1e-9);
+function calc(V,trOver){
+  const ch=V.kd==="ch",ss=ch?1:Math.max(1,Math.floor(n(V.ss))||0),vt=n(V.vt),tr=trOver??n(V.tr),iv=n(V.iv)||0;
+  if(!(vt>0)||!(tr>0)||tr>100||!(ss>=1))return null;
+  const E=vt*tr/100*(1-Math.min(Math.max(iv,0),50)/100);
+  const pl=n(V.pl),pt=n(V.pt);
+  return {ch,ss,vt,tr,E,
+    seat:E/ss,
+    sure:ch?Math.floor(E/2)+1:Math.floor(E/(ss+1))+1,
+    legal:ch?E/4:E/ss/4,
+    lose:ch?E/10:E/ss/10,
+    prev:pl>0?(pt>0?pl*tr/pt:pl):NaN,prevAdj:pl>0&&pt>0,
+    nc:Math.floor(n(V.nc))||0};
+}
+function render(){
+  const V=MK.vals(F),ch=V.kd==="ch",lv=LV[V.lv]?V.lv:"city",dep=LV[lv][ch?"ch":"gi"];
+  F.querySelectorAll('[data-g="gikai"]').forEach(e=>e.hidden=ch);
+  $("pll").textContent=ch?"前回の当選者の得票":"前回の最下位当選者の得票";
+  $("m1").textContent=ch?"確実に当選できる票数＝有効投票数÷2＋1（過半数を取れば、ほかの候補が何人いても当選します）":"確実に当選できる票数＝有効投票数÷（定数＋1）＋1（この票を取れば、票がどう分かれても定数の中に入ります）";
+  $("m2").textContent=ch?"法定得票数＝有効投票数×1/4（いちばん多く票を取っても、これに届かないと当選できません）":"法定得票数＝有効投票数÷定数×1/4（定数の中に入っても、これに届かないと当選できません）";
+  $("m3").textContent=ch?"供託金の没収点＝有効投票数×1/10":"供託金の没収点＝有効投票数÷定数×1/10";
+  const R=calc(V);
+  if(!R){$("res").innerHTML='<div class="note">有権者数と投票率を入れてください。</div>';$("bars").innerHTML="";$("sc").innerHTML="";return}
+  const kp=(c,lab,val,unit,p)=>`<div class="kp" style="--c:${c}"><span>${lab}</span><b>${val}<small>${unit}</small></b>${p?`<p>${p}</p>`:""}</div>`;
+  let h=kp("#2068B0","確実に当選できる票数",fm(R.sure),"票",ch?"有効投票の過半数です":`有効投票数÷${R.ss+1}＋1。ここまで取れば当選が決まります`);
+  if(isFinite(R.prev))h+=kp("#F59E0B",(ch?"前回の当選者の得票":"前回の当選ライン")+(R.prevAdj?"（今回の投票率に換算）":""),fm(R.prev),"票",R.prevAdj?`前回 ${fm(n(V.pl))}票 × 今回 ${R.tr}% ÷ 前回 ${n(V.pt)}%`:"前回の投票率を入れると、今回の投票率に合わせて換算します");
+  h+=kp("#0B2A4F","有効投票数の見込み",fm(R.E),"票",`有権者 ${fm(R.vt)}人 × 投票率 ${R.tr}%${n(V.iv)>0?` × 有効票 ${(100-n(V.iv)).toFixed(1).replace(/\.0$/,"")}%`:""}`);
+  if(!ch)h+=kp("#5B6B80","1議席あたりの票",fm(R.seat),"票",`有効投票数÷定数${R.ss}`);
+  if(R.nc>0){
+    const free=R.nc<=R.ss;
+    h+=kp("#6D5BD0","倍率と平均の得票",free?"無投票の見込み":`${(R.nc/R.ss).toFixed(2)}倍`,"",free?(ch?"候補者が1人だけだと、投票は行われずに当選が決まります":"候補者が定数以下だと、投票は行われず全員当選になります"):`候補者${R.nc}人の平均は ${fm(R.E/R.nc)}票`);
+  }
+  h+=kp("#28B8F0","法定得票数",fm(up(R.legal)),"票","これに届かないと当選できません");
+  h+=kp("#8A96A8","供託金の没収点",fm(up(R.lose)),"票",`届かないと供託金 ${dep[1]}万円（${dep[0]}）が没収されます`);
+  $("res").innerHTML=h;
+  /* 棒グラフ */
+  const items=[["#8A96A8","没収点",up(R.lose)],["#28B8F0","法定得票数",up(R.legal)]];
+  if(R.nc>R.ss)items.push(["#6D5BD0","平均の得票",R.E/R.nc]);
+  if(isFinite(R.prev))items.push(["#F59E0B",ch?"前回の当選者":"前回ライン",R.prev]);
+  items.push(["#2068B0","確実に当選",R.sure]);
+  const mx=Math.max(...items.map(i=>i[2]))*1.28;
+  $("bars").innerHTML='<b style="font-size:14px;color:var(--ink)">票数のくらべ</b>'+items.map(([c,l,v])=>`<div class="bar"><span>${l}</span><i style="--c:${c};width:${(v/mx*100).toFixed(1)}%"><em>${fm(v)}票</em></i></div>`).join("");
+  /* 投票率ごとの表 */
+  const rows=[-10,-5,0,5,10].map(d=>Math.round((R.tr+d)*10)/10).filter((t,i,a)=>t>0&&t<=100&&a.indexOf(t)===i);
+  const pv=isFinite(R.prev)&&R.prevAdj;
+  $("sc").innerHTML=`<thead><tr><th>投票率</th><th>有効<br>投票数</th><th>確実に<br>当選</th>${pv?`<th>${ch?"前回の<br>当選者":"前回<br>ライン"}</th>`:""}<th>法定<br>得票数</th></tr></thead><tbody>`+rows.map(t=>{const r=calc(V,t);return `<tr${t===R.tr?' class="me"':""}><td>${t}%</td><td>${fm(r.E)}</td><td>${fm(r.sure)}</td>${pv?`<td>${fm(r.prev)}</td>`:""}<td>${fm(up(r.legal))}</td></tr>`}).join("")+`</tbody><caption>投票率だけを変えたときの目安です${pv?"。前回の数字は今回の投票率に換算しています":""}</caption>`;
+}
+const save=MK.later(()=>store.set(MK.vals(F)));
+const redo=MK.later(()=>{render();save()});
+F.addEventListener("input",()=>redo());
+MK.onSeg(F,k=>{if(k==="kd"){const v=MK.vals(F);lvOpts(v.kd==="ch"?"ch":"gi",LV[v.lv]?v.lv:"city")}redo()});
+render();
+}
+</script>
+</body>
+</html>
