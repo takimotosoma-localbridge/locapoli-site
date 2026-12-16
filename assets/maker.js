@@ -441,7 +441,7 @@ MK.surveyURL=slug=>{
 (function(){
   const nav=document.querySelector(".tnav[data-cur]"),gf=document.querySelector("footer.gf");
   if(!nav||!gf||document.querySelector(".svy"))return;
-  gf.insertAdjacentHTML("beforebegin",`<section class="svy"><div class="wrap"><div class="svy-in"><div class="svy-t"><p class="svy-k">1分アンケート</p><h2>使ってみて、どうでしたか？</h2><p>感想や「こんなツールがほしい」を聞かせてください。いただいた声をもとに、ツールを直したり増やしたりします。</p></div><a class="btn p" href="${MK.surveyURL(nav.dataset.cur)}" target="_blank" rel="noopener">感想を送る</a></div></div></section>`);
+  gf.insertAdjacentHTML("beforebegin",`<section class="svy"><div class="wrap"><div class="svy-in"><div class="svy-t"><p class="svy-k">1分アンケート</p><h2>使ってみて、どうでしたか？</h2><p>感想や「こんなツールがほしい」を聞かせてください。いただいた声をもとに、ツールを直したり増やしたりします。</p></div><a class="btn p" href="${MK.surveyURL(nav.dataset.cur)}" target="_blank" rel="noopener">感想を送る</a></div>${nav.dataset.cur==="guide"?"":`<p class="svy-g">どのツールを使えばいいか迷ったら、<a href="../guide/index.html">チャットで探せます →</a></p>`}</div></section>`);
 })();
 
 
