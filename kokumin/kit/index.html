@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5TLKPS74BD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5TLKPS74BD');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>選挙応援キット｜ろかぽり</title>
+<meta name="claude:search" content="選挙期間中（告示日から投票日の前日まで）の国民民主党の地方選挙の候補者について、投票を呼びかける画像（正方形・縦長）、縦型動画に重ねる枠、Xのヘッダー画像、投稿文、公職選挙法の注意書きを、候補者ごとにZIPでまとめてダウンロードできるページ。写真は差し替えられる。投票日当日と告示前は表示されない。">
+<meta name="description" content="選挙期間中の国民民主党の候補者について、投票を呼びかける画像・動画の枠・Xヘッダー・投稿文を、まとめてダウンロードできます。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.av{position:relative;flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;background:var(--bluel);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(11,14,20,.06)}
+.av b{font-size:24px;font-weight:700;color:var(--blue);line-height:1}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.el{margin-top:8px}
+.dates{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:880px}
+.dates li{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--line)}
+.dates i{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--sub)}
+.dates b{display:block;font-size:16px;color:var(--ink);line-height:1.5;margin-top:2px}
+.dates li.v{background:var(--grad)}.dates li.v i{color:#DCEBFA}.dates li.v b{color:#fff}
+@media(max-width:700px){.dates{grid-template-columns:1fr}}
+.lim{margin-top:14px;font-size:14px;color:var(--text)}
+.lim b{color:var(--blue)}
+.lim small{display:block;font-size:12.5px;color:var(--sub);margin-top:4px}
+.cand{margin-top:28px;background:#fff;border-radius:22px;padding:26px;box-shadow:0 12px 32px rgba(32,104,176,.10)}
+.ch{display:flex;align-items:center;gap:16px}
+.ch .nm{font-size:24px;font-weight:700;color:var(--ink);line-height:1.3}
+.ch .sub{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--sub);margin-top:4px}
+.pvs{display:grid;grid-template-columns:1.06fr .6fr .6fr;gap:14px;margin-top:22px;align-items:start}
+.pv{margin:0}
+.pv canvas{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 18px rgba(11,42,79,.14)}
+.pv.fr canvas{background:repeating-conic-gradient(#E9EEF4 0% 25%,#fff 0% 50%) 50%/24px 24px}
+.pv figcaption{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.pv figcaption button{font:inherit;font-size:12.5px;color:var(--blue);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.pv.hd{grid-column:1/-1}
+@media(max-width:760px){.pvs{grid-template-columns:1fr 1fr}.pv.sq{grid-column:1/-1}}
+.acts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:22px}
+.acts .btn.p{min-height:56px;padding:0 26px;font-size:16px;box-shadow:0 10px 24px rgba(32,104,176,.25)}
+.acts label.btn{cursor:pointer}
+.acts .st{font-size:13px;color:var(--sub)}
+.posts{margin-top:24px;display:grid;gap:10px}
+.posts h3{font-size:17px}
+.pt{background:var(--b50);border-radius:14px;padding:14px 16px}
+.pt .k{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--blue)}
+.pt .k button{font:inherit;font-size:13px;font-weight:700;color:#fff;background:var(--blue);border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+.pt pre{margin:8px 0 0;white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.75;color:var(--text)}
+.none{background:#fff;border-radius:18px;padding:24px;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.none ul{margin:10px 0 0;padding-left:1.2em}
+.rules{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.rules li{position:relative;padding-left:22px;font-size:14.5px;line-height:1.75}
+.rules li::before{content:"";position:absolute;left:4px;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--b500)}
+.rules b{color:var(--ink)}
+.about{margin-top:24px;padding:24px;background:var(--b50);border-radius:16px;font-size:13.5px;color:var(--text);line-height:1.8}
+.about b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html">Xまとめ</a>
+    <a href="../index.html#tools">ツール</a>
+    <a class="cta" href="../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<section class="ph">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">ろかぽり</a> ／ <a href="../index.html">国民民主党エリア</a> ／ 選挙応援キット</p>
+    <h1>いま選挙中の候補者の応援素材を、<br>まとめてダウンロード</h1>
+    <p class="lead">選挙期間中の国民民主党の候補者について、投票を呼びかける画像、縦型動画の枠、Xのヘッダー、投稿文をセットにしました。候補者ご本人・陣営の方も、応援する方も使えます。</p>
+  </div>
+</section>
+
+<section class="sec t" style="padding-top:56px">
+  <div class="wrap" id="kit"><p class="lead">読み込んでいます…</p></div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="label">RULES</p>
+    <h2>使うときの注意（公職選挙法）</h2>
+    <ul class="rules">
+      <li><b>使えるのは告示日から投票日の前日まで</b>です。投票日の当日は、新しく投稿したり、プロフィールやヘッダー画像を変えたりできません（それまでの投稿はそのままで大丈夫です）。</li>
+      <li><b>インターネット（SNS・ブログ・動画サイトなど）で使えます。</b>印刷して配ったり、貼ったりはできません。</li>
+      <li><b>電子メールでは送れません</b>（候補者・政党などを除く）。LINEやXのDMなど、SNSのメッセージ機能は使えます。</li>
+      <li><b>18歳未満の人は選挙運動ができません。</b></li>
+      <li>この素材を使った<b>有料の広告は出せません。</b></li>
+      <li>ほかの候補者を悪く言う使い方や、内容を事実と違う形に変える使い方はしないでください。</li>
+      <li>投稿するSNSのアカウントは、連絡が取れる状態にしておいてください（ネットで選挙運動をするときは、連絡先の表示が必要です）。</li>
+    </ul>
+    <div class="about">
+      <b>このページについて</b><br>
+      このページは、選挙運動のための画像・文章を掲載しています。日程は各選挙管理委員会の発表をもとにしています。国民民主党の公式な素材ではありません。<br>
+      作成者：合同会社Local Bridge（ろかぽり）　連絡先：<a href="mailto:takimoto.soma@localbridge.jp">takimoto.soma@localbridge.jp</a>
+    </div>
+  </div>
+</section>
+
+<footer class="gf"><div class="wrap">
+  <div>
+    <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+    <p>運営：合同会社Local Bridge</p>
+  </div>
+  <div><b>国民民主党エリア</b><a href="../index.html">エリアトップ</a><a href="../x/index.html">議員・予定候補者 Xまとめ</a><a href="../index.html#tools">ツール</a></div>
+  <div><b>ろかぽり</b><a href="../../index.html">トップ</a><a href="../../index.html#entry">制作を相談する</a></div>
+  <p class="copy"><a href="../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="../data.js"></script>
+<script src="../icons.js"></script>
+<script src="elections.js"></script>
+<script src="../../assets/vendor/jszip.min.js"></script>
+<script>
+{
+const D=window.LP_DATA,R=D.R,K=(window.LP_KIT&&window.LP_KIT.E)||[],IC=(window.LP_ICON&&window.LP_ICON.i)||{};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ga=(n,p)=>{try{if(typeof window.gtag==="function")window.gtag("event",n,p||{})}catch(e){}};
+const CONTACT="takimoto.soma@localbridge.jp";
+// 日付（日本時間）
+const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+const W="日月火水木金土";
+const P=s=>s.split("-").map(Number);
+const dow=s=>{const [y,m,d]=P(s);return W[new Date(Date.UTC(y,m-1,d)).getUTCDay()]};
+const md=s=>{const [,m,d]=P(s);return `${m}月${d}日（${dow(s)}）`};
+const mds=s=>{const [,m,d]=P(s);return `${m}/${d}（${dow(s)}）`};
+const add=(s,n)=>{const [y,m,d]=P(s);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10)};
+const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+const state=e=>today<e.kokuji?"before":(today<e.vote?"open":"closed");
+
+// 候補者
+const byH=new Map(R.map(r=>[r[4],r]));
+const cand=h=>{const r=byH.get(h);if(!r)return null;return{h,r,name:String(r[1]).trim(),nameJ:String(r[1]).replace(/[\s\u3000]/g,""),party:"国民民主党",kubun:r[10]||"",icon:IC[h]||""}};
+
+// ---- 画像づくり ----
+const FONT='"Zen Kaku Gothic New",sans-serif';
+const BLUE="#2068B0",SKY="#28B8F0",INK="#0B2A4F",YEL="#FFD23F",PALE="#E3F0FB";
+const setF=(x,w,p)=>{x.font=`${w} ${p}px ${FONT}`};
+function fit(x,t,w,p,max,min=18){setF(x,w,p);while(x.measureText(t).width>max&&p>min){p-=2;setF(x,w,p)}return p}
+function txt(x,t,cx,y,w,p,max,c,al="center"){fit(x,t,w,p,max);x.fillStyle=c;x.textAlign=al;x.textBaseline="alphabetic";x.fillText(t,cx,y)}
+function seg(x,s,cx,y,w,p,max){const full=s.map(v=>v[0]).join("");fit(x,full,w,p,max);let X=cx-x.measureText(full).width/2;x.textAlign="left";x.textBaseline="alphabetic";for(const [t,c] of s){x.fillStyle=c;x.fillText(t,X,y);X+=x.measureText(t).width}}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function bg(x,w,h,vert=true){const g=vert?x.createLinearGradient(0,0,w*.35,h):x.createLinearGradient(0,0,w,h*.6);g.addColorStop(0,BLUE);g.addColorStop(1,SKY);x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.save();x.globalAlpha=.10;x.fillStyle="#fff";x.beginPath();x.arc(w*.92,h*.08,w*.34,0,7);x.fill();x.beginPath();x.arc(w*.04,h*.96,w*.28,0,7);x.fill();x.restore()}
+function pill(x,t,cx,cy,p,bgc,fg,w=900){setF(x,w,p);const tw=x.measureText(t).width,ph=p*1.7,pw=tw+p*1.5;rr(x,cx-pw/2,cy-ph/2,pw,ph,ph/2);x.fillStyle=bgc;x.fill();x.fillStyle=fg;x.textAlign="center";x.textBaseline="middle";x.fillText(t,cx,cy+p*.04);x.textBaseline="alphabetic"}
+function photo(x,img,cx,cy,r,ring,name){
+  x.save();x.beginPath();x.arc(cx,cy,r+ring,0,7);x.fillStyle="#fff";x.shadowColor="rgba(11,42,79,.25)";x.shadowBlur=r*.18;x.shadowOffsetY=r*.04;x.fill();x.restore();
+  x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();
+  if(img){const s=Math.max(2*r/img.width,2*r/img.height),w=img.width*s,h=img.height*s;x.drawImage(img,cx-w/2,cy-h/2,w,h)}
+  else{x.fillStyle=PALE;x.fillRect(cx-r,cy-r,2*r,2*r);setF(x,900,r*.9);x.fillStyle=BLUE;x.textAlign="center";x.textBaseline="middle";x.fillText([...name][0]||"",cx,cy+r*.04);x.textBaseline="alphabetic"}
+  x.restore()}
+const mk=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return[c,c.getContext("2d")]};
+
+function drawPost(e,c,img){const [cv,x]=mk(1080,1080);bg(x,1080,1080);
+  txt(x,e.name,540,118,700,46,900,"rgba(255,255,255,.92)");
+  seg(x,[[md(e.vote),YEL],["は投票日","#fff"]],540,206,900,78,960);
+  rr(x,70,262,940,738,48);x.fillStyle="#fff";x.fill();
+  photo(x,img,540,468,168,10,c.name);
+  txt(x,c.name,540,742,900,104,860,INK);
+  pill(x,c.party,540,808,32,BLUE,"#fff",700);
+  txt(x,`${c.nameJ}に、あなたの一票を。`,540,920,900,50,860,BLUE);
+  txt(x,`期日前投票は${md(e.early[1])}まで　${e.tag}`,540,1052,700,32,960,"#fff");
+  return cv}
+function drawStory(e,c,img){const [cv,x]=mk(1080,1920);bg(x,1080,1920);
+  txt(x,e.name,540,230,700,56,960,"rgba(255,255,255,.92)");
+  txt(x,md(e.vote),540,372,900,128,980,YEL);
+  txt(x,"は投票日です",540,480,900,84,980,"#fff");
+  rr(x,70,560,940,1020,56);x.fillStyle="#fff";x.fill();
+  photo(x,img,540,850,232,12,c.name);
+  txt(x,c.name,540,1218,900,124,860,INK);
+  pill(x,c.party,540,1300,36,BLUE,"#fff",700);
+  txt(x,`${c.nameJ}に、`,540,1420,900,62,860,BLUE);
+  txt(x,"あなたの一票を。",540,1500,900,62,860,BLUE);
+  txt(x,`期日前投票は${md(e.early[1])}まで`,540,1690,900,52,980,"#fff");
+  txt(x,`投票時間 ${e.hours}`,540,1770,700,40,980,"rgba(255,255,255,.92)");
+  txt(x,e.tag,540,1850,700,38,980,"rgba(255,255,255,.92)");
+  return cv}
+function drawFrame(e,c,img){const [cv,x]=mk(1080,1920);
+  const top=300,bot=1500;
+  x.save();bg(x,1080,1920);x.restore();
+  x.clearRect(0,top,1080,bot-top);
+  x.strokeStyle="rgba(255,255,255,.95)";x.lineWidth=8;x.strokeRect(4,top+4,1072,bot-top-8);
+  txt(x,e.name,540,122,700,50,960,"rgba(255,255,255,.95)");
+  seg(x,[[md(e.vote),YEL],["は投票日","#fff"]],540,222,900,80,980);
+  rr(x,56,1540,968,236,36);x.fillStyle="#fff";x.fill();
+  photo(x,img,186,1658,88,6,c.name);
+  txt(x,c.name,310,1672,900,92,680,INK,"left");
+  setF(x,700,30);pill(x,c.party,310+x.measureText(c.party).width/2+22,1730,30,BLUE,"#fff",700);
+  txt(x,`あなたの一票を。期日前投票は${mds(e.early[1])}まで`,540,1850,900,40,980,"#fff");
+  return cv}
+function drawHeader(e,c,img){const [cv,x]=mk(1500,500);bg(x,1500,500,false);
+  photo(x,img,1268,250,170,10,c.name);
+  txt(x,"わたしは",420,150,700,40,640,"rgba(255,255,255,.92)","left");
+  txt(x,`${c.nameJ}を`,420,250,900,82,640,"#fff","left");
+  txt(x,"応援しています",420,345,900,82,640,"#fff","left");
+  setF(x,900,30);const t=`${mds(e.vote)} ${e.short} 投票日`;const tw=x.measureText(t).width;pill(x,t,420+(tw+45)/2,412,30,YEL,INK,900);
+  return cv}
+const KINDS=[
+  {k:"post",cls:"sq",label:"投票呼びかけ（正方形）",file:"1_投票呼びかけ_正方形.png",fn:drawPost},
+  {k:"story",cls:"st",label:"投票呼びかけ（縦長）",file:"2_投票呼びかけ_縦長.png",fn:drawStory},
+  {k:"frame",cls:"fr",label:"動画の枠（縦型）",file:"3_動画フレーム_縦型.png",fn:drawFrame},
+  {k:"header",cls:"hd",label:"Xヘッダー",file:"4_Xヘッダー.png",fn:drawHeader}
+];
+function posts(e,c){return[
+  ["ご本人・陣営から",`${md(e.vote)}は${e.name}の投票日です。\n${c.nameJ}に、皆さまの一票をお願いいたします。\n期日前投票は${md(e.early[1])}までできます。\n${e.tag} #${c.nameJ} #国民民主党`],
+  ["応援する人から",`${md(e.vote)}は${e.name}の投票日。\nわたしは、${c.nameJ}さんを応援しています。\n期日前投票は${md(e.early[1])}まで。投票に行きましょう！\n${e.tag} #${c.nameJ}`],
+  [`前日の${md(add(e.vote,-1))}に`,`明日${md(e.vote)}は${e.name}の投票日です。\n投票時間は${e.hours}。\n${c.nameJ}に、あなたの一票を。\n${e.tag} #${c.nameJ}`]
+]}
+function readme(e,c){return [
+`ろかぽり 選挙応援キット`,
+`${e.name}（告示 ${md(e.kokuji)}・投票 ${md(e.vote)}）`,
+`候補者：${c.name}（${c.party}）`,``,
+`■ 入っているもの`,
+`1_投票呼びかけ_正方形.png（1080×1080）…X・Instagram・Facebookの投稿に`,
+`2_投票呼びかけ_縦長.png（1080×1920）…ストーリーズや縦長の投稿に`,
+`3_動画フレーム_縦型.png（1080×1920）…縦型動画に重ねる枠（真ん中が透明）`,
+`4_Xヘッダー.png（1500×500）…Xのヘッダー画像に`,
+`5_投稿文.txt…そのまま使える投稿文`,``,
+`■ 使えるのは ${md(add(e.vote,-1))} まで`,
+`・選挙運動ができるのは、告示日から投票日の前日（${md(add(e.vote,-1))}）までです。`,
+`・投票日（${md(e.vote)}）の当日は、新しく投稿したり、プロフィールやヘッダー画像を変えたりできません。それまでの投稿はそのままで大丈夫です。`,``,
+`■ 使うときのルール（公職選挙法）`,
+`・インターネット（SNS・ブログ・動画サイトなど）で使えます。印刷して配ったり、貼ったりはできません。`,
+`・電子メールでは送れません（候補者・政党などを除く）。LINEやXのDMなど、SNSのメッセージ機能は使えます。`,
+`・18歳未満の人は選挙運動ができません。`,
+`・この素材を使った有料の広告は出せません。`,
+`・ほかの候補者を悪く言う使い方や、内容を事実と違う形に変える使い方はしないでください。`,
+`・投稿するSNSのアカウントは、連絡が取れる状態にしておいてください（ネットで選挙運動をするときは、連絡先の表示が必要です）。`,``,
+`■ 日程の出典：${e.src}`,``,
+`作成：合同会社Local Bridge（ろかぽり）　連絡先：${CONTACT}`,
+`公開されている情報をもとにろかぽりが作成したもので、国民民主党の公式な素材ではありません。`].join("\r\n")}
+
+// 写真の読み込み（Xのプロフィール画像。だめなら名前の1文字目）
+const loadImg=src=>new Promise(res=>{const i=new Image();i.crossOrigin="anonymous";i.decoding="async";i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
+async function xPhoto(c){if(!c.icon)return null;const base="https://pbs.twimg.com/profile_images/"+c.icon;return (await loadImg(base))||(await loadImg(base.replace(/(\.\w+)?$/,m=>"_400x400"+m)))}
+
+const blobOf=cv=>new Promise(r=>cv.toBlob(r,"image/png"));
+function save(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+
+const ST=new Map();
+async function paint(id){const s=ST.get(id);for(const K of KINDS){const cv=K.fn(s.e,s.c,s.img);const box=s.el.querySelector(`[data-k="${K.k}"] .cvw`);box.replaceChildren(cv);s.cv[K.k]=cv}}
+async function card(e,c,wrap){
+  const id=e.id+"/"+c.h,el=document.createElement("div");el.className="cand";
+  const ps=posts(e,c);
+  el.innerHTML=`<div class="ch"><span class="av" aria-hidden="true"><b>${esc([...c.name.replace(/[\s\u3000]/g,"")][0]||"")}</b>${c.icon?`<img src="https://pbs.twimg.com/profile_images/${esc(c.icon.replace(/(\.\w+)?$/,m=>"_200x200"+m))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><div><div class="nm">${esc(c.name)}</div><div class="sub"><span class="chip">${esc(c.party)}</span>${c.kubun?`<span>${esc(c.kubun)}</span>`:""}<a href="https://x.com/${encodeURIComponent(c.h)}" target="_blank" rel="noopener">@${esc(c.h)}</a></div></div></div>
+  <div class="pvs">${KINDS.map(K=>`<figure class="pv ${K.cls}" data-k="${K.k}"><div class="cvw"></div><figcaption><span>${K.label}</span><button type="button" data-dl="${K.k}">保存</button></figcaption></figure>`).join("")}</div>
+  <div class="acts"><button class="btn p zip" type="button">6点をまとめて保存（ZIP）</button><label class="btn">写真を変える<input type="file" accept="image/*" hidden></label><span class="st" role="status" aria-live="polite"></span></div>
+  <div class="posts"><h3>投稿文</h3>${ps.map(([k,t],i)=>`<div class="pt"><div class="k"><span>${esc(k)}</span><button type="button" data-cp="${i}">コピー</button></div><pre>${esc(t)}</pre></div>`).join("")}</div>`;
+  wrap.append(el);
+  const s={e,c,el,img:null,cv:{}};ST.set(id,s);
+  const chars=[c.name,c.nameJ,c.party,e.name,e.short,e.tag,e.hours,md(e.vote),md(e.early[1]),mds(e.vote),mds(e.early[1]),"0123456789/（）月日はです投票日に、あなたの一票を。期日前投票まで時間わたしは応援していますを"].join("");
+  try{await Promise.all([document.fonts.load(`900 64px ${FONT}`,chars),document.fonts.load(`700 40px ${FONT}`,chars)])}catch(_){}
+  await paint(id);
+  xPhoto(c).then(img=>{if(img&&!s.custom){s.img=img;paint(id)}});
+  const stt=el.querySelector(".st");
+  el.addEventListener("click",async ev=>{
+    const dl=ev.target.closest("[data-dl]"),cp=ev.target.closest("[data-cp]"),zp=ev.target.closest(".zip");
+    if(dl){const K=KINDS.find(k=>k.k===dl.dataset.dl);save(await blobOf(s.cv[K.k]),`${e.short}_${c.nameJ}_${K.file.replace(/^\d_/,"")}`);ga("kit_png",{kind:K.k})}
+    if(cp){const t=ps[+cp.dataset.cp][1];try{await navigator.clipboard.writeText(t);cp.textContent="コピーしました";setTimeout(()=>cp.textContent="コピー",1600)}catch(_){const r=document.createRange();r.selectNodeContents(cp.closest(".pt").querySelector("pre"));const se=getSelection();se.removeAllRanges();se.addRange(r)}ga("kit_copy",{n:+cp.dataset.cp})}
+    if(zp){if(!window.JSZip){stt.textContent="ZIPを作れませんでした。画像を1つずつ保存してください。";return}
+      zp.disabled=true;stt.textContent="ZIPを作っています…";
+      try{const z=new JSZip(),f=z.folder(`応援キット_${e.short}_${c.nameJ}`);
+        f.file("0_はじめに読んでください.txt",readme(e,c));
+        for(const K of KINDS)f.file(K.file,await blobOf(s.cv[K.k]));
+        f.file("5_投稿文.txt",ps.map(([k,t])=>`【${k}】\r\n${t.replace(/\n/g,"\r\n")}`).join("\r\n\r\n"));
+        save(await z.generateAsync({type:"blob"}),`応援キット_${e.short}_${c.nameJ}.zip`);stt.textContent="ダウンロードしました。";ga("kit_zip",{id:e.id})}
+      catch(_){stt.textContent="うまく作れませんでした。画像を1つずつ保存してください。"}
+      zp.disabled=false}
+  });
+  el.querySelector('input[type=file]').addEventListener("change",async ev=>{const f=ev.target.files[0];if(!f)return;const img=await loadImg(URL.createObjectURL(f));if(img){s.img=img;s.custom=true;paint(id);stt.textContent="写真を差し替えました。"}});
+}
+
+async function render(){
+  const box=$("kit");box.innerHTML="";
+  const open=K.filter(e=>state(e)==="open"),soon=K.filter(e=>state(e)==="before").sort((a,b)=>a.kokuji<b.kokuji?-1:1);
+  if(!open.length){
+    box.innerHTML=`<div class="none"><b>いま選挙期間中の選挙はありません。</b><br>このキットは、選挙の告示日から投票日の前日まで使えます。${soon.length?`<ul>${soon.map(e=>`<li>${esc(e.pref)} ${esc(e.name)}：${md(e.kokuji)}の告示から</li>`).join("")}</ul>`:""}</div>`;
+    return}
+  for(const e of open){
+    const sec=document.createElement("div");sec.className="el";
+    const last=add(e.vote,-1),left=days(today,last);
+    sec.innerHTML=`<p class="label">ELECTION</p><h2>${esc(e.pref)} ${esc(e.name)}</h2>
+    <ul class="dates"><li><i>告示日</i><b>${md(e.kokuji)}</b></li><li><i>期日前投票</i><b>${md(e.early[0])}〜${md(e.early[1])}</b></li><li class="v"><i>投票日</i><b>${md(e.vote)} ${esc(e.hours)}</b></li></ul>
+    <p class="lim">このキットは<b>${md(last)}</b>まで使えます${left>0?`（あと${left}日）`:"（今日まで）"}。<small>日程の出典：<a href="${esc(e.src)}" target="_blank" rel="noopener">選挙管理委員会のお知らせ</a></small></p>`;
+    box.append(sec);
+    for(const h of e.cands){const c=cand(h);if(c)await card(e,c,sec)}
+  }
+}
+render();
+}
+</script>
+</body>
+</html>
