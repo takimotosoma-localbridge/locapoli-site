@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5TLKPS74BD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5TLKPS74BD');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>政策カードメーカー｜ろかぽり</title>
+<meta name="claude:search" content="政策や公約をSNS用の画像セットにする無料ツール。表紙（タイトル・名前・写真）、政策のページ（番号・ひとこと・見出し・説明、5つまで）、最後のページ（メッセージ・QRコード）を1080×1350の画像で作る。配色・背景の柄・書体を選べ、1枚ずつ、全部、ZIPでまとめて保存できる。InstagramやXでスワイプして読める投稿にできる。">
+<meta name="description" content="「3つの約束」などの政策を、スワイプで読める縦長の画像セット（1080×1350）にする無料ツールです。">
+<link rel="canonical" href="https://locapoli.jp/kokumin/cards/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ろかぽり">
+<meta property="og:title" content="政策カードメーカー｜ろかぽり">
+<meta property="og:description" content="「3つの約束」などの政策を、スワイプで読める縦長の画像セット（1080×1350）にする無料ツールです。">
+<meta property="og:url" content="https://locapoli.jp/kokumin/cards/">
+<meta property="og:image" content="https://locapoli.jp/assets/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/maker.css">
+</head>
+<body>
+
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html">Xまとめ</a>
+    <a href="../index.html#tools" aria-current="page">ツール</a>
+    <a class="cta" href="../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<section class="ph tph">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">ろかぽり</a> ／ <a href="../index.html">国民民主党エリア</a> ／ 政策カードメーカー</p>
+    <h1>政策カードメーカー</h1>
+    <p class="lead">表紙・政策・最後のページを、スワイプで読める画像セットにします。写真は端末の中だけで使い、どこにも送りません。</p>
+    <nav class="tnav" aria-label="ツール一覧" data-cur="cards">
+      <a href="../thumbnail/index.html">バナー・サムネ</a>
+      <a href="../profile/index.html">Xプロフィール</a>
+      <a href="../post/index.html">投稿文テンプレート</a>
+      <a href="../cards/index.html" aria-current="page">政策カード</a>
+      <a href="../frame/index.html">動画フレーム</a>
+      <a href="../video/index.html">ショート動画編集</a>
+      <a href="../prompter/index.html">撮影用カンペ</a>
+      <a href="../neta/index.html">動画ネタおみくじ</a>
+      <a href="../ballot/index.html">投票用紙の書き方</a>
+      <a href="../day/index.html">1日の街頭予定</a>
+      <a href="../week/index.html">週間予定表</a>
+      <a href="../tamegaki/index.html">為書き</a>
+      <a href="../qrcard/index.html">QR付きカード</a>
+      <a href="../schedule/index.html">日程とSNSルール</a>
+      <a href="../line/index.html">当選ライン計算</a>
+    </nav>
+  </div>
+</section>
+
+<style>
+.pgs{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:2px 2px 6px;scrollbar-width:thin}
+.pgs button{flex:none;border:2px solid transparent;border-radius:10px;padding:0;background:#fff;cursor:pointer;line-height:0;box-shadow:0 2px 8px rgba(11,40,80,.1)}
+.pgs button[aria-current=true]{border-color:var(--blue)}
+.pgs canvas{width:64px;height:80px;border-radius:8px;display:block}
+.pol{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;background:#fff}
+.pol .ph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pol .ph b{font-size:14px;color:var(--ink)}
+.pol[aria-current=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+</style>
+<section class="tool">
+  <div class="wrap lay">
+    <div class="form" id="F">
+      <div class="card" data-pg="0">
+        <h2><span class="n">1</span>表紙</h2>
+        <div class="fi"><label for="ti">タイトル（改行できます）</label><textarea id="ti" data-k="ti" rows="2">わたしの
+3つの約束</textarea></div>
+        <div class="fi"><label for="su">サブタイトル（任意）</label><input id="su" data-k="su" value="〇〇市を、もっと暮らしやすく。"></div>
+        <div class="f2"><div class="fi"><label for="nm">名前</label><input id="nm" data-k="nm" value="ろかぽり 太郎"></div><div class="fi"><label for="ro">肩書き</label><input id="ro" data-k="ro" value="〇〇市議会議員"></div></div>
+        <div class="pic">
+          <label class="fl" for="f1">写真（なくても作れます）</label><input type="file" id="f1" accept="image/*">
+          <div class="row"><span class="fl">大きさ</span><input type="range" id="z1" min="30" max="250" value="100" aria-label="写真の大きさ"><button class="btn t" type="button" id="r1">位置を戻す</button><button class="btn t" type="button" id="c1">外す</button></div>
+          <p class="sub" style="margin:0">背景を消した写真（透過PNG）がおすすめです。ふつうの写真は下のほうが溶けるように入ります。</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span class="n">2</span>政策（5つまで）</h2>
+        <div id="pols" style="display:grid;gap:12px"></div>
+        <button class="btn t" type="button" id="add">＋ 政策を足す</button>
+      </div>
+      <div class="card" data-pg="last">
+        <h2><span class="n">3</span>最後のページ</h2>
+        <div class="fi"><label for="ms">メッセージ（改行できます）</label><textarea id="ms" data-k="ms" rows="2">みなさんの声を、
+まちづくりの力に。</textarea></div>
+        <div class="f2"><div class="fi"><label for="hd">Xのユーザー名（任意）</label><input id="hd" data-k="hd" value="locapoli" autocapitalize="off" spellcheck="false"></div><div class="fi"><label for="ws">サイト（任意）</label><input id="ws" data-k="ws" inputmode="url" autocapitalize="off" placeholder="https://"></div></div>
+        <label class="chk"><input type="checkbox" id="qr" data-k="qr" checked>QRコードを入れる（サイトがあればサイト、なければXのプロフィール）</label>
+      </div>
+      <div class="card">
+        <h2><span class="n">4</span>デザイン</h2>
+        <div><span class="fl">配色</span><div class="seg" data-k="pal" id="pal"></div></div>
+        <div><span class="fl">背景の柄</span><div class="seg" data-k="bg" id="bg"></div></div>
+        <div><span class="fl">書体</span><div class="seg" data-k="ft" id="ft"></div></div>
+      </div>
+      <div class="card">
+        <h2><span class="n">5</span>保存する</h2>
+        <div class="row"><button class="btn p" type="button" id="all">全部の画像を保存</button><button class="btn" type="button" id="zip">ZIPでまとめて保存</button><button class="btn t" type="button" id="rst">初期値に戻す</button></div>
+        <p class="sub" style="margin:0">InstagramやXでは、画像を表紙から順番に選ぶと、スワイプで読める投稿になります（Xは1投稿4枚まで）。</p>
+        <div class="warn"><b>言葉づかいに気をつけて</b><br>告示日の前は「投票してください」など投票を頼む言葉を入れないでください（事前運動の禁止）。政策や考えを伝える内容なら、いつでも発信できます。</div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="cvw"><canvas id="cv" class="main" width="1080" height="1350" aria-label="政策カードのプレビュー"></canvas></div>
+      <div class="pgs" id="pgs" aria-label="ページ"></div>
+      <div class="acts"><button class="btn t" type="button" id="prev" aria-label="前のページ">◀</button><span id="pgn" class="msg" style="min-height:0"></span><button class="btn t" type="button" id="next" aria-label="次のページ">▶</button><button class="btn p" type="button" id="one">このページを保存</button></div>
+    </div>
+  </div>
+</section>
+
+<footer class="gf"><div class="wrap">
+  <div>
+    <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+    <p>SNSの運用や選挙の広報物の制作は、ろかぽりの制作チームがお手伝いします。</p>
+  </div>
+  <div class="ftools"><b>ツール</b><a href="../thumbnail/index.html">バナー・サムネメーカー</a><a href="../profile/index.html">Xプロフィール一式メーカー</a><a href="../post/index.html">投稿文テンプレート</a><a href="../cards/index.html">政策カードメーカー</a><a href="../frame/index.html">動画フレームメーカー</a><a href="../video/index.html">ショート動画 自動編集</a><a href="../prompter/index.html">動画撮影用カンペ</a><a href="../neta/index.html">動画ネタおみくじ</a><a href="../ballot/index.html">投票用紙の書き方メーカー</a><a href="../day/index.html">1日の街頭予定メーカー</a><a href="../week/index.html">週間活動予定表メーカー</a><a href="../tamegaki/index.html">為書きメーカー</a><a href="../qrcard/index.html">QR付き配布カードメーカー</a><a href="../schedule/index.html">選挙日程とSNSルール早見表</a><a href="../line/index.html">当選ラインの目安計算</a></div>
+  <div><b>ろかぽり</b><a href="../../index.html">トップ</a><a href="../index.html">国民民主党エリア</a><a href="../x/index.html">議員・予定候補者 Xまとめ</a><a href="../../index.html#entry">制作を相談する</a></div>
+  <p class="copy"><a href="../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="../../assets/vendor/qrcode.js"></script>
+<script src="../../assets/maker.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),F=$("F"),cv=$("cv"),ctx=cv.getContext("2d"),W=1080,H=1350;
+MK.opts($("pal"),Object.entries(MK.PAL).map(([k,v])=>[k,v.name]),"blue");
+MK.opts($("bg"),MK.BG.filter(([k])=>k!=="clear"),"flow");
+MK.opts($("ft"),[["goth","ゴシック"],["maru","丸ゴシック"]],"goth");
+const DEFP=[
+  {kw:"子育て",hd:"子育てにやさしいまちへ",bd:"保育園の待機をなくし、\n放課後の居場所を増やします。"},
+  {kw:"防災",hd:"災害に強いまちへ",bd:"避難所の備えを見直し、\n地域で助け合える仕組みをつくります。"},
+  {kw:"交通",hd:"出かけやすいまちへ",bd:"コミュニティバスを見直し、\n買い物や通院の足を守ります。"}
+];
+const S=MK.slot(),DEF=MK.vals(F),store=MK.store("locapoli-cards-v1");
+const saved=store.get();MK.fill(F,saved);
+let POL=(saved&&Array.isArray(saved.pol)&&saved.pol.length?saved.pol:DEFP).map(p=>({...p})).slice(0,5);
+let V=DEF,cur=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pages=()=>["cover",...POL.map((_,i)=>"p"+i),"end"];
+
+/* ---------- 政策の入力欄 ---------- */
+function drawPols(){
+  $("pols").innerHTML=POL.map((p,i)=>`<div class="pol" data-pg="${i+1}" aria-current="${cur===i+1}">
+    <div class="ph"><b>政策 ${i+1}</b><span class="row"><button class="btn t" type="button" data-mv="${i}" data-d="-1" ${i?"":"disabled"} aria-label="上へ">↑</button><button class="btn t" type="button" data-mv="${i}" data-d="1" ${i<POL.length-1?"":"disabled"} aria-label="下へ">↓</button><button class="btn t" type="button" data-del="${i}" ${POL.length>1?"":"disabled"}>削除</button></span></div>
+    <div class="f2"><div class="fi"><label>ひとこと（短く）</label><input data-i="${i}" data-f="kw" value="${esc(p.kw)}" maxlength="12"></div><div class="fi"><label>見出し</label><input data-i="${i}" data-f="hd" value="${esc(p.hd)}"></div></div>
+    <div class="fi"><label>説明（改行できます）</label><textarea data-i="${i}" data-f="bd" rows="3">${esc(p.bd)}</textarea></div>
+  </div>`).join("");
+  $("add").disabled=POL.length>=5;
+}
+
+/* ---------- 描画 ---------- */
+function frame(g,P,idx,total){
+  MK.bg(g,V.bg,0,0,W,H,P);
+  const nm=V.nm.trim(),ro=V.ro.trim();
+  /* ページ番号 */
+  const t=`${idx+1}/${total}`,st={w:700,s:30,f:"num"},tw=MK.tw(g,st,t);
+  g.fillStyle=MK.rgba(P.dark,.55);MK.rr(g,W-70-tw-28,46,tw+28,50,25);g.fill();MK.draw(g,t,W-70-tw/2-14,82,{...st,fill:"#FFFFFF"},"center");
+  /* 下の名前 */
+  if(idx>0&&(nm||ro))MK.line(g,[nm,ro].filter(Boolean).join("｜"),70,H-60,{w:700,s:30,f:V.ft,fill:P.ink},W-300);
+  if(idx<total-1){g.fillStyle=P.ac;g.beginPath();const ax=W-70,ay=H-72;g.moveTo(ax-34,ay-22);g.lineTo(ax,ay);g.lineTo(ax-34,ay+22);g.lineWidth=10;g.strokeStyle=P.ac;g.lineCap="round";g.lineJoin="round";g.stroke();MK.draw(g,"次へ",ax-52,ay+11,{w:700,s:30,f:V.ft,fill:P.ink},"right")}
+}
+function cover(g,P){
+  const ttl=V.ti.trim(),su=V.su.trim(),nm=V.nm.trim(),ro=V.ro.trim();
+  if(S.img)MK.photoFade(g,S,W*.2,H*.36,W*.8,H*.64,{b:.0,t:.18,l:.18,fy:.15});else{S.r={x:W*.2,y:H*.36,w:W*.8,h:H*.64};MK.silhouette(g,W*.38,H*.45,W*.6,H*.55,MK.rgba(P.ink,.18))}
+  if(ttl){const box=MK.fitBox(g,ttl,W-140,420,{w:900,s:150,f:V.ft},1.12,50),lh=box.st.s*1.12;box.lines.forEach((l,i)=>MK.draw(g,l,70,150+box.st.s*.9+i*lh,{...box.st,fill:P.ink,stroke:MK.light(P.bg)?null:MK.rgba(P.dark,.25),sw:box.st.s*.06},"left"));
+    const by=150+box.lines.length*lh+10;if(su)MK.line(g,su,74,by+40,{w:700,s:46,f:V.ft,fill:P.sub},W-160)}
+  if(nm||ro){const ph=170,py=H-ph-120;g.save();g.shadowColor="rgba(0,0,0,.18)";g.shadowBlur=24;g.fillStyle=P.plate;MK.rr(g,60,py,560,ph,24);g.fill();g.restore();
+    if(ro)MK.line(g,ro,96,py+58,{w:700,s:34,f:V.ft,fill:P.plateInk},490);if(nm)MK.line(g,nm,96,py+138,{w:900,s:76,f:V.ft,fill:P.plateInk},490)}
+}
+function policy(g,P,i){
+  const p=POL[i]||{kw:"",hd:"",bd:""},cx=60,cy=150,cw=W-120,ch=H-330;
+  g.save();g.shadowColor="rgba(0,0,0,.16)";g.shadowBlur=30;g.shadowOffsetY=8;g.fillStyle="#FFFFFF";MK.rr(g,cx,cy,cw,ch,36);g.fill();g.restore();
+  const num=String(i+1).padStart(2,"0");
+  MK.draw(g,num,cx+60,cy+230,{w:700,s:230,f:"num",fill:P.bg===("#FFFFFF")?P.band:P.bg},"left");
+  const kw=(p.kw||"").trim();
+  if(kw){const st={w:900,s:48,f:V.ft},tw=Math.min(MK.tw(g,st,kw),cw-420),h=86;const x=cx+cw-60-tw-60;g.fillStyle=P.tag;MK.rr(g,x,cy+110,tw+60,h,h/2);g.fill();MK.line(g,kw,x+30,cy+110+h*.68,{...st,fill:P.tagInk},tw)}
+  g.fillStyle=MK.rgba(P.band||P.bg,.15);g.fillRect(cx+60,cy+290,cw-120,6);
+  const hd=(p.hd||"").trim(),bd=(p.bd||"").trim();
+  let y=cy+340;
+  if(hd){
+    const base={w:900,s:92,f:V.ft},one=MK.tw(g,base,hd),k1=(cw-120)/one;
+    let box;
+    if(!hd.includes("\n")&&k1>=.72)box={st:{...base,s:base.s*Math.min(1,k1)},lines:[hd]};
+    else box=MK.fitBox(g,hd,cw-120,300,base,1.22,40);
+    const lh=box.st.s*1.22;box.lines.forEach((l,k)=>MK.draw(g,l,cx+60,y+box.st.s*.9+k*lh,{...box.st,fill:"#0B1F3A"},"left"));y+=box.lines.length*lh+44}
+  if(bd){const box=MK.fitBox(g,bd,cw-120,cy+ch-60-y,{w:500,s:54,f:"goth"},1.6,26),lh=box.st.s*1.6;box.lines.forEach((l,k)=>MK.draw(g,l,cx+60,y+box.st.s*.95+k*lh,{...box.st,fill:"#334155"},"left"))}
+}
+function ending(g,P){
+  const ms=V.ms.trim(),nm=V.nm.trim(),ro=V.ro.trim(),hd=V.hd.trim().replace(/^@/,""),ws=V.ws.trim();
+  if(ms){const box=MK.fitBox(g,ms,W-160,360,{w:900,s:104,f:V.ft},1.25,40),lh=box.st.s*1.25;box.lines.forEach((l,k)=>MK.draw(g,l,W/2,230+box.st.s*.9+k*lh,{...box.st,fill:P.ink},"center"))}
+  const qurl=ws||(hd?"https://x.com/"+hd:"");
+  const showQ=V.qr&&qurl&&window.qrcode;
+  const py=showQ?650:760;
+  if(ro)MK.line(g,ro,W/2,py,{w:700,s:42,f:V.ft,fill:P.sub},W-200,"center");
+  if(nm)MK.line(g,nm,W/2,py+110,{w:900,s:100,f:V.ft,fill:P.ink},W-200,"center");
+  if(showQ){const q=290,qx=W/2-q/2,qy=py+170;g.save();g.shadowColor="rgba(0,0,0,.18)";g.shadowBlur=20;g.fillStyle="#fff";MK.rr(g,qx-20,qy-20,q+40,q+40,24);g.fill();g.restore();MK.qr(g,qurl,qx,qy,q)}
+  const line=hd?"@"+hd:ws.replace(/^https?:\/\//,"");
+  if(line)MK.line(g,(hd?"Xで発信中　":"")+line,W/2,showQ?py+560:py+200,{w:700,s:40,f:"goth",fill:P.ink},W-200,"center");
+}
+function drawPage(g,k){
+  const P=MK.PAL[V.pal]||MK.PAL.blue,list=pages(),idx=list.indexOf(k),total=list.length;
+  g.clearRect(0,0,W,H);
+  frame(g,P,idx,total);
+  if(k==="cover")cover(g,P);else if(k==="end")ending(g,P);else policy(g,P,+k.slice(1));
+}
+function thumbs(){
+  const list=pages(),box=$("pgs");
+  if(box.children.length!==list.length)box.innerHTML=list.map((k,i)=>`<button type="button" data-p="${i}" aria-label="${i+1}ページ目"><canvas width="216" height="270"></canvas></button>`).join("");
+  [...box.children].forEach((b,i)=>{b.setAttribute("aria-current",String(i===cur));const c=b.querySelector("canvas"),g=c.getContext("2d");g.drawImage(cv.__pages?.[i]||cv,0,0,216,270)});
+}
+const off=[];
+function render(){
+  V=MK.vals(F);const list=pages();if(cur>=list.length)cur=list.length-1;
+  /* 全ページを裏で描いて、サムネと保存に使う */
+  cv.__pages=list.map((k,i)=>{const c=off[i]||(off[i]=document.createElement("canvas"));c.width=W;c.height=H;drawPage(c.getContext("2d"),k);return c});
+  ctx.clearRect(0,0,W,H);
+  drawPage(ctx,list[cur]);
+  thumbs();
+  $("pgn").textContent=`${cur+1} / ${list.length}`;
+  F.querySelectorAll(".pol").forEach(el=>el.setAttribute("aria-current",String(+el.dataset.pg===cur)));
+  MK.touch&&MK.touch();
+  MK.loadFonts(render);
+}
+MK.touch=MK.pan(cv,()=>cur===0?[S]:[],render);
+MK.bindSlot(S,{file:"f1",zoom:"z1",reset:"r1",clear:"c1"},()=>{cur=0;render()});
+const save=MK.later(()=>store.set({...MK.vals(F),pol:POL}));
+const redo=MK.later(()=>{render();save()});
+F.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.f){POL[+t.dataset.i][t.dataset.f]=t.value;cur=+t.dataset.i+1}
+  else if(t.type==="file")return;
+  redo();
+});
+F.addEventListener("focusin",e=>{const c=e.target.closest("[data-pg]");if(!c)return;const v=c.dataset.pg,n=v==="last"?pages().length-1:+v;if(n!==cur){cur=n;redo()}});
+MK.onSeg(F,()=>redo());
+$("pols").addEventListener("click",e=>{
+  const mv=e.target.closest("[data-mv]"),del=e.target.closest("[data-del]");
+  if(mv){const i=+mv.dataset.mv,j=i+ +mv.dataset.d;if(j<0||j>=POL.length)return;[POL[i],POL[j]]=[POL[j],POL[i]];cur=j+1;drawPols();redo()}
+  if(del){POL.splice(+del.dataset.del,1);cur=Math.min(cur,POL.length);drawPols();redo()}
+});
+$("add").addEventListener("click",()=>{if(POL.length>=5)return;POL.push({kw:"",hd:"",bd:""});cur=POL.length;drawPols();redo();const ins=$("pols").querySelectorAll(".pol");ins[ins.length-1].querySelector("input").focus()});
+$("pgs").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;cur=+b.dataset.p;render()});
+$("prev").addEventListener("click",()=>{cur=Math.max(0,cur-1);render()});
+$("next").addEventListener("click",()=>{cur=Math.min(pages().length-1,cur+1);render()});
+const base=()=>`政策カード_${V.nm||"locapoli"}`;
+$("one").addEventListener("click",()=>MK.savePNG(cv,MK.fname(`${base()}_${String(cur+1).padStart(2,"0")}`,"png")));
+$("all").addEventListener("click",async()=>{
+  const list=cv.__pages||[];
+  for(let i=0;i<list.length;i++){const b=await MK.toBlob(list[i]);const ok=await MK.saveBlob(b,MK.fname(`${base()}_${String(i+1).padStart(2,"0")}`,"png"));if(ok===false)break;await new Promise(r=>setTimeout(r,700))}
+});
+$("zip").addEventListener("click",async()=>{
+  const list=cv.__pages||[],files=[];
+  for(let i=0;i<list.length;i++)files.push({name:`${String(i+1).padStart(2,"0")}.png`,blob:await MK.toBlob(list[i])});
+  MK.saveBlob(await MK.zip(files),MK.fname(base(),"zip"));
+});
+$("rst").addEventListener("click",()=>{MK.fill(F,DEF);POL=DEFP.map(p=>({...p}));cur=0;drawPols();redo()});
+drawPols();render();
+}
+</script>
+</body>
+</html>
