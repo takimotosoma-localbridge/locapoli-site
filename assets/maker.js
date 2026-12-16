@@ -395,17 +395,30 @@ MK.TOOLS=[
   ["profile","Xプロフィール","Xプロフィール一式メーカー"],
   ["post","投稿文テンプレート","投稿文テンプレート"],
   ["cards","政策カード","政策カードメーカー"],
+  ["report","議会報告カード","議会報告カードメーカー"],
+  ["richmenu","LINEリッチメニュー","LINE公式のリッチメニューメーカー"],
   ["frame","動画フレーム","動画フレームメーカー"],
   ["video","ショート動画編集","ショート動画 自動編集"],
+  ["opening","動画オープニング","動画オープニングメーカー"],
   ["prompter","撮影用カンペ","動画撮影用カンペ"],
+  ["speech","演説原稿","演説原稿メーカー"],
   ["neta","動画ネタおみくじ","動画ネタおみくじ"],
-  ["ballot","投票用紙の書き方","投票用紙の書き方メーカー"],
+  ["schedule","日程とSNSルール","選挙日程とSNSルール早見表"],
+  ["line","当選ライン計算","当選ラインの目安計算"],
+  ["cost","選挙運動費用の上限","選挙運動費用の上限計算"],
+  ["bira","ビラ・はがき早見表","ビラ・はがきの枚数早見表"],
+  ["prep","立候補の準備リスト","立候補の準備チェックリスト"],
+  ["poster","掲示場チェック表","ポスター掲示場チェック表"],
   ["day","1日の街頭予定","1日の街頭予定メーカー"],
   ["week","週間予定表","週間活動予定表メーカー"],
+  ["ouen","応援アイコン","応援アイコンフレーム"],
+  ["yosegaki","寄せ書き","寄せ書きメーカー"],
+  ["boshu","ボランティア募集","ボランティア募集カードメーカー"],
+  ["shift","シフト表","ボランティアのシフト表"],
   ["tamegaki","為書き","為書きメーカー"],
+  ["ballot","投票用紙の書き方","投票用紙の書き方メーカー"],
   ["qrcard","QR付きカード","QR付き配布カードメーカー"],
-  ["schedule","日程とSNSルール","選挙日程とSNSルール早見表"],
-  ["line","当選ライン計算","当選ラインの目安計算"]
+  ["sheet","プロフィールシート","プロフィールシート（A4）メーカー"]
 ];
 (function(){
   const nav=document.querySelector(".tnav[data-cur]");
@@ -417,6 +430,71 @@ MK.TOOLS=[
   }
   document.querySelectorAll(".ftools").forEach(ft=>ft.querySelector("a")||ft.insertAdjacentHTML("beforeend",MK.TOOLS.map(([k,,l])=>`<a href="../${k}/index.html">${l}</a>`).join("")));
 })();
+
+
+/* ---------- 円に沿った文字（top=true で上側、ふだんは下側） ---------- */
+MK.arcText=(g,text,cx,cy,r,st,fill,top)=>{
+  const chars=[...String(text||"")];if(!chars.length)return;
+  MK.set(g,st,text);
+  const sp=st.s*.08,ws=chars.map(c=>g.measureText(c).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(chars.length-1);
+  g.save();g.fillStyle=fill;g.textAlign="center";g.textBaseline="middle";
+  if(top){let a=-Math.PI/2-tot/r/2;chars.forEach((c,i)=>{const am=a+ws[i]/(2*r);g.save();g.translate(cx+Math.cos(am)*r,cy+Math.sin(am)*r);g.rotate(am+Math.PI/2);g.fillText(c,0,0);g.restore();a+=(ws[i]+sp)/r})}
+  else{let a=Math.PI/2+tot/r/2;chars.forEach((c,i)=>{const am=a-ws[i]/(2*r);g.save();g.translate(cx+Math.cos(am)*r,cy+Math.sin(am)*r);g.rotate(am-Math.PI/2);g.fillText(c,0,0);g.restore();a-=(ws[i]+sp)/r})}
+  g.restore();
+};
+MK.arcFit=(g,text,r,span,st,min=14)=>{let s=st.s;for(;s>min;s-=1){MK.set(g,{...st,s},text);const w=g.measureText(text).width*1.08;if(w<=r*span)break}return {...st,s}};
+
+/* ---------- PDF（キャンバスを1ページずつ。A4なら pw=595.28, ph=841.89） ---------- */
+MK.pdf=async(canvases,pw=595.28,ph=841.89)=>{
+  const enc=new TextEncoder(),parts=[],off=[];let len=0;
+  const put=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length};
+  const obj=(n,head,stream)=>{off[n]=len;put(`${n} 0 obj\n${head}\n`);if(stream){put("stream\n");put(stream);put("\nendstream\n")}put("endobj\n")};
+  const n=canvases.length,kids=[];
+  put("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  for(let i=0;i<n;i++)kids.push(`${3+i*3} 0 R`);
+  obj(2,`<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${n} >>`);
+  for(let i=0;i<n;i++){
+    const c=canvases[i],W=c.width,H=c.height,pg=3+i*3;let img=null,filter;
+    if(window.CompressionStream){try{const px=c.getContext("2d").getImageData(0,0,W,H).data,rgb=new Uint8Array(W*H*3);for(let a=0,b=0;a<px.length;a+=4){rgb[b++]=px[a];rgb[b++]=px[a+1];rgb[b++]=px[a+2]}img=new Uint8Array(await new Response(new Blob([rgb]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer());filter="/FlateDecode"}catch(e){img=null}}
+    if(!img){img=new Uint8Array(await (await new Promise(r=>c.toBlob(r,"image/jpeg",.95))).arrayBuffer());filter="/DCTDecode"}
+    const cs=enc.encode(`q ${pw} 0 0 ${ph} 0 0 cm /Im${i} Do Q\n`);
+    obj(pg,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im${i} ${pg+1} 0 R >> >> /Contents ${pg+2} 0 R >>`);
+    obj(pg+1,`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter ${filter} /Length ${img.length} >>`,img);
+    obj(pg+2,`<< /Length ${cs.length} >>`,cs);
+  }
+  const total=3+n*3,xr=len;let x=`xref\n0 ${total}\n0000000000 65535 f \n`;
+  for(let k=1;k<total;k++)x+=String(off[k]).padStart(10,"0")+" 00000 n \n";
+  put(x+`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF\n`);
+  return new Blob(parts,{type:"application/pdf"});
+};
+/* 動画の書き出し形式（MP4が使えればMP4） */
+MK.recMime=()=>window.MediaRecorder?(["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"].find(t=>MediaRecorder.isTypeSupported(t))||""):"";
+/* 線のアイコン（24×24の線画） */
+MK.ICON={
+  user:"M12 12.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1.3-3.6 4.2-5.5 7.5-5.5s6.2 1.9 7.5 5.5",
+  doc:"M7 3h7l4 4v14H7zM14 3v4h4M9.5 11h6M9.5 14.5h6M9.5 18h4",
+  cal:"M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4",
+  mic:"M12 3.5a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0v-5a3 3 0 0 0-3-3zM6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3.5M8.5 20.5h7",
+  mail:"M3.5 6h17v12h-17zM3.5 6.5l8.5 7 8.5-7",
+  chat:"M4 5h16v11H10l-4.5 3.5V16H4z",
+  home:"M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5M10 20v-5.5h4V20",
+  heart:"M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z",
+  star:"M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z",
+  play:"M4 5.5h16v13H4zM10 9v6l5-3z",
+  x:"M5 4.5l14 15M19 4.5l-14 15",
+  insta:"M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM16.8 7.2h.01",
+  pin:"M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 12.2a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z",
+  hand:"M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11.5V7a1.5 1.5 0 0 1 3 0v7c0 4-2.5 6.5-6 6.5-2.6 0-4.4-1.3-5.6-3.5L4 13.8a1.5 1.5 0 0 1 2.6-1.5L8 14",
+  phone:"M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z",
+  flyer:"M5 3.5h14v17H5zM8 7.5h8M8 11h8M8 14.5h5",
+  camera:"M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z",
+  pen:"M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",
+  people:"M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M16 11a2.5 2.5 0 1 0 0-5M17.5 15c1.8.4 3 1.8 3.5 4",
+  qr:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM18.5 18.5H20V20h-1.5zM14 18.5h2v1.5h-2zM18 14h2v2.5",
+  check:"M4.5 12.5l5 5 10-11"
+};
+MK.icon=(g,name,x,y,size,color,lw=1.9)=>{const d=MK.ICON[name];if(!d)return;g.save();g.translate(x,y);g.scale(size/24,size/24);g.strokeStyle=color;g.lineWidth=lw;g.lineCap="round";g.lineJoin="round";g.stroke(new Path2D(d));g.restore()};
 
 /* ---------- Xの文字数（日本語・絵文字は2、URLは23として数える） ---------- */
 MK.xlen=text=>{

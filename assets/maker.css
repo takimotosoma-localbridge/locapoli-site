@@ -1,6 +1,6 @@
 /* ろかぽり ツール共通（入力フォームとプレビュー） */
 .tph{padding-bottom:40px}
-.tph h1{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.tph h1{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;overflow-wrap:anywhere}
 .tnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 2px;margin-top:24px}
 .tnav::-webkit-scrollbar{display:none}
 .tnav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid #D5E3F0;color:var(--text);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
@@ -77,3 +77,23 @@ details.more>div{display:grid;gap:16px;padding:4px 0 6px}
 .cnt.ng{color:#D7263D}
 .cnt.ok{color:#0B7A3E}
 @media(max-width:900px){.stage.txt{position:static;order:0;margin:0;padding:0;background:none;box-shadow:none;max-height:none;overflow:visible}}
+/* 計算・早見表の共通部品 */
+.res{display:grid;gap:10px}
+.kp{background:#fff;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;box-shadow:inset 5px 0 0 var(--c,#2068B0)}
+.kp b{font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums;font-family:Oswald,"Zen Kaku Gothic New",sans-serif;font-weight:700;text-align:right}
+.kp b small{font-size:14px;font-family:"Zen Kaku Gothic New",sans-serif;margin-left:2px}
+.kp span{font-size:14px;font-weight:700;color:var(--ink)}
+.kp p{grid-column:1/-1;font-size:12px;color:var(--sub);line-height:1.6}
+.kp.big b{font-size:34px;color:var(--blue)}
+.sc{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:14px;overflow:hidden}
+.sc th,.sc td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.sc th:first-child,.sc td:first-child{text-align:left}
+.sc thead th{background:var(--bluel);color:var(--blue);font-size:12px;line-height:1.35;vertical-align:bottom}
+.sc caption{caption-side:bottom;font-size:11px;color:var(--sub);text-align:left;padding:8px 2px 0}
+.sc tr.me td{font-weight:900;color:var(--ink);background:#F5FAFF}
+.rl{background:#fff;border-radius:16px;padding:16px 18px;display:grid;gap:8px;box-shadow:inset 5px 0 0 var(--c,#2068B0)}
+.rl h3{font-size:15px}
+.rl ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.rl li{font-size:13.5px;line-height:1.65;padding-left:1.5em;position:relative}
+.rl li::before{content:"・";position:absolute;left:.2em;top:0;font-weight:900;color:var(--c,#2068B0)}
+[data-g][hidden]{display:none!important}
