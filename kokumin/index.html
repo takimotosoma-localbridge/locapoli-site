@@ -13,13 +13,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light">
 <title>国民民主党エリア｜ろかぽり</title>
-<meta name="claude:search" content="ろかぽりの国民民主党エリアのトップページ。フォロワー300人以下の議員・予定候補者をフォローで応援するコーナー、Xまとめ、バナー・サムネ、動画フレーム、ショート動画編集、投票用紙の書き方、街頭予定表、週間予定表、為書き、動画ネタおみくじの各ツールへの入口、最近Xを始めた人の一覧を載せる。白地に何色かの青を使ったサービスサイトの一区画。">
-<meta name="description" content="国民民主党の地方議員・予定候補者のXまとめと、バナー・動画フレーム・街頭予定表・為書きなどを無料で作れるツールを公開しています。">
+<meta name="claude:search" content="ろかぽりの国民民主党エリアのトップページ。フォロワー300人以下の議員・予定候補者をフォローで応援するコーナー、Xまとめと、15の無料ツール（SNSで発信する：Xプロフィール一式、投稿文テンプレート、政策カード、バナー・サムネ／動画をつくる：動画フレーム、ショート動画編集、撮影用カンペ、動画ネタおみくじ／選挙の準備：選挙日程とSNSルール早見表、当選ラインの目安計算、投票用紙の書き方、1日の街頭予定、週間予定表、為書き、QR付き配布カード）への入口、最近Xを始めた人の一覧を載せる。白地に何色かの青を使ったサービスサイトの一区画。">
+<meta name="description" content="国民民主党の地方議員・予定候補者のXまとめと、Xプロフィール・投稿文・政策カード・動画・選挙日程の早見表などを無料で作れる15のツールを公開しています。">
 <link rel="canonical" href="https://locapoli.jp/kokumin/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ろかぽり">
 <meta property="og:title" content="国民民主党エリア｜ろかぽり">
-<meta property="og:description" content="国民民主党の地方議員・予定候補者のXまとめと、バナー・動画フレーム・街頭予定表・為書きなどを無料で作れるツールを公開しています。">
+<meta property="og:description" content="国民民主党の地方議員・予定候補者のXまとめと、Xプロフィール・投稿文・政策カード・動画・選挙日程の早見表などを無料で作れる15のツールを公開しています。">
 <meta property="og:url" content="https://locapoli.jp/kokumin/">
 <meta property="og:image" content="https://locapoli.jp/assets/og.jpg">
 <meta property="og:locale" content="ja_JP">
@@ -44,7 +44,7 @@
   <div class="wrap">
     <p class="crumb"><a href="../index.html">ろかぽり</a> ／ 国民民主党エリア</p>
     <h1>国民民主党エリア</h1>
-    <p class="lead">国民民主党の地方議員・候補者さんの発信を、もっと身近に。Xのまとめと、バナーや動画のフレーム、街頭予定表、為書きなどを手軽に作れるツールを公開しています。</p>
+    <p class="lead">国民民主党の地方議員・候補者さんの発信を、もっと身近に。Xのまとめと、Xプロフィールや投稿文、政策カード、動画、選挙の日程表などを手軽に作れる15の無料ツールを公開しています。</p>
     <ul class="facts">
       <li><i>議員のX</i><b id="a1">–</b></li>
       <li><i>予定候補者のX</i><b id="a2">–</b></li>
@@ -95,27 +95,44 @@
 .tl a{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:#fff;border-radius:16px;padding:28px;color:var(--text);box-shadow:inset 0 4px 0 var(--c,#2068B0)}
 .tl .ic{width:48px;height:48px;border-radius:12px;background:var(--bluel);color:var(--blue);display:grid;place-items:center;margin-bottom:8px}
 .tl .ic svg{width:24px;height:24px}
-.tl h3{font-size:18px}
+.tgh{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--blue);margin:48px 0 0}
+.tgh::after{content:"";flex:1;height:1px;background:rgba(32,104,176,.18)}
+.tgh+.tl{margin-top:16px}
+.tl h4{font-size:18px;line-height:1.5}
 .tl p{font-size:14px}
 .tl .g{margin-top:auto;padding-top:10px;font-weight:700;color:var(--blue);font-size:14px}
-.tl a:hover h3{color:var(--blue)}
-@media(max-width:960px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.tl{grid-template-columns:1fr}}
+.tl a:hover h4{color:var(--blue)}
+@media(max-width:960px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.tl{grid-template-columns:1fr;gap:12px}.tl a{display:grid;grid-template-columns:44px 1fr;gap:2px 14px;padding:18px 18px 18px 16px;align-items:start}.tl .ic{width:44px;height:44px;margin:0;grid-row:1/3}.tl h4{font-size:16px}.tl p{font-size:13px}.tl .g{display:none}.tgh{margin-top:36px}}
 </style>
 <section class="sec t" id="tools">
   <div class="wrap">
     <p class="label">TOOLS</p>
     <h2>ツール</h2>
     <p class="lead">登録不要・ブラウザだけで動きます。写真や動画はお使いの端末の中だけで処理され、サーバーには送られません。</p>
+    <h3 class="tgh">SNSで発信する</h3>
     <div class="tl">
-      <a href="x/index.html" style="--c:#2068B0"><span class="ic" style="background:#E3F0FB;color:#2068B0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg></span><h3>議員・予定候補者 Xまとめ</h3><p>全国の地方議員と予定候補者のXを、開設が新しい順に。フォロワー300人以下の人も探せます。</p><span class="g">一覧を見る →</span></a>
-      <a href="thumbnail/index.html" style="--c:#28B8F0"><span class="ic" style="background:#DDF3FC;color:#0B7FB0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 15l-4.5-4.5L8 19"/></svg></span><h3>バナー・サムネメーカー</h3><p>街頭演説会の告知、YouTubeサムネ、QRコード入りのSNS告知。型・配置・柄・配色を選べます。</p><span class="g">作ってみる →</span></a>
-      <a href="frame/index.html" style="--c:#3088C8"><span class="ic" style="background:#E1ECF8;color:#185A99"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M6 8h12M6 15h12"/></svg></span><h3>動画フレームメーカー</h3><p>横動画を縦型ショートに収める、名前入りの透明フレーム。そのまま動画にも書き出せます。</p><span class="g">作ってみる →</span></a>
-      <a href="video/index.html" style="--c:#185A99"><span class="ic" style="background:#E3F0FB;color:#2068B0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 9.5v5l4-2.5z" fill="currentColor"/></svg></span><h3>ショート動画 自動編集 <span class="chip">ベータ</span></h3><p>スマホの動画を縦型に。名前帯とテロップを自動で配置して書き出します。</p><span class="g">試してみる →</span></a>
-      <a href="ballot/index.html" style="--c:#42A5F5"><span class="ic" style="background:#DDF3FC;color:#0B7FB0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M12 7v10M9.5 7h5"/></svg></span><h3>投票用紙の書き方メーカー</h3><p>投票用紙に書く名前の見本と、期日前投票・投票日を1枚に。</p><span class="g">作ってみる →</span></a>
-      <a href="day/index.html" style="--c:#0B7FB0"><span class="ic" style="background:#E1ECF8;color:#185A99"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>1日の街頭予定メーカー</h3><p>その日にまわる場所を並べるだけ。箇所の数に合わせて文字が整います。</p><span class="g">作ってみる →</span></a>
-      <a href="week/index.html" style="--c:#2068B0"><span class="ic" style="background:#E3F0FB;color:#2068B0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>週間活動予定表メーカー</h3><p>最大3人の1週間の駅立ちを1枚の表に。いつもの活動を入れれば毎日に反映。</p><span class="g">作ってみる →</span></a>
-      <a href="tamegaki/index.html" style="--c:#28B8F0"><span class="ic" style="background:#DDF3FC;color:#0B7FB0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><h3>為書きメーカー</h3><p>応援の気持ちを縦書きの為書きに。A4に4面付けする印刷シートも。</p><span class="g">作ってみる →</span></a>
-      <a href="neta/index.html" style="--c:#3088C8"><span class="ic" style="background:#E1ECF8;color:#185A99"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></span><h3>動画ネタおみくじ</h3><p>今日撮るショート動画のネタを1本。政策・地元・自己紹介の全120本。</p><span class="g">引いてみる →</span></a>
+      <a href="x/index.html" style="--c:#2068B0"><span class="ic" style="background:#E3F0FB;color:#2068B0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg></span><h4>議員・予定候補者 Xまとめ</h4><p>全国の地方議員と予定候補者のXを、開設が新しい順に。フォロワー300人以下の人も探せます。</p><span class="g">一覧を見る →</span></a>
+      <a href="profile/index.html" style="--c:#28B8F0"><span class="ic" style="background:#DDF3FC;color:#0B7FB0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3.6"/><path d="M5.5 19.5c1.2-3.3 3.7-5 6.5-5s5.3 1.7 6.5 5"/><rect x="2.5" y="2.5" width="19" height="19" rx="9.5"/></svg></span><h4>Xプロフィール一式メーカー <span class="chip">NEW</span></h4><p>ヘッダー画像・丸いアイコン・自己紹介文を、まとめて整えます。Xでの見え方も確かめられます。</p><span class="g">作ってみる →</span></a>
+      <a href="post/index.html" style="--c:#3088C8"><span class="ic" style="background:#E1ECF8;color:#185A99"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v11.5H10l-4.5 3.5V16H4z"/><path d="M8 8.5h8M8 12h5"/></svg></span><h4>投稿文テンプレート <span class="chip">NEW</span></h4><p>街頭活動や議会の報告などを、型に入れるだけで。Xの文字数とハッシュタグも数えます。</p><span class="g">作ってみる →</span></a>
+      <a href="cards/index.html" style="--c:#185A99"><span class="ic" style="background:#E3F0FB;color:#2068B0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="3" width="12.5" height="15" rx="2"/><path d="M4 7v11.5A2.5 2.5 0 0 0 6.5 21H16"/><path d="M11 8h6M11 11.5h4"/></svg></span><h4>政策カードメーカー <span class="chip">NEW</span></h4><p>「3つの約束」などの政策を、スワイプで読める縦長の画像セットに。</p><span class="g">作ってみる →</span></a>
+      <a href="thumbnail/index.html" style="--c:#42A5F5"><span class="ic" style="background:#DDF3FC;color:#0B7FB0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 15l-4.5-4.5L8 19"/></svg></span><h4>バナー・サムネメーカー</h4><p>街頭演説会の告知、YouTubeサムネ、QRコード入りのSNS告知。型・配置・柄・配色を選べます。</p><span class="g">作ってみる →</span></a>
+    </div>
+    <h3 class="tgh">動画をつくる</h3>
+    <div class="tl">
+      <a href="frame/index.html" style="--c:#0B7FB0"><span class="ic" style="background:#E1ECF8;color:#185A99"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M6 8h12M6 15h12"/></svg></span><h4>動画フレームメーカー</h4><p>横動画を縦型ショートに収める、名前入りの透明フレーム。そのまま動画にも書き出せます。</p><span class="g">作ってみる →</span></a>
+      <a href="video/index.html" style="--c:#2068B0"><span class="ic" style="background:#E3F0FB;color:#2068B0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 9.5v5l4-2.5z" fill="currentColor"/></svg></span><h4>ショート動画 自動編集 <span class="chip">ベータ</span></h4><p>スマホの動画を縦型に。名前帯とテロップを自動で配置して書き出します。</p><span class="g">試してみる →</span></a>
+      <a href="prompter/index.html" style="--c:#28B8F0"><span class="ic" style="background:#DDF3FC;color:#0B7FB0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M7 7.5h10M7 11h7M12 16v4.5M8 20.5h8"/></svg></span><h4>動画撮影用カンペ <span class="chip">NEW</span></h4><p>スマホの画面で読むカンペ。読む速さを決めて、そのまま撮影もできます。</p><span class="g">使ってみる →</span></a>
+      <a href="neta/index.html" style="--c:#3088C8"><span class="ic" style="background:#E1ECF8;color:#185A99"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></span><h4>動画ネタおみくじ</h4><p>今日撮るショート動画のネタを1本。政策・地元・自己紹介の全120本。</p><span class="g">引いてみる →</span></a>
+    </div>
+    <h3 class="tgh">選挙の準備</h3>
+    <div class="tl">
+      <a href="schedule/index.html" style="--c:#185A99"><span class="ic" style="background:#E3F0FB;color:#2068B0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8.5 15.2l2.3 2.3 4.7-4.7"/></svg></span><h4>選挙日程とSNSルール早見表 <span class="chip">NEW</span></h4><p>告示日・期日前投票と、時期ごとにSNSでできること・できないことを一目で。</p><span class="g">調べる →</span></a>
+      <a href="line/index.html" style="--c:#42A5F5"><span class="ic" style="background:#DDF3FC;color:#0B7FB0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17"/><path d="M6 20.5v-7M11 20.5V9.5M16 20.5V6"/><path d="M3 11.5h18" stroke-dasharray="2 2.4"/></svg></span><h4>当選ラインの目安計算 <span class="chip">NEW</span></h4><p>定数・有権者数・投票率から、確実に当選できる票数や法定得票数を計算します。</p><span class="g">計算する →</span></a>
+      <a href="ballot/index.html" style="--c:#0B7FB0"><span class="ic" style="background:#DDF3FC;color:#0B7FB0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M12 7v10M9.5 7h5"/></svg></span><h4>投票用紙の書き方メーカー</h4><p>投票用紙に書く名前の見本と、期日前投票・投票日を1枚に。</p><span class="g">作ってみる →</span></a>
+      <a href="day/index.html" style="--c:#2068B0"><span class="ic" style="background:#E1ECF8;color:#185A99"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h4>1日の街頭予定メーカー</h4><p>その日にまわる場所を並べるだけ。箇所の数に合わせて文字が整います。</p><span class="g">作ってみる →</span></a>
+      <a href="week/index.html" style="--c:#28B8F0"><span class="ic" style="background:#E3F0FB;color:#2068B0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h4>週間活動予定表メーカー</h4><p>最大3人の1週間の駅立ちを1枚の表に。いつもの活動を入れれば毎日に反映。</p><span class="g">作ってみる →</span></a>
+      <a href="tamegaki/index.html" style="--c:#3088C8"><span class="ic" style="background:#DDF3FC;color:#0B7FB0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><h4>為書きメーカー</h4><p>応援の気持ちを縦書きの為書きに。A4に4面付けする印刷シートも。</p><span class="g">作ってみる →</span></a>
+      <a href="qrcard/index.html" style="--c:#185A99"><span class="ic" style="background:#E3F0FB;color:#2068B0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17.5 21H21v-3.5"/></svg></span><h4>QR付き配布カードメーカー <span class="chip">NEW</span></h4><p>名前とSNSのQRコードを入れた名刺サイズのカード。A4の名刺用紙に10枚ずつ印刷できます。</p><span class="g">作ってみる →</span></a>
     </div>
   </div>
 </section>
@@ -155,7 +172,7 @@
     <p>運営：合同会社Local Bridge</p>
     <p>掲載のご希望：Xの<a href="https://x.com/soma_takimoto" target="_blank" rel="noopener" style="display:inline">@soma_takimoto</a>へDM</p>
   </div>
-  <div><b>国民民主党エリア</b><a href="x/index.html">議員・予定候補者 Xまとめ</a><a href="thumbnail/index.html">バナー・サムネメーカー</a><a href="frame/index.html">動画フレームメーカー</a><a href="video/index.html">ショート動画 自動編集</a><a href="ballot/index.html">投票用紙の書き方メーカー</a><a href="day/index.html">1日の街頭予定メーカー</a><a href="week/index.html">週間活動予定表メーカー</a><a href="tamegaki/index.html">為書きメーカー</a><a href="neta/index.html">動画ネタおみくじ</a></div>
+  <div><b>国民民主党エリア</b><a href="x/index.html">議員・予定候補者 Xまとめ</a><a href="thumbnail/index.html">バナー・サムネメーカー</a><a href="profile/index.html">Xプロフィール一式メーカー</a><a href="post/index.html">投稿文テンプレート</a><a href="cards/index.html">政策カードメーカー</a><a href="frame/index.html">動画フレームメーカー</a><a href="video/index.html">ショート動画 自動編集</a><a href="prompter/index.html">動画撮影用カンペ</a><a href="neta/index.html">動画ネタおみくじ</a><a href="ballot/index.html">投票用紙の書き方メーカー</a><a href="day/index.html">1日の街頭予定メーカー</a><a href="week/index.html">週間活動予定表メーカー</a><a href="tamegaki/index.html">為書きメーカー</a><a href="qrcard/index.html">QR付き配布カードメーカー</a><a href="schedule/index.html">選挙日程とSNSルール早見表</a><a href="line/index.html">当選ラインの目安計算</a></div>
   <div><b>ろかぽり</b><a href="../index.html">トップ</a><a href="../index.html#menu">制作メニュー</a><a href="../index.html#entry">制作を相談する</a></div>
   <p class="copy"><span>国民民主党の公開情報をもとに独自に作成しており、国民民主党の公式サイトではありません。</span><a href="../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
 </div></footer>
