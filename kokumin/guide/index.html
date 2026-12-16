@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5TLKPS74BD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5TLKPS74BD');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>ツール選びチャット｜ろかぽり</title>
+<meta name="claude:search" content="どのツールを使えばいいか迷ったときの案内チャット。立場（立候補予定者・候補者、地方議員、事務所・陣営のスタッフ、支援者・ボランティア）、時期（ふだん、選挙まで半年〜1か月、告示の直前、選挙期間中、選挙のあと）、やりたいこと（Xを始める、投稿、政策、議会報告、動画、演説、LINE公式、配る物、立候補の準備、選挙のルール・お金、ポスター・ビラ、ボランティア、応援）を選ぶと、28の無料ツールからおすすめを3つと理由、あわせて使えるツール、時期ごとの注意（事前運動の禁止、選挙期間中に配れる文書、18歳未満の選挙運動、選挙後のあいさつ）を出す。困っていることを自由に書くと、ことばからツールを探す。AIは使わず、書いた文章は端末の中だけで使う。">
+<meta name="description" content="立場と時期、やりたいことを選ぶか、困っていることを書くだけで、ろかぽりの28の無料ツールからおすすめを案内するチャットです。">
+<link rel="canonical" href="https://locapoli.jp/kokumin/guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ろかぽり">
+<meta property="og:title" content="ツール選びチャット｜ろかぽり">
+<meta property="og:description" content="立場と時期、やりたいことを選ぶか、困っていることを書くだけで、ろかぽりの28の無料ツールからおすすめを案内するチャットです。">
+<meta property="og:url" content="https://locapoli.jp/kokumin/guide/">
+<meta property="og:image" content="https://locapoli.jp/assets/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/maker.css">
+<style>
+.gd{padding-top:28px}
+.gc{max-width:780px;margin:0 auto;background:#fff;border-radius:24px;border:1px solid var(--line);box-shadow:0 12px 36px rgba(11,42,79,.10);display:flex;flex-direction:column;height:min(70vh,740px);min-height:500px;overflow:hidden}
+.gc-h{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 16px;border-bottom:1px solid var(--line)}
+.gc-av{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--b50)}
+.gc-av svg{width:30px;height:30px}
+.gc-t{flex:1;min-width:0}
+.gc-t b{display:block;font-size:15px;color:var(--ink);line-height:1.4}
+.gc-t small{display:block;font-size:11.5px;color:var(--sub);line-height:1.5}
+.gc-re{flex:none;font:inherit;font-size:13px;font-weight:700;color:var(--blue);background:#fff;border:1.5px solid var(--b100);border-radius:999px;padding:6px 14px;cursor:pointer}
+.gc-re:hover{background:var(--b50)}
+.gc-log{flex:1;overflow-y:auto;padding:18px 16px 10px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,#F7FBFF,#fff 160px);overscroll-behavior:contain}
+.gm{display:flex;gap:10px;align-items:flex-end}
+.gm.u{justify-content:flex-end}
+.gav{width:30px;height:30px;flex:none;border-radius:50%;background:var(--b50);display:grid;place-items:center}
+.gav svg{width:22px;height:22px}
+.gb{max-width:min(560px,86%);background:var(--tint);border:1px solid var(--b100);color:var(--ink);border-radius:18px 18px 18px 6px;padding:10px 14px;font-size:14.5px;line-height:1.75;overflow-wrap:anywhere;white-space:pre-wrap}
+.gm.u .gb{background:var(--blue);border-color:var(--blue);color:#fff;border-radius:18px 18px 6px 18px}
+.gb a{font-weight:700}
+.gtyp .gb{color:var(--sub);letter-spacing:.2em}
+.gx{display:grid;gap:8px;padding-left:40px}
+.gch{display:flex;flex-wrap:wrap;gap:8px}
+.gch button{font:inherit;font-size:14px;font-weight:700;color:var(--blue);background:#fff;border:1.5px solid var(--b100);border-radius:999px;padding:8px 14px;cursor:pointer;line-height:1.35;text-align:left}
+.gch button:hover{background:var(--b50)}
+.gch button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.gch button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.gch button.go:disabled{opacity:.4;cursor:default}
+.gch button.sub{border-style:dashed}
+.grs{display:grid;gap:10px}
+.grc{display:grid;grid-template-columns:44px 1fr auto;gap:2px 12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;color:inherit;box-shadow:inset 4px 0 0 var(--c)}
+.grc:hover{border-color:var(--b100);background:#FBFDFF}
+.grc .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;grid-row:1/3}
+.grc .ic svg{width:24px;height:24px}
+.grc b{font-size:15px;color:var(--ink);line-height:1.45}
+.grc .w{grid-column:2;font-size:13px;color:var(--text);line-height:1.65}
+.grc .g{grid-row:1/3;grid-column:3;font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap}
+.gmo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gmo span{font-size:12.5px;color:var(--sub);margin-right:2px}
+.gmo a{font-size:13px;font-weight:700;color:var(--blue);background:var(--b50);border-radius:999px;padding:6px 12px;text-decoration:none}
+.gmo a:hover{background:var(--b100)}
+.gcau{margin:0;font-size:12.5px;line-height:1.7;color:#6B4E00;background:#FFF8E1;border:1px solid #FFE3A0;border-radius:12px;padding:8px 12px}
+.gc-in{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+.gc-in textarea{flex:1;min-width:0;font:inherit;font-size:16px;line-height:1.55;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;resize:none;max-height:120px;min-height:44px;color:var(--ink);background:#FBFDFF}
+.gc-in textarea:focus{outline:none;border-color:var(--b500);background:#fff}
+.gc-send{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer}
+.gc-send:disabled{opacity:.35;cursor:default}
+.gc-send svg{width:20px;height:20px}
+.gc-note{max-width:780px;margin:12px auto 0;font-size:12px;color:var(--sub);text-align:center}
+@media (max-width:640px){
+  .gd{padding-top:18px}
+  .gc{height:calc(100svh - 96px);min-height:460px;border-radius:18px}
+  .gc-log{padding:14px 12px 8px}
+  .gx{padding-left:0}
+  .gb{max-width:90%}
+  .grc{grid-template-columns:40px 1fr}
+  .grc .ic{width:40px;height:40px}
+  .grc .g{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html">Xまとめ</a>
+    <a href="../index.html#tools" aria-current="page">ツール</a>
+    <a class="cta" href="../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<section class="ph tph">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">ろかぽり</a> ／ <a href="../index.html">国民民主党エリア</a> ／ どのツールを使えばいい？</p>
+    <h1>どのツールを使えばいい？</h1>
+    <p class="lead">いまの立場と時期を選ぶだけで、28の無料ツールからおすすめを案内します。困っていることを自由に書いて探すこともできます。</p>
+    <nav class="tnav" aria-label="ツール一覧" data-cur="guide"></nav>
+  </div>
+</section>
+
+<section class="tool gd">
+  <div class="wrap">
+    <div class="gc" id="gc">
+      <div class="gc-h">
+        <span class="gc-av" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+        <div class="gc-t"><b>ろかぽり ツール案内</b><small>書いた文章はこの端末の中だけで使い、どこにも送りません。</small></div>
+        <button type="button" class="gc-re" id="re">最初から</button>
+      </div>
+      <div class="gc-log" id="log" role="log" aria-live="polite" aria-label="ツール案内の会話"></div>
+      <form class="gc-in" id="fm" autocomplete="off">
+        <textarea id="q" rows="1" maxlength="400" placeholder="困っていることを自由に書いてもOK" aria-label="相談したいことを書く"></textarea>
+        <button type="submit" class="gc-send" id="send" aria-label="送る" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+      </form>
+    </div>
+    <p class="gc-note">おすすめは目安です。選挙の日付や決まりは、選挙管理委員会の案内で必ず確かめてください。</p>
+  </div>
+</section>
+
+<footer class="gf"><div class="wrap">
+  <div>
+    <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+    <p>SNSの運用や選挙の広報物の制作は、ろかぽりの制作チームがお手伝いします。</p>
+  </div>
+  <div class="ftools"><b>ツール</b></div>
+  <div><b>ろかぽり</b><a href="../../index.html">トップ</a><a href="../index.html">国民民主党エリア</a><a href="../x/index.html">議員・予定候補者 Xまとめ</a><a href="../../index.html#entry">制作を相談する</a></div>
+  <p class="copy"><a href="../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="../../assets/maker.js"></script>
+<script>
+{
+/* ツール選びチャット：AIは使わず、選んだ答えと書いた文章のことばから、おすすめのツールを選ぶ */
+const $=id=>document.getElementById(id);
+const C={"x":["議員・予定候補者 Xまとめ","全国の地方議員と予定候補者のXを、開設が新しい順に。フォロワー300人以下の人も探せます。","#2068B0","#E3F0FB","#2068B0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6h11M9 12h11M9 18h11\"/><circle cx=\"4.5\" cy=\"6\" r=\"1.2\" fill=\"currentColor\"/><circle cx=\"4.5\" cy=\"12\" r=\"1.2\" fill=\"currentColor\"/><circle cx=\"4.5\" cy=\"18\" r=\"1.2\" fill=\"currentColor\"/></svg>"],"profile":["Xプロフィール一式メーカー","ヘッダー画像・丸いアイコン・自己紹介文を、まとめて整えます。Xでの見え方も確かめられます。","#28B8F0","#DDF3FC","#0B7FB0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"9\" r=\"3.6\"/><path d=\"M5.5 19.5c1.2-3.3 3.7-5 6.5-5s5.3 1.7 6.5 5\"/><rect x=\"2.5\" y=\"2.5\" width=\"19\" height=\"19\" rx=\"9.5\"/></svg>"],"post":["投稿文テンプレート","街頭活動や議会の報告などを、型に入れるだけで。Xの文字数とハッシュタグも数えます。","#3088C8","#E1ECF8","#185A99","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4.5h16v11.5H10l-4.5 3.5V16H4z\"/><path d=\"M8 8.5h8M8 12h5\"/></svg>"],"cards":["政策カードメーカー","「3つの約束」などの政策を、スワイプで読める縦長の画像セットに。","#185A99","#E3F0FB","#2068B0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7.5\" y=\"3\" width=\"12.5\" height=\"15\" rx=\"2\"/><path d=\"M4 7v11.5A2.5 2.5 0 0 0 6.5 21H16\"/><path d=\"M11 8h6M11 11.5h4\"/></svg>"],"thumbnail":["バナー・サムネメーカー","街頭演説会の告知、YouTubeサムネ、QRコード入りのSNS告知。型・配置・柄・配色を選べます。","#42A5F5","#DDF3FC","#0B7FB0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"1.6\"/><path d=\"M21 15l-4.5-4.5L8 19\"/></svg>"],"report":["議会報告カードメーカー","一般質問の「質問と答弁」や議会報告のポイントを、SNS用の画像に。","#0B7FB0","#E1ECF8","#185A99","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 3.5h10l4 4V20.5H5z\"/><path d=\"M14.5 3.5V8h4.5M8.5 12h7M8.5 15.5h7M8.5 19h4\"/></svg>"],"richmenu":["LINE公式のリッチメニューメーカー","トーク画面の下に出るメニュー画像を、型を選んで文字とアイコンを入れるだけで。","#2068B0","#E3F0FB","#2068B0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 12h18M9 4v16M15 4v16\"/></svg>"],"frame":["動画フレームメーカー","横動画を縦型ショートに収める、名前入りの透明フレーム。そのまま動画にも書き出せます。","#28B8F0","#E1ECF8","#185A99","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2\"/><path d=\"M6 8h12M6 15h12\"/></svg>"],"video":["ショート動画 自動編集","スマホの動画を縦型に。名前帯とテロップを自動で配置して書き出します。","#3088C8","#E3F0FB","#2068B0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2\"/><path d=\"M11 9.5v5l4-2.5z\" fill=\"currentColor\"/></svg>"],"opening":["動画オープニングメーカー","名前とキャッチコピーが動いて出てくる、数秒のオープニング動画を書き出し。","#185A99","#E3F0FB","#2068B0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 9h7M7 12.5h10\"/><path d=\"M15.5 15.5l2.5-1.5-2.5-1.5z\" fill=\"currentColor\"/></svg>"],"prompter":["動画撮影用カンペ","スマホの画面で読むカンペ。読む速さを決めて、そのまま撮影もできます。","#42A5F5","#DDF3FC","#0B7FB0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M7 7.5h10M7 11h7M12 16v4.5M8 20.5h8\"/></svg>"],"speech":["演説原稿メーカー","1分・3分・5分の型に沿って原稿を作り、話す時間を計算。カンペにも送れます。","#0B7FB0","#E1ECF8","#185A99","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3.5a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0v-5a3 3 0 0 0-3-3z\"/><path d=\"M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3.5\"/></svg>"],"neta":["動画ネタおみくじ","今日撮るショート動画のネタを1本。政策・地元・自己紹介の全120本。","#2068B0","#E1ECF8","#185A99","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z\"/></svg>"],"schedule":["選挙日程とSNSルール早見表","告示日・期日前投票と、時期ごとにSNSでできること・できないことを一目で。","#28B8F0","#E3F0FB","#2068B0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/><path d=\"M8.5 15.2l2.3 2.3 4.7-4.7\"/></svg>"],"line":["当選ラインの目安計算","定数・有権者数・投票率から、確実に当選できる票数や法定得票数を計算します。","#3088C8","#DDF3FC","#0B7FB0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 20.5h17\"/><path d=\"M6 20.5v-7M11 20.5V9.5M16 20.5V6\"/><path d=\"M3 11.5h18\" stroke-dasharray=\"2 2.4\"/></svg>"],"cost":["選挙運動費用の上限計算","選挙の種類と登録者数から、選挙運動に使えるお金の上限額を計算。","#185A99","#E3F0FB","#2068B0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M9 8.5l3 4 3-4M8.5 12.5h7M8.5 15h7M12 12.5V18\"/></svg>"],"bira":["ビラ・はがきの枚数早見表","選挙ごとに使えるはがき・ビラの枚数と、配るときの主な決まり。","#42A5F5","#DDF3FC","#0B7FB0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3.5h9l3 3V20.5H6z\"/><path d=\"M9 9h6M9 12h6M9 15h4\"/></svg>"],"prep":["立候補の準備チェックリスト","説明会・書類・供託・事前審査から収支報告まで、日付つきのチェックリスト。","#0B7FB0","#E1ECF8","#185A99","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 5h10M9 12h10M9 19h10\"/><path d=\"M4 5l1.2 1.2L7 4.4M4 12l1.2 1.2L7 11.4M4.5 19h2\"/></svg>"],"poster":["ポスター掲示場チェック表","貼り終えた掲示場を番号でタップ。班ごとの進み具合と、まだの場所がすぐわかる。","#2068B0","#E3F0FB","#2068B0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"1\"/><path d=\"M14.5 17l2 2 3.5-4\"/></svg>"],"day":["1日の街頭予定メーカー","その日にまわる場所を並べるだけ。箇所の数に合わせて文字が整います。","#28B8F0","#E1ECF8","#185A99","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>"],"week":["週間活動予定表メーカー","最大3人の1週間の駅立ちを1枚の表に。いつもの活動を入れれば毎日に反映。","#3088C8","#E3F0FB","#2068B0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"],"ouen":["応援アイコンフレーム","支援者が自分の写真に「〇〇さんを応援しています」の枠を付けて、SNSのアイコンに。","#185A99","#E3F0FB","#2068B0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 16.5s-3.8-2.3-3.8-5a2.1 2.1 0 0 1 3.8-1.2 2.1 2.1 0 0 1 3.8 1.2c0 2.7-3.8 5-3.8 5z\"/></svg>"],"yosegaki":["寄せ書きメーカー","応援メッセージを、カラフルな1枚の寄せ書きに。A4の印刷用PDFも。","#42A5F5","#DDF3FC","#0B7FB0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"8\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"8\" height=\"5\" rx=\"1.5\"/><rect x=\"3\" y=\"13\" width=\"8\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"11\" width=\"8\" height=\"9\" rx=\"1.5\"/></svg>"],"boshu":["ボランティア募集カードメーカー","お願いしたいことと申し込みのQRコードを入れた、募集の告知画像。","#0B7FB0","#E1ECF8","#185A99","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 10.5v3h3l6 4.5v-12l-6 4.5z\"/><path d=\"M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11\"/></svg>"],"shift":["ボランティアのシフト表","メンバーを選んで表のマスをタップするだけで、シフトを割り当て。人数不足も表示。","#2068B0","#E3F0FB","#2068B0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 9.5h18M9 9.5v11M15 9.5v11M8 2.5v4M16 2.5v4\"/></svg>"],"tamegaki":["為書きメーカー","応援の気持ちを縦書きの為書きに。A4に4面付けする印刷シートも。","#28B8F0","#DDF3FC","#0B7FB0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/></svg>"],"ballot":["投票用紙の書き方メーカー","投票用紙に書く名前の見本と、期日前投票・投票日を1枚に。","#3088C8","#DDF3FC","#0B7FB0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"3\" width=\"12\" height=\"18\" rx=\"1.5\"/><path d=\"M12 7v10M9.5 7h5\"/></svg>"],"qrcard":["QR付き配布カードメーカー","名前とSNSのQRコードを入れた名刺サイズのカード。A4の名刺用紙に10枚ずつ印刷できます。","#185A99","#E3F0FB","#2068B0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.2\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.2\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.2\"/><path d=\"M14 14h3v3h-3zM21 14v.01M14 21h.01M17.5 21H21v-3.5\"/></svg>"],"sheet":["プロフィールシート（A4）メーカー","経歴・政策・連絡先を、あいさつ回りで渡せるA4の1枚に。PDFで保存。","#42A5F5","#DDF3FC","#0B7FB0","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 2.5h12v19H6z\"/><circle cx=\"12\" cy=\"8.5\" r=\"2.5\"/><path d=\"M8.5 14h7M8.5 17h7\"/></svg>"]}; /* slug: [名前, 説明, 色, アイコン背景, アイコン色, SVG] */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).normalize("NFKC").toLowerCase();
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const ga=(n,p)=>{try{if(typeof gtag==="function")gtag("event",n,p)}catch(e){}};
+
+const ROLES=[["kouho","立候補予定者・候補者"],["giin","地方議員（現職）"],["staff","事務所・陣営のスタッフ"],["shien","支援者・ボランティア"]];
+const PHASES=[["heiji","選挙はまだ先（ふだんの活動）"],["before","選挙まで半年〜1か月"],["kokuji","告示の直前（1か月以内）"],["kikan","選挙期間中（告示日〜投票日の前日）"],["after","選挙が終わった"]];
+const RL=Object.fromEntries(ROLES),PL=Object.fromEntries(PHASES);
+const RI={giin:0,kouho:1,staff:2,shien:3},PI={heiji:0,before:1,kokuji:2,kikan:3,after:4};
+const GOALS={x:"Xを始める・整える",post:"投稿を続けたい・ネタがほしい",policy:"政策を伝えたい",gikai:"議会の活動を伝えたい",video:"動画をつくりたい",speech:"演説・あいさつ",line:"LINE公式を整えたい",print:"配る物（名刺・A4シート）",prep:"立候補の準備・手続き",rule:"選挙のルール・お金",poster:"ポスター・ビラ",vol:"ボランティアを集めたい",ouen:"候補者を応援したい"};
+const GOALS_SHIEN={ouen:"候補者を応援したい",x:"SNSで応援・フォローしたい",vol:"ボランティアとして手伝う",rule:"応援のルールを知りたい"};
+const GOAL_ORDER={giin:["gikai","post","x","policy","video","speech","line","print","vol","prep","rule","poster"],kouho:["x","post","policy","video","speech","prep","rule","poster","vol","print","line"],staff:["prep","rule","poster","vol","post","x","video","speech","print","line","policy"],shien:["ouen","x","vol","rule"]};
+
+/* 各ツール：r＝立場ごとの合い方（議員・候補者・スタッフ・支援者、0は出さない）／p＝時期ごとの合い方（ふだん・半年〜1か月・告示直前・選挙期間・選挙後）／g＝やりたいこととの合い方／k＝文章から探すことば／no＝法律上その時期には使えない */
+const D={
+ profile:{r:[2,3,2,0],p:[3,3,1,1,1],g:{x:5},k:["プロフィール","自己紹介","アイコン","ヘッダー","アカウント","始めたばかり","はじめたばかり","フォロワー","x","ツイッター","twitter","sns"]},
+ post:{r:[3,3,2,0],p:[3,3,2,2,2],g:{post:5,x:2,gikai:1},k:["投稿","ポスト","文章","何を書","文字数","ハッシュタグ","インスタ","instagram","sns","続かない","毎日","お礼","フォロワー","増やしたい","伸ばしたい","知ってもらい","名前を覚え","知名度"]},
+ cards:{r:[2,3,2,0],p:[1,3,2,2,0],g:{policy:5,post:2,x:1},k:["政策","公約","マニフェスト","約束","スワイプ","インスタ","instagram"]},
+ thumbnail:{r:[2,2,2,0],p:[2,2,2,1,1],g:{video:3,post:2,x:2,speech:1},k:["バナー","サムネ","告知","youtube","ユーチューブ","演説会","画像を作","画像をつく"]},
+ report:{r:[3,0,2,0],p:[3,1,0,0,2],g:{gikai:5,post:2,policy:1},k:["議会","一般質問","答弁","定例会","活動報告","議会報告"]},
+ richmenu:{r:[2,2,2,0],p:[2,2,1,1,1],g:{line:5},k:["line","ライン","公式アカウント","リッチメニュー"]},
+ video:{r:[2,2,2,0],p:[2,2,2,2,1],g:{video:5},k:["動画","編集","ショート","リール","tiktok","テロップ","字幕","youtube","ユーチューブ"]},
+ frame:{r:[2,2,2,0],p:[2,2,2,2,1],g:{video:4},k:["動画","フレーム","横動画","縦型","ショート","リール","tiktok"]},
+ opening:{r:[2,2,2,0],p:[1,2,1,1,1],g:{video:3},k:["オープニング","タイトル","冒頭","アニメーション"]},
+ prompter:{r:[2,2,1,0],p:[2,2,2,2,1],g:{video:4,speech:3},k:["カンペ","プロンプター","撮影","カメラ目線","読みながら","台本"]},
+ speech:{r:[2,3,1,0],p:[1,3,3,3,0],g:{speech:5,policy:2,video:1},k:["演説","スピーチ","あいさつ","挨拶","原稿","出陣式","話す内容","話すこと"]},
+ neta:{r:[2,2,1,0],p:[2,2,1,1,1],g:{video:3,post:3},k:["ネタ","何を話","何を撮","アイデア","思いつかない","企画"]},
+ schedule:{r:[2,3,3,2],p:[1,3,3,3,0],g:{rule:5,prep:3,ouen:1,post:1},k:["日程","告示日","期日前","投票日","いつから","いつまで","ルール","事前運動","違反","やってはいけない","できること","ネット選挙","選挙運動"]},
+ line:{r:[1,3,2,0],p:[1,3,1,0,0],g:{prep:3,rule:1},k:["当選","何票","票数","当選ライン","得票","票読み","投票率","有権者"]},
+ cost:{r:[1,3,3,0],p:[0,2,3,2,2],g:{rule:4,prep:2},k:["お金","費用","上限","予算","法定","収支","報酬","出納","いくら","経費","支出"]},
+ bira:{r:[1,2,3,0],p:[0,2,3,2,0],g:{poster:4,rule:3,print:1},k:["ビラ","はがき","葉書","チラシ","枚数","証紙","折込"]},
+ prep:{r:[1,3,3,0],p:[0,3,3,1,2],g:{prep:5,rule:2},k:["立候補","届出","届け出","書類","準備","手続き","供託","説明会","事前審査","何から","やること","チェックリスト","戸籍","住民票","収支報告"]},
+ poster:{r:[1,2,3,2],p:[0,1,3,2,0],g:{poster:5,vol:2},k:["ポスター","掲示板","掲示場","貼り","貼る"]},
+ day:{r:[2,2,2,0],p:[1,2,2,3,0],g:{speech:3,post:2},k:["街頭","駅","今日","1日","一日","まわる","回る","辻立ち","つじ立ち"]},
+ week:{r:[3,2,2,0],p:[3,2,1,0,1],g:{post:3,speech:1},k:["週間","1週間","予定表","駅立ち","活動予定","スケジュール"]},
+ boshu:{r:[2,3,3,0],p:[1,3,2,1,0],g:{vol:5},k:["ボランティア","募集","手伝ってくれる","人手","仲間を集め","人が足りない"]},
+ shift:{r:[1,2,3,2],p:[0,2,3,3,0],g:{vol:4,poster:1},k:["シフト","当番","割り当て","割り振","ローテーション","人数","足りない"]},
+ qrcard:{r:[2,3,2,0],p:[3,3,1,0,1],g:{print:5,x:2},k:["名刺","qr","カード","配る","渡す","名前を覚え","知名度"],no:["kikan"]},
+ sheet:{r:[2,3,1,0],p:[2,3,1,0,0],g:{print:5,policy:2},k:["プロフィールシート","a4","経歴","あいさつ回り","挨拶回り","配る","渡す"],no:["kikan"]},
+ x:{r:[1,2,1,3],p:[1,1,1,1,1],g:{ouen:3,x:2},k:["フォロー","一覧","まとめ","ほかの議員","他の議員","他の候補","仲間","参考"]},
+ ouen:{r:[1,2,2,3],p:[1,2,2,3,0],g:{ouen:5,x:1},k:["応援","アイコン","支援","サポーター","推し"]},
+ yosegaki:{r:[1,1,2,3],p:[0,1,2,2,2],g:{ouen:4,vol:1},k:["寄せ書き","寄せがき","メッセージ","出陣式","事務所開き","激励","お祝い","誕生日"]},
+ tamegaki:{r:[0,0,1,3],p:[0,2,3,2,0],g:{ouen:4},k:["為書き","ためがき","必勝","激励"]},
+ ballot:{r:[1,2,2,2],p:[0,0,0,3,0],g:{ouen:2,post:1},k:["投票用紙","名前の書き方","ひらがな","投票所"],no:["heiji","before","kokuji","after"]}
+};
+/* おまかせのときの順番（立場×時期）。前の3つがおすすめ、残りが「あわせて」 */
+const PICK={
+ kouho:{heiji:["profile","post","qrcard","week","cards","boshu"],before:["prep","schedule","profile","cards","speech","line"],kokuji:["prep","cost","bira","poster","shift","speech"],kikan:["day","speech","ballot","schedule","shift","post"],after:["prep","post","cost","yosegaki","report","week"]},
+ giin:{heiji:["report","post","week","richmenu","qrcard","profile"],before:["prep","schedule","cards","speech","sheet","line"],kokuji:["prep","cost","bira","poster","speech","shift"],kikan:["day","speech","ballot","schedule","post","shift"],after:["prep","report","post","cost","week","yosegaki"]},
+ staff:{heiji:["week","post","richmenu","report","boshu","thumbnail"],before:["prep","schedule","boshu","cost","line","shift"],kokuji:["poster","shift","prep","bira","cost","day"],kikan:["shift","day","poster","ballot","post","schedule"],after:["prep","cost","post","yosegaki","report","week"]},
+ shien:{heiji:["x","ouen","schedule"],before:["ouen","x","tamegaki","schedule"],kokuji:["tamegaki","ouen","poster","yosegaki","schedule","shift"],kikan:["ouen","ballot","shift","poster","yosegaki","x"],after:["yosegaki","x"]}
+};
+/* 時期や立場に合わせた、おすすめの理由 */
+const W={
+ prep:{before:"告示日から逆算して、説明会・書類・供託・事前審査までを日付つきで確認できます。",kokuji:"届出の書類や告示日の流れを、もれなく確認できます。",after:"収支報告書（選挙の期日から15日以内）など、選挙のあとの手続きも確認できます。"},
+ schedule:{before:"告示日と期日前投票の日程、告示の前後でSNSでできること・できないことがわかります。",kokuji:"告示日と期日前投票の日程、告示の前後でSNSでできること・できないことがわかります。",kikan:"期日前投票の期間と、選挙期間中にSNSでできること・できないことを確認できます。"},
+ speech:{before:"告示前に使えない言い方を知らせながら、あいさつの原稿を作れます。",kikan:"街頭演説の原稿を、1分・3分・5分などの時間に合わせて作れます。"},
+ cost:{after:"収支報告書をまとめる前に、使えるお金の上限額を確かめられます。"},
+ post:{after:"お礼や報告の投稿も、型に入れるだけで作れます。"},
+ yosegaki:{after:"当選のお祝いや、おつかれさまのメッセージを1枚にまとめられます。"},
+ poster:{kokuji:"告示日のポスター貼りで、貼り終えた掲示場を班ごとに記録できます。",kikan:"まだ貼れていない掲示場を、番号ですぐ確かめられます。"},
+ shift:{kikan:"街頭やポスター貼りの当番を、表をタップするだけで割り当てられます。"},
+ ballot:{_:"投票用紙に書く名前の見本を、期日前投票・投票日と一緒に1枚に。SNSにのせられるのは投票日の前日までです。"},
+ tamegaki:{_:"応援の気持ちを縦書きの為書きに。画像をSNSにのせられるのは、選挙期間中だけです。"},
+ ouen:{shien:"自分の写真に「〇〇さんを応援しています」の枠を付けて、SNSのアイコンにできます。",kouho:"名前を入れたリンクを支援者に送ると、応援の枠付きアイコンを作ってもらえます。",staff:"名前を入れたリンクを支援者に送ると、応援の枠付きアイコンを作ってもらえます。"},
+ x:{shien:"全国の地方議員・予定候補者のXを探して、フォローで応援できます。"}
+};
+const NG={qrcard:"選挙期間中は、このカードを選挙運動のために配ることはできません。告示日の前に使いましょう。",sheet:"選挙期間中は、このシートを選挙運動のために配ることはできません。告示日の前に使いましょう。",ballot:"投票を呼びかける画像なので、SNSにのせられるのは選挙期間中（告示日〜投票日の前日）だけです。"};
+const why=(s,role,ph)=>{if(ph&&D[s].no&&D[s].no.includes(ph)&&NG[s])return NG[s];const w=W[s];if(w){if(ph&&w[ph])return w[ph];if(role&&w[role])return w[role];if(w._)return w._;}return C[s][1];};
+const SIT={heiji:"選挙までまだ時間があるうちは、名前と活動を知ってもらう発信をコツコツ続けるのがおすすめです。",before:"告示までの準備（書類・お金・日程）と、名前を知ってもらう発信を同時に進める時期です。",kokuji:"届出の準備と、告示日のポスター貼り・人の割り振りを固める時期です。",kikan:"選挙期間中は、街頭の予定を知らせることと、当番の割り振りが中心になります。",after:"おつかれさまでした。収支報告などの手続きと、お礼や報告の発信が残っています。"};
+const SIT_SHIEN={heiji:"応援の気持ちを伝えたり、SNSで広めたりするのに使えるツールがあります。",before:"応援の気持ちを伝えたり、SNSで広めたりするのに使えるツールがあります。",kokuji:"為書きや応援メッセージ、ポスター貼りのお手伝いに使えるツールがあります。",kikan:"18歳以上の方なら、選挙期間中はSNSでも応援（選挙運動）ができます。",after:"おつかれさまでした。お祝いやねぎらいのメッセージに使えるツールがあります。"};
+const cautions=(role,ph)=>{const a=[];
+ if(ph==="before"||ph==="kokuji")a.push("告示日の前は、投票を頼むことば（「1票をお願いします」など）は使えません（事前運動の禁止）。");
+ if(ph==="kikan"&&role!=="shien")a.push("選挙期間中に選挙運動のために配れる紙は、届け出たビラ・はがきなどに限られます。名刺サイズのカードやA4シートは、告示日の前に使いましょう。");
+ if(ph==="kikan"&&role==="shien")a.push("18歳未満の人は選挙運動ができません。また、一般の人がメール（Eメール・ショートメール）で投票を呼びかけることはできません。");
+ if(ph==="after")a.push("当選・落選のお礼のあいさつにも決まりがあります。「立候補の準備チェックリスト」の「選挙のあと」で確認できます。");
+ return a;};
+/* 文章から立場・時期を読みとることば */
+const ROLEW=[["staff",/(スタッフ|事務所の|陣営|秘書|事務局)/],["shien",/(支援者です|支援者として|支援者の|応援しています|応援している(人|候補|議員|方)|応援したい|ボランティアとして|ボランティアをして|サポーターです|後援会の)/],["kouho",/(立候補|出馬|候補|選挙に出|選に出|出る予定|初挑戦|新人)/],["giin",/(現職|議員です|議員をして|議員になって|議員として|議会で)/]];
+const PHW=[["kikan",/(選挙期間|選挙中|選挙運動期間|告示され|告示後|告示のあと|投票日まで)/],["after",/(選挙が終わ|選挙終わ|当選した|落選|選挙のあと|選挙後)/],["kokuji",/(告示前|告示日|告示直前|告示まで|来週告示|今月告示)/],["before",/(来年|半年|か月後|ヶ月後|カ月後|来月|統一地方選|4月の)/],["heiji",/(ふだん|普段|日頃|任期中)/]];
+const detect=(list,t)=>{for(const [v,re] of list)if(re.test(t))return v;return null;};
+const SOUDAN='<a href="../../index.html#entry">ろかぽりに制作を相談する</a>';
+const FAQ=[
+ [/ポスター(を|の)?(デザイン|作り|作る|つくり|つくる|作成|作って)/,"選挙ポスターのデザインを作るツールは、まだありません。貼るときの記録には「ポスター掲示場チェック表」が使えます。ポスターの制作は、ろかぽりの制作チームに相談できます。",SOUDAN,["poster","bira"]],
+ [/(チラシ|ビラ|リーフレット|パンフレット)(を|の)?(デザイン|作り|作る|つくり|つくる|作成|作って)/,"チラシのデザインを作るツールは、まだありません。A4の1枚にまとめるなら「プロフィールシート（A4）」が使えます。選挙運動用のビラの決まりは「ビラ・はがきの枚数早見表」で確かめられます。デザインを任せたいときは、制作チームに相談できます。",SOUDAN,["sheet","bira"]],
+ [/(ホームページ|ウェブサイト|webサイト|サイト|lp)(を|の)?(作|つく|制作)/,"ホームページを作るツールはありませんが、ろかぽりの制作チームが作成をお手伝いできます。",SOUDAN],
+ [/(無料(です|なの|で使え)|料金|有料|課金|費用はかか|お金はかか)/,"すべて無料・登録不要です。ブラウザだけで動き、写真や動画は端末の中だけで処理します。"],
+ [/(個人情報|写真はどこ|データはどこ|送信され|サーバー|安全ですか|安全なの)/,"入力した内容や写真は、お使いの端末の中だけで使い、サーバーには送りません（続きから使えるように、端末に保存するツールもあります）。"],
+ [/(制作を(頼|お願|依頼)|作ってほしい|作ってもらいたい|代わりに作|依頼したい|頼みたい|プロに(頼|お願)|見積)/,"作るのを任せたいときは、ろかぽりの制作チームに相談できます。SNSの運用や、選挙の広報物の制作をお手伝いします。",SOUDAN],
+ [/(違反|捕ま|罰則|合法)/,"ツールの各ページに注意を書いています。時期ごとにできること・できないことは「選挙日程とSNSルール早見表」で確認でき、最後は選挙管理委員会に確かめるのが確実です。",null,["schedule"]],
+ [/(スマホ|iphone|アイフォン|android|アンドロイド)(で|でも)(使え|使う|できる|動く)/,"スマホでもパソコンでも使えます。登録もアプリのインストールもいりません。"],
+ [/^(こんにちは|こんばんは|おはよう|はじめまして|hello|hi)/,"こんにちは！いまの状況を選ぶか、困っていることを書いてください。",null,null,true],
+ [/(ありがとう|助か|thanks|thank you)/,"どういたしまして！ほかにも気になることがあれば、いつでも書いてください。"]
+];
+
+const log=$("log"),AV=document.querySelector(".gc-av").innerHTML;
+let st={role:null,phase:null,goals:[]},busy=false,ctaShown=false;
+const shortName=s=>s==="x"?"Xまとめ":((MK.TOOLS.find(t=>t[0]===s)||[])[1]||C[s][0]);
+const add=n=>{log.appendChild(n);requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight});return n;};
+const node=(cls,html)=>{const d=document.createElement("div");d.className=cls;if(html!=null)d.innerHTML=html;return d;};
+const clearChips=()=>log.querySelectorAll(".gx.ask").forEach(x=>x.remove());
+async function say(text,html){
+  const t=add(node("gm b gtyp",`<span class="gav">${AV}</span><div class="gb">・・・</div>`));
+  await wait(Math.min(700,260+text.length*4));
+  t.remove();
+  const m=node("gm b",`<span class="gav">${AV}</span>`),b=node("gb");
+  b.textContent=text; if(html){b.append(document.createElement("br"));b.insertAdjacentHTML("beforeend",html);}
+  m.append(b); add(m);
+}
+const keepInView=()=>{const r=$("gc").getBoundingClientRect();if(r.bottom>innerHeight+2||r.top<0)$("gc").scrollIntoView({behavior:"smooth",block:r.height>innerHeight?"start":"end"});};
+function you(text){const m=node("gm u"),b=node("gb");b.textContent=text;m.append(b);add(m);keepInView();}
+function extra(n,ask){const x=node("gx"+(ask?" ask":""));x.append(n);return add(x);}
+function chips(opts,{multi=false,go="これで探す",skip=null,onPick}){
+  clearChips();
+  const w=node("gch"),sel=new Set();let gb;
+  for(const [v,l] of opts){
+    const b=document.createElement("button");b.type="button";b.textContent=l;
+    if(multi){b.setAttribute("aria-pressed","false");b.onclick=()=>{sel.has(v)?sel.delete(v):sel.add(v);b.setAttribute("aria-pressed",String(sel.has(v)));gb.disabled=!sel.size;};}
+    else b.onclick=()=>{x.remove();onPick(v,l);};
+    w.append(b);
+  }
+  if(multi){
+    gb=document.createElement("button");gb.type="button";gb.className="go";gb.textContent=go;gb.disabled=true;
+    gb.onclick=()=>{const v=opts.filter(o=>sel.has(o[0]));x.remove();onPick(v.map(o=>o[0]),v.map(o=>o[1]).join("、"));};
+    w.append(gb);
+    if(skip){const s=document.createElement("button");s.type="button";s.className="sub";s.textContent=skip;s.onclick=()=>{x.remove();onPick([],skip);};w.append(s);}
+  }
+  const x=extra(w,true);return x;
+}
+function cardsMsg(slugs,role,ph){
+  const w=node("grs");
+  for(const s of slugs){
+    const [name,,c,bg,col,svg]=C[s],a=document.createElement("a");
+    a.className="grc";a.href=`../${s}/index.html`;a.style.setProperty("--c",c);
+    a.innerHTML=`<span class="ic" style="background:${bg};color:${col}">${svg}</span><b>${esc(name)}</b><span class="w">${esc(why(s,role,ph))}</span><span class="g">使ってみる →</span>`;
+    a.addEventListener("click",()=>ga("guide_click",{tool:s}));
+    w.append(a);
+  }
+  extra(w);
+}
+function moreMsg(slugs){if(!slugs.length)return;const w=node("gmo","<span>あわせて：</span>");for(const s of slugs){const a=document.createElement("a");a.href=`../${s}/index.html`;a.textContent=shortName(s);w.append(a);}extra(w);}
+function cautionMsg(list){for(const t of list){const p=document.createElement("p");p.className="gcau";p.textContent="⚠ "+t;extra(p);}}
+function rank(role,ph,goals,text){
+  const ri=role?RI[role]:-1,pi=ph?PI[ph]:-1,t=text?norm(text):"",out=[];
+  for(const s in D){
+    const d=D[s],ng=!!(ph&&d.no&&d.no.includes(ph));
+    if(!t&&ri>=0&&d.r[ri]===0)continue;
+    if(!t&&ng)continue;
+    let sc=ng?-6:0,kh=0;
+    for(const g of goals)sc+=(d.g[g]||0)*3;
+    if(t){for(const k of d.k)if(t.includes(k))kh++;sc+=kh*4;}
+    if(pi>=0)sc+=d.p[pi]*2;
+    if(ri>=0)sc+=d.r[ri]*1.5;
+    out.push({s,sc,kh});
+  }
+  return out.sort((a,b)=>b.sc-a.sc);
+}
+function pick(role,ph,goals){
+  if(!goals.length){const p=PICK[role][ph];return {top:p.slice(0,3),more:p.slice(3)};}
+  const list=rank(role,ph,goals),top=[];
+  for(const g of goals){const c=list.find(x=>!top.includes(x.s)&&(D[x.s].g[g]||0)>=3);if(c)top.push(c.s);if(top.length>=3)break;}
+  for(const x of list){if(top.length>=3)break;if(!top.includes(x.s))top.push(x.s);}
+  const more=list.filter(x=>!top.includes(x.s)&&goals.some(g=>(D[x.s].g[g]||0)>=2)).slice(0,4).map(x=>x.s);
+  return {top,more};
+}
+async function followUp(){
+  if(!ctaShown){ctaShown=true;await say("ほかに気になることがあれば、下の欄に自由に書いてください。作るのを任せたいときは、制作チームに相談することもできます。",SOUDAN);}
+  const o=[];
+  if(st.role&&st.phase)o.push(["goals","やりたいことを変える"]);
+  if(st.role)o.push(["phase","時期を変える"]);
+  o.push(["restart","最初からやり直す"]);
+  chips(o,{onPick:(v,l)=>{you(l);if(v==="goals")askGoals();else if(v==="phase")askPhase();else start();}});
+}
+async function askRole(){await say("まず、あなたは？");chips(ROLES,{onPick:(v,l)=>{you(l);st.role=v;askPhase();}});}
+async function askPhase(){await say(st.role==="shien"?"応援している人の選挙は、いまどの時期ですか？":"いまはどの時期ですか？");chips(PHASES,{onPick:(v,l)=>{you(l);st.phase=v;askGoals();}});}
+async function askGoals(){
+  const lab=st.role==="shien"?GOALS_SHIEN:GOALS;
+  await say("やりたいことを選んでください（いくつでも）。決まっていなければ「おまかせ」で。");
+  chips(GOAL_ORDER[st.role].map(g=>[g,lab[g]]),{multi:true,skip:"おまかせ",onPick:(v,l)=>{you(l);st.goals=v;showResults();}});
+}
+async function showResults(){
+  const {role,phase,goals}=st,{top,more}=pick(role,phase,goals);
+  const sit=(role==="shien"?SIT_SHIEN:SIT)[phase];
+  await say(`${RL[role]}で、いまは「${PL[phase]}」ですね。\n${sit}\nまずはこの${top.length}つがおすすめです。`);
+  cardsMsg(top,role,phase);moreMsg(more);cautionMsg(cautions(role,phase));
+  ga("guide_result",{role,phase,goals:goals.join(",")||"auto",top:top.join(",")});
+  followUp();
+}
+async function onText(raw){
+  const text=raw.trim();if(!text||busy)return;
+  busy=true;clearChips();you(text);
+  try{
+    const t=norm(text),r0=detect(ROLEW,t),p0=detect(PHW,t);
+    if(r0)st.role=r0;
+    if(p0)st.phase=p0;
+    for(const [re,ans,html,tools,restart] of FAQ){
+      if(!re.test(t))continue;
+      await say(ans,html);
+      if(tools){const ok=tools.filter(s=>!(st.phase&&D[s].no&&D[s].no.includes(st.phase)));if(ok.length)cardsMsg(ok,st.role,st.phase);}
+      if(restart&&!st.role){askRole();return;}
+      followUp();return;
+    }
+    const hit=rank(st.role,st.phase,st.goals,t).filter(x=>x.kh>0).sort((a,b)=>b.kh-a.kh||b.sc-a.sc);
+    if(!hit.length){
+      if(st.role&&st.phase){await say("書いてくれた内容に合うツールは見つからなかったので、これまでの答えから選びました。");showResults();return;}
+      await say("ごめんなさい、書いてくれた内容に合うツールをうまく見つけられませんでした。いまの状況から探してみましょう。");
+      if(!st.role)askRole();else askPhase();
+      return;
+    }
+    const top=hit.slice(0,3).map(x=>x.s);
+    if(top.length<3){
+      /* 立場や時期が書かれていたら、その時期のおすすめで。話題だけなら、同じ目的のツールで3つにそろえる */
+      let fill=[];
+      if((r0||p0)&&st.role&&st.phase)fill=PICK[st.role][st.phase];
+      else{const mg=Object.keys(D[top[0]].g).filter(g=>D[top[0]].g[g]>=3);fill=rank(st.role,st.phase,mg,"").filter(x=>mg.some(g=>(D[x.s].g[g]||0)>=3)).map(x=>x.s);}
+      for(const s of fill){if(top.length>=3)break;if(!top.includes(s))top.push(s);}
+    }
+    const more=hit.slice(3,7).map(x=>x.s).filter(s=>!top.includes(s));
+    const ctx=[st.role&&RL[st.role],st.phase&&PL[st.phase]].filter(Boolean).join("・");
+    await say("書いてくれた内容なら、これが使えそうです。"+(ctx?`\n（${ctx}として探しました）`:""));
+    cardsMsg(top,st.role,st.phase);moreMsg(more);
+    if(st.phase)cautionMsg(cautions(st.role,st.phase));
+    ga("guide_text",{role:st.role||"",phase:st.phase||"",top:top.join(",")});
+    followUp();
+  }finally{busy=false;}
+}
+async function start(){
+  log.innerHTML="";st={role:null,phase:null,goals:[]};ctaShown=false;
+  await say("こんにちは！ろかぽりのツール案内です。\n28の無料ツールから、いまの状況に合うものを探します。\n下の欄に、困っていることを自由に書いても大丈夫です（例：来年4月の市議選に出ます。Xを始めたばかりです）。");
+  askRole();
+}
+/* 入力欄：Enterで送る（変換中は送らない）。Shift+Enterで改行 */
+const q=$("q"),send=$("send");
+const fit=()=>{q.style.height="auto";q.style.height=Math.min(120,q.scrollHeight)+"px";send.disabled=!q.value.trim();};
+q.addEventListener("input",fit);
+q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();$("fm").requestSubmit();}});
+$("fm").addEventListener("submit",e=>{e.preventDefault();const v=q.value;q.value="";fit();onText(v);});
+$("re").addEventListener("click",()=>{start();});
+start();
+}
+</script>
+</body>
+</html>
