@@ -52,6 +52,13 @@
 .sp .big{display:flex;align-items:baseline;gap:6px;margin-top:20px}
 .sp .big b{font-size:clamp(56px,8vw,88px);line-height:1;font-weight:700;color:#fff}
 .sp .big span{font-size:18px;font-weight:700}
+.av{position:relative;flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--bluel);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(11,14,20,.06)}
+.av b{font-size:20px;font-weight:700;color:var(--blue);line-height:1}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.av.ld img{opacity:1}.av.ld b{visibility:hidden}
+.av.s{width:44px;height:44px}.av.s b{font-size:17px}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.who .nmw{min-width:0;display:flex;flex-direction:column}
 .sl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .sl li{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:14px 16px;color:var(--text)}
 .sl .tx{flex:1}
@@ -109,7 +116,8 @@
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,250px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:40px}
 .nc{scroll-snap-align:start;background:var(--b50);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--text)}
 .nc .when{font-size:13px;font-weight:700;color:var(--blue)}
-.nc .nm{font-size:18px;font-weight:700;color:var(--ink);margin-top:8px}
+.nc .who{margin-top:10px;gap:10px}
+.nc .nm{font-size:18px;font-weight:700;color:var(--ink)}
 .nc .as{font-size:13px;color:var(--sub)}
 .nc .tp{margin-top:6px}
 .nc .h{margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;color:var(--blue);overflow-wrap:anywhere}
@@ -146,6 +154,7 @@
 
 <script src="data.js"></script>
 <script src="fol.js"></script>
+<script src="icons.js"></script>
 <script>
 {
 const D=window.LP_DATA,P=D.P,R=D.R;
@@ -161,10 +170,16 @@ $("a4").textContent=R.filter(r=>r[5]>=202601).length;
 $("lowN").textContent=lows.length;
 const ftf=s=>{const m=/^(\d{4})-(\d{2})-(\d{2}) (\d{1,2}):(\d{2})/.exec(s||"");return m?`${+m[2]}月${+m[3]}日 ${+m[4]}:${m[5]}`:""};
 if(D.ft)$("ftn").textContent=`フォロワー数は${ftf(D.ft)}時点（1時間ごとに更新）`;
+const IC=(window.LP_ICON&&window.LP_ICON.i)||{};
+const ini=r=>esc([...String(r[1]).replace(/[\s\u3000]/g,"")][0]||"？");
+const av=(r,sz)=>{const p=IC[r[4]];return `<span class="av${sz?" "+sz:""}" aria-hidden="true"><b>${ini(r)}</b>${p?`<img src="https://pbs.twimg.com/profile_images/${esc(p.replace(/(\.\w+)?$/,m=>(sz==="s"?"_bigger":"_200x200")+m))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}</span>`};
+const avOf=t=>t&&t.tagName==="IMG"&&t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains("av")?t.parentNode:null;
+document.addEventListener("load",e=>{const a=avOf(e.target);if(a)a.classList.add("ld")},true);
+document.addEventListener("error",e=>{const a=avOf(e.target);if(a)e.target.remove()},true);
 const place=r=>`${esc(P[r[0]])}　${esc(r[6]||r[8]+"議員選挙")}`;
-$("sl").innerHTML=lows.slice(0,5).map(r=>`<li><span class="tx"><span class="nm">${esc(r[1])}</span><span class="as">${place(r)}</span></span><span class="n"><b>${r[13]}</b>フォロワー</span><a class="btn p s" href="https://x.com/intent/follow?screen_name=${encodeURIComponent(r[4])}" target="_blank" rel="noopener">フォロー</a></li>`).join("");
+$("sl").innerHTML=lows.slice(0,5).map(r=>`<li>${av(r,"s")}<span class="tx"><span class="nm">${esc(r[1])}</span><span class="as">${place(r)}</span></span><span class="n"><b>${r[13]}</b>フォロワー</span><a class="btn p s" href="https://x.com/intent/follow?screen_name=${encodeURIComponent(r[4])}" target="_blank" rel="noopener">フォロー</a></li>`).join("");
 const kind=r=>r[6]&&r[8]?'<span class="chip g">議員</span> <span class="chip">立候補予定</span>':r[6]?'<span class="chip g">議員</span>':`<span class="chip">予定候補・${esc(r[10])}</span>`;
-$("rail").innerHTML=[...R].sort((a,b)=>b[5]-a[5]).slice(0,12).map(r=>`<a class="nc" href="https://x.com/${encodeURIComponent(r[4])}" target="_blank" rel="noopener"><span class="when">${ym(r[5])} 開設</span><span class="nm">${esc(r[1])}</span><span class="as">${place(r)}</span><span class="tp">${kind(r)}</span><span class="h">@${esc(r[4])}</span></a>`).join("");
+$("rail").innerHTML=[...R].sort((a,b)=>b[5]-a[5]).slice(0,12).map(r=>`<a class="nc" href="https://x.com/${encodeURIComponent(r[4])}" target="_blank" rel="noopener"><span class="when">${ym(r[5])} 開設</span><span class="who">${av(r)}<span class="nm">${esc(r[1])}</span></span><span class="as">${place(r)}</span><span class="tp">${kind(r)}</span><span class="h">@${esc(r[4])}</span></a>`).join("");
 }
 </script>
 </body>
