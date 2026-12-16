@@ -113,3 +113,12 @@ textarea{min-height:128px;resize:vertical}
 .gf .copy{grid-column:1/-1;border-top:1px solid #D3E3F2;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 20px}
 .gf .copy a{display:inline;padding:0}
 @media(max-width:760px){.gf .wrap{grid-template-columns:1fr}}
+/* 1分アンケート（回答はGoogleスプレッドシートに集まる） */
+.svy{padding:44px 0 56px;background:#fff}
+.svy-in{display:flex;align-items:center;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;background:var(--tint);border:1.5px solid var(--b100);border-radius:20px;padding:24px 28px}
+.svy-t{flex:1 1 420px;min-width:0}
+.svy-in .svy-k{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--blue)}
+.svy-in h2,.svy-in h3{font-size:20px;margin:0 0 6px}
+.svy-in p{margin:0;font-size:14px;line-height:1.75;color:var(--text)}
+.svy-in .btn{flex:none}
+@media (max-width:640px){.svy{padding:32px 0 44px}.svy-in{padding:20px}.svy-in .btn{width:100%}}

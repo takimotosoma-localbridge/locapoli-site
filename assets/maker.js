@@ -431,6 +431,19 @@ MK.TOOLS=[
   document.querySelectorAll(".ftools").forEach(ft=>ft.querySelector("a")||ft.insertAdjacentHTML("beforeend",MK.TOOLS.map(([k,,l])=>`<a href="../${k}/index.html">${l}</a>`).join("")));
 })();
 
+/* ---------- 1分アンケート（回答はGoogleスプレッドシートに集まる） ---------- */
+MK.SURVEY="https://docs.google.com/forms/d/e/1FAIpQLSctbti9hg2DHS56H-XqQgWyDi-I2zYOTl9J85f6mNx0PnfFyw/viewform";
+/* そのツールにチェックが入った状態でフォームを開く */
+MK.surveyURL=slug=>{
+  const t=MK.TOOLS.find(x=>x[0]===slug);
+  return t?MK.SURVEY+"?usp=pp_url&entry.2130093822="+encodeURIComponent(t[2]):MK.SURVEY;
+};
+(function(){
+  const nav=document.querySelector(".tnav[data-cur]"),gf=document.querySelector("footer.gf");
+  if(!nav||!gf||document.querySelector(".svy"))return;
+  gf.insertAdjacentHTML("beforebegin",`<section class="svy"><div class="wrap"><div class="svy-in"><div class="svy-t"><p class="svy-k">1分アンケート</p><h2>使ってみて、どうでしたか？</h2><p>感想や「こんなツールがほしい」を聞かせてください。いただいた声をもとに、ツールを直したり増やしたりします。</p></div><a class="btn p" href="${MK.surveyURL(nav.dataset.cur)}" target="_blank" rel="noopener">感想を送る</a></div></div></section>`);
+})();
+
 
 /* ---------- 円に沿った文字（top=true で上側、ふだんは下側） ---------- */
 MK.arcText=(g,text,cx,cy,r,st,fill,top)=>{
