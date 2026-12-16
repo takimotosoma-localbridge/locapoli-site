@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5TLKPS74BD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5TLKPS74BD');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>家の近くの議員をまとめてフォロー｜ろかぽり</title>
+<meta name="claude:search" content="住んでいる地域（都道府県と市区町村、または現在地）を選ぶと、近くの国民民主党の地方議員・予定候補者のXアカウントを近い順に並べ、選んだ人のフォロー画面を1人ずつ順番に開いて、1人1タップで次々フォローできるページ。範囲（5km・10km・20km・30km・50km・100km）を切り替えられ、同じまちの人やフォロワー300人以下の人がわかる。距離は市区町村役所・区役所の位置どうしのめやす。Xのルールで自動の一括フォローはできないため、フォローするかは開いた画面で自分で決める。位置情報や選んだ地域は送らず保存しない。">
+<meta name="description" content="住んでいる地域を選ぶと、近くの国民民主党の地方議員・予定候補者が近い順に並びます。選んだ人を1人1タップで次々フォローできます。">
+<link rel="canonical" href="https://locapoli.jp/kokumin/follow/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ろかぽり">
+<meta property="og:title" content="家の近くの議員をまとめてフォロー｜ろかぽり">
+<meta property="og:description" content="住んでいる地域を選ぶと、近くの国民民主党の地方議員・予定候補者が近い順に並びます。選んだ人を1人1タップで次々フォローできます。">
+<meta property="og:url" content="https://locapoli.jp/kokumin/follow/">
+<meta property="og:image" content="https://locapoli.jp/assets/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.av{position:relative;flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--bluel);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(11,14,20,.06)}
+.av b{font-size:20px;font-weight:700;color:var(--blue);line-height:1}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.av.ld img{opacity:1}.av.ld b{visibility:hidden}
+.stp{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:16px;margin:0 0 14px}
+.stp i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:14px;line-height:1}
+.fs{margin-top:32px;background:#fff;border-radius:20px;padding:24px;box-shadow:0 12px 32px rgba(32,104,176,.10);max-width:720px}
+.selrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px}
+@media(max-width:560px){.fs{padding:20px 18px}.selrow{grid-template-columns:1fr}}
+.or{display:flex;align-items:center;gap:12px;margin:14px 0;color:var(--sub);font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+#geo{width:100%;gap:8px}
+#geo svg{width:20px;height:20px;flex:none}
+.gmsg{font-size:13.5px;color:var(--blue);font-weight:700;margin-top:10px}
+.gmsg:empty{display:none}
+.fs .hint{font-size:12.5px;margin-top:12px;line-height:1.7}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px;max-width:720px;list-style:none;padding:0}
+.how li{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.6;color:var(--text);background:rgba(255,255,255,.7);border-radius:14px;padding:12px 14px}
+.how li b{display:block;color:var(--ink);font-size:14px}
+@media(max-width:700px){.how{grid-template-columns:1fr}}
+#res{padding-top:72px;padding-bottom:40px}
+.rh2{font-size:clamp(22px,3vw,30px)}
+.rng{display:flex;gap:8px;overflow-x:auto;margin-top:20px;padding:2px 2px 6px;scrollbar-width:thin}
+.rng button{flex:none;font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #C7DDF2;background:#fff;color:var(--blue);cursor:pointer}
+.rng button small{font-size:12px;font-weight:500;color:var(--sub);margin-left:6px}
+.rng button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.rng button[aria-pressed=true] small{color:#DCEBFA}
+.rng button:disabled{opacity:.45;cursor:default}
+.sbar{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:14px 0 12px;font-size:14px;color:var(--sub)}
+.sbar b{color:var(--ink);font-size:16px}
+.lk{font:inherit;font-size:14px;font-weight:700;color:var(--blue);background:none;border:0;min-height:40px;padding:0 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sbar .sp{flex:1}
+.fl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fl label{display:grid;grid-template-columns:24px 52px minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin:0;height:100%;font-weight:400;font-size:14px;color:var(--text);background:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;border:1.5px solid transparent;transition:border-color .15s,box-shadow .15s}
+@media(min-width:900px){.fl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fl li.on label{border-color:#9CC8EE;box-shadow:0 4px 14px rgba(32,104,176,.08)}
+.fl li:not(.on) label{background:#F7FAFD}
+.fl li:not(.on) .av{filter:grayscale(.6);opacity:.75}
+.fl input{width:22px;height:22px;min-height:0;margin:0;padding:0;accent-color:var(--blue);box-shadow:none}
+.fl .tx{min-width:0}
+.fl .nm{display:block;font-size:16px;font-weight:700;color:var(--ink);line-height:1.45}
+.fl .as{display:block;font-size:13px;color:var(--text);line-height:1.55}
+.fl .mt{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:12.5px;color:var(--sub);margin-top:3px}
+.fl .mt .chip{font-size:11px}
+.fl .ds{text-align:right;font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap}
+@media(max-width:560px){.fl label{grid-template-columns:22px 44px minmax(0,1fr);padding:12px 12px 12px 14px;gap:2px 10px}.fl .av{width:44px;height:44px}.fl .av b{font-size:17px}.fl .ds{grid-column:3;text-align:left;font-size:12.5px}}
+.none{padding:24px;background:#fff;border-radius:16px;color:var(--sub);grid-column:1/-1}
+.act{position:sticky;bottom:0;z-index:20;margin-top:8px;padding:28px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(238,246,253,0) 0%,var(--b50) 34%);text-align:center}
+.act .btn{width:100%;max-width:520px;min-height:58px;font-size:16.5px;box-shadow:0 10px 24px rgba(32,104,176,.28)}
+.act .btn:disabled{opacity:.5;cursor:default;box-shadow:none}
+.act p{font-size:12px;color:var(--sub);margin-top:8px}
+.fm{position:fixed;inset:0;z-index:100;background:rgba(11,14,20,.5);display:grid;place-items:center;padding:16px}
+.fm[hidden]{display:none}
+.fm-in{width:min(460px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:22px;padding:20px 22px 18px;box-shadow:0 24px 60px rgba(11,14,20,.3)}
+@media(max-width:560px){.fm{place-items:end center;padding:0}.fm-in{width:100%;border-radius:22px 22px 0 0;padding:18px 18px calc(16px + env(safe-area-inset-bottom))}}
+.fm-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fm-top b{font-size:14px;color:var(--blue)}
+.fm-x{font:inherit;font-size:14px;font-weight:700;color:var(--sub);background:none;border:0;min-height:40px;padding:0 4px;cursor:pointer}
+.fm-bar{height:6px;border-radius:3px;background:var(--bluel);margin:6px 0 18px;overflow:hidden}
+.fm-bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:3px;transition:width .3s}
+.fm-card{display:flex;gap:14px;align-items:center;min-height:72px}
+.fm-card .av{width:64px;height:64px}
+.fm-card .av b{font-size:24px}
+.fm-card .tx{min-width:0}
+.fm-nm{font-size:20px;font-weight:700;color:var(--ink);line-height:1.4;margin:0}
+.fm-as{font-size:13px;color:var(--text);line-height:1.55;margin:2px 0 0}
+.fm-mt{font-size:13px;color:var(--sub);margin:2px 0 0;overflow-wrap:anywhere}
+.fm-go{width:100%;margin-top:18px;min-height:58px;font-size:16px;overflow-wrap:anywhere;text-align:center;line-height:1.35}
+.fm-go.dn,.fm-go.dn:hover{background:#fff;color:var(--blue);border-color:var(--blue)}
+.fm-sub{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.fm-sub button{font:inherit;font-size:14px;font-weight:700;color:var(--blue);background:none;border:0;min-height:44px;padding:0 6px;cursor:pointer}
+.fm-sub button:disabled{color:#B8C4D2;cursor:default}
+.fm-note{font-size:12.5px;color:var(--sub);margin:4px 0 0;line-height:1.65}
+.fm-done{text-align:center;padding:6px 0 2px}
+.fm-done .ok{width:64px;height:64px;border-radius:50%;margin:4px auto 10px;background:var(--grad);display:grid;place-items:center}
+.fm-done .ok svg{width:34px;height:34px}
+.fm-done h3{font-size:21px}
+.fm-done p{font-size:14px;margin-top:8px;line-height:1.7}
+.fm-done .btn{width:100%;margin-top:12px}
+.fm-done .btn+.btn{margin-top:8px}
+.about{margin-top:8px;padding:28px;background:var(--b50);border-radius:16px;font-size:13px;color:var(--sub)}
+.about b{display:block;color:var(--ink);font-size:14px;margin-bottom:6px}
+.about p+p{margin-top:6px}
+</style>
+</head>
+<body>
+
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html" aria-current="page">Xまとめ</a>
+    <a href="../index.html#tools">ツール</a>
+    <a class="cta" href="../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<section class="ph">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">ろかぽり</a> ／ <a href="../index.html">国民民主党エリア</a> ／ <a href="../x/index.html">Xまとめ</a> ／ 近くの議員をまとめてフォロー</p>
+    <h1>家の近くの議員を、まとめてフォロー</h1>
+    <p class="lead">住んでいる地域を選ぶと、近くの国民民主党の地方議員・予定候補者が近い順に並びます。選んだ人のフォロー画面を順番に開くので、1人1タップで次々フォローできます。</p>
+
+    <div class="fs" id="pick">
+      <p class="stp"><i>1</i>住んでいる地域を選ぶ</p>
+      <div class="selrow">
+        <select id="pref" aria-label="都道府県"></select>
+        <select id="city" aria-label="市区町村" disabled><option value="">市区町村</option></select>
+      </div>
+      <p class="or">または</p>
+      <button class="btn" id="geo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg>現在地から探す</button>
+      <p class="gmsg" id="gmsg" role="status" aria-live="polite"></p>
+      <p class="hint">現在地は、いちばん近い市区町村を探すためだけに、この端末の中で使います。位置や選んだ地域を送ったり保存したりはしません。</p>
+    </div>
+
+    <ul class="how">
+      <li><span class="stp" style="margin:0"><i>1</i></span><span><b>地域を選ぶ</b>近い順に並びます</span></li>
+      <li><span class="stp" style="margin:0"><i>2</i></span><span><b>フォローする人を選ぶ</b>範囲も変えられます</span></li>
+      <li><span class="stp" style="margin:0"><i>3</i></span><span><b>順番にフォロー</b>戻ってくると次の人へ</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec t" id="res" hidden>
+  <div class="wrap">
+    <p class="stp"><i>2</i>フォローする人を選ぶ</p>
+    <h2 class="rh2" id="rh"></h2>
+    <p class="lead" id="rs" style="margin-top:8px"></p>
+    <div class="rng" id="rng" role="group" aria-label="範囲"></div>
+    <div class="sbar"><span><b id="selN">0</b>人を選択中</span><button class="lk" id="all" type="button">すべて選ぶ</button><button class="lk" id="none" type="button">選択をはずす</button><span class="sp"></span><a class="lk" id="shareA" href="#" target="_blank" rel="noopener">このまちの一覧をXでシェア</a></div>
+    <ul class="fl" id="list"></ul>
+    <div class="act">
+      <button class="btn p" id="go" type="button" disabled><span>選んだ<span id="goN">0</span>人を順番にフォロー</span></button>
+      <p>1人ずつ、Xのフォロー画面が順番に開きます</p>
+    </div>
+  </div>
+</section>
+
+<div class="fm" id="fm" hidden>
+  <div class="fm-in" role="dialog" aria-modal="true" aria-labelledby="fmN">
+    <div id="fmStep">
+      <div class="fm-top"><b id="fmN"></b><button class="fm-x" id="fmX" type="button">やめる</button></div>
+      <div class="fm-bar"><i id="fmBar"></i></div>
+      <div class="fm-card" id="fmCard"></div>
+      <a class="btn p fm-go" id="fmGo" href="#" target="_blank" rel="noopener"></a>
+      <div class="fm-sub"><button id="fmPrev" type="button">← 前の人</button><button id="fmNext" type="button">スキップ →</button></div>
+      <p class="fm-note" id="fmNote"></p>
+    </div>
+    <div class="fm-done" id="fmDone" hidden>
+      <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3 id="fmDT">おつかれさまでした！</h3>
+      <p id="fmDP"></p>
+      <a class="btn p" id="shareG" href="#" target="_blank" rel="noopener">このページをXで広める</a>
+      <button class="btn" id="fmClose" type="button">一覧に戻る</button>
+    </div>
+  </div>
+</div>
+
+<section class="sec" style="padding-top:64px">
+  <div class="wrap">
+    <div class="dm"><p><b>載っていない方・情報の修正は</b>、Xの<a href="https://x.com/soma_takimoto" target="_blank" rel="noopener">@soma_takimoto</a>までDMでご連絡ください。</p><a class="btn p s" href="https://x.com/soma_takimoto" target="_blank" rel="noopener">XでDMする</a></div>
+    <div class="about" style="margin-top:24px">
+      <b>このページについて</b>
+      <p>並んでいるのは「<a href="../x/index.html">Xまとめ</a>」と同じ、国民民主党公式サイトのプロフィールにXが載っている地方議員・予定候補者です。フォロワー数は<span id="asof"></span>時点です。</p>
+      <p>距離は、市区町村役所・区役所の位置どうしの直線距離のめやすです。都道府県議会の人は、選挙区の市区町村の位置で計算しています。</p>
+      <p>Xのルールで、ほかのサイトからまとめて自動でフォローさせることはできません。このページは、フォローの画面を1人ずつ順番に開く仕組みです。フォローするかどうかは、開いた画面でご自身で決めてください。</p>
+      <p>位置情報や選んだ地域は、どこにも送らず保存もしません。フォロー画面を開いた人の記録だけを、この端末の中に残します（<button class="lk" id="clr" type="button" style="min-height:0;font-size:13px">記録を消す</button>）。</p>
+      <p>市区町村の位置：localgovjp（Code for FUKUI・CC0）。ろかぽり（合同会社Local Bridge）が独自に作成しており、国民民主党の公式サイトではありません。</p>
+    </div>
+  </div>
+</section>
+
+<section class="svy"><div class="wrap"><div class="svy-in"><div class="svy-t"><p class="svy-k">1分アンケート</p><h2>使ってみて、どうでしたか？</h2><p>感想や「こんなツールがほしい」を聞かせてください。いただいた声をもとに、ツールを直したり増やしたりします。</p></div><a class="btn p" id="svy" href="https://docs.google.com/forms/d/e/1FAIpQLSctbti9hg2DHS56H-XqQgWyDi-I2zYOTl9J85f6mNx0PnfFyw/viewform" target="_blank" rel="noopener">感想を送る</a></div></div></section>
+
+<footer class="gf"><div class="wrap">
+  <div>
+    <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+    <p>運営：合同会社Local Bridge</p>
+    <p>掲載のご希望：Xの<a href="https://x.com/soma_takimoto" target="_blank" rel="noopener" style="display:inline">@soma_takimoto</a>へDM</p>
+  </div>
+  <div><b>国民民主党エリア</b><a href="../index.html">エリアトップ</a><a href="../x/index.html">議員・予定候補者 Xまとめ</a><a href="index.html">近くの議員をまとめてフォロー</a><a href="../index.html#tools">ツール</a></div>
+  <div><b>ろかぽり</b><a href="../../index.html">トップ</a><a href="../../index.html#menu">制作メニュー</a><a href="../../index.html#entry">制作を相談する</a></div>
+  <p class="copy"><a href="../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="../data.js"></script>
+<script src="../fol.js"></script>
+<script src="../icons.js"></script>
+<script src="geo.js"></script>
+<script>
+{
+// R: [都道府県番号, 氏名, かな, slug, X, 開設年月, 現職の議会, 現職の地域, 立候補予定の議会, 立候補の地域, 区分, 投開票日, 推薦, フォロワー数]
+const D=window.LP_DATA,P=D.P,R=D.R,G=window.LP_GEO,C=G.C,LOW=300;
+const SITE="https://takimotosoma-localbridge.github.io/locapoli-site/kokumin/follow/";
+const RADS=[5,10,20,30,50,100];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fu=h=>"https://x.com/intent/follow?screen_name="+encodeURIComponent(h);
+const FOL=(window.LP_FOL&&window.LP_FOL.f)||{};
+const fol=r=>typeof FOL[r[4]]==="number"?FOL[r[4]]:r[13];
+const ga=(n,p)=>{try{if(typeof window.gtag==="function")window.gtag("event",n,p||{})}catch(e){}};
+const ftf=s=>{const m=/^(\d{4})-(\d{2})-(\d{2}) (\d{1,2}):(\d{2})/.exec(s||"");return m?`${+m[2]}月${+m[3]}日 ${+m[4]}:${m[5]}`:""};
+$("asof").textContent=(window.LP_FOL&&ftf(window.LP_FOL.t))||D.updated;
+$("svy").href+="?usp=pp_url&entry.2130093822="+encodeURIComponent("Xまとめ（議員・予定候補者のアカウント一覧）");
+
+// フォロー画面を開いた人の記録（この端末の中だけ）
+const KEY="lp_follow_opened";
+let OP={};try{OP=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){OP={}}
+const saveOP=()=>{try{localStorage.setItem(KEY,JSON.stringify(OP))}catch(e){}};
+
+// アイコン
+const IC=(window.LP_ICON&&window.LP_ICON.i)||{};
+const ini=r=>esc([...String(r[1]).replace(/[\s　]/g,"")][0]||"？");
+const av=r=>{const p=IC[r[4]];return `<span class="av" aria-hidden="true"><b>${ini(r)}</b>${p?`<img src="https://pbs.twimg.com/profile_images/${esc(p.replace(/(\.\w+)?$/,m=>"_200x200"+m))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}</span>`};
+const avOf=t=>t&&t.tagName==="IMG"&&t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains("av")?t.parentNode:null;
+document.addEventListener("load",e=>{const a=avOf(e.target);if(a)a.classList.add("ld")},true);
+document.addEventListener("error",e=>{const a=avOf(e.target);if(a)e.target.remove()},true);
+
+// 肩書き
+const isPrefG=g=>/(都|道|府|県)議会$/.test(g||"");
+function aff(r){
+  const g=r[6]||r[8],city=g.replace(/議会$/,"").replace(/会$/,"");
+  let ar=String((r[6]?r[7]:r[9])||"");if(ar.startsWith(city))ar=ar.slice(city.length);
+  let s=(isPrefG(g)?"":P[r[0]]+" ")+(r[6]?`${r[6]}議員`:`${r[8]}議員選挙の予定候補${r[10]?"（"+r[10]+"）":""}`);
+  if(ar&&!g.includes(ar))s+=`・${ar}`;
+  const asm=x=>String(x).replace(/議会$/,"").replace(/会$/,"");
+  if(r[6]&&r[8]&&asm(r[8])!==asm(r[6]))s+=`（${r[8]}に立候補予定）`;
+  return s;
+}
+const LOC=R.map(r=>G.locate(r));
+const dl=d=>d<1?"1km未満":`約${Math.round(d)}km`;
+
+// 1. 地域を選ぶ
+const pSel=$("pref"),cSel=$("city");
+pSel.innerHTML='<option value="">都道府県を選ぶ</option>'+P.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join("");
+function fillCity(p){
+  if(p===""){cSel.innerHTML='<option value="">市区町村</option>';cSel.disabled=true;return}
+  cSel.innerHTML='<option value="">市区町村を選ぶ</option>'+G.homes(+p).map(i=>`<option value="${i}">${esc(C[i][1])}</option>`).join("");
+  cSel.disabled=false;
+}
+pSel.addEventListener("change",()=>{fillCity(pSel.value);$("gmsg").textContent="";if(pSel.value!=="")cSel.focus()});
+cSel.addEventListener("change",()=>{if(cSel.value!==""){$("gmsg").textContent="";setHome(+cSel.value,0,true)}});
+function selectHome(i){pSel.value=String(C[i][0]);fillCity(pSel.value);if(C[i][5]!==1)cSel.value=String(i)}
+$("geo").addEventListener("click",()=>{
+  const m=$("gmsg");
+  if(!navigator.geolocation){m.textContent="この端末では現在地を使えません。地域を選んでください。";return}
+  m.textContent="現在地を確かめています…";
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const [i,d]=G.nearest(pos.coords.latitude,pos.coords.longitude);
+    if(i<0||d>60){m.textContent="近くに市区町村が見つかりませんでした。地域を選んでください。";return}
+    selectHome(i);
+    m.textContent=`いちばん近い役所から「${C[i][1]}」にしました。違うときは選び直してください。`;
+    ga("follow_geo");setHome(i,0,true);
+  },err=>{m.textContent=err&&err.code===1?"現在地の利用が許可されませんでした。地域を選んでください。":"現在地を取得できませんでした。地域を選んでください。"},{enableHighAccuracy:false,timeout:12000,maximumAge:600000});
+});
+
+// 2. 近い順に並べる
+let H=-1,RAD=0,rows=[],sel=new Set();
+const inR=km=>rows.filter(x=>x.d<=km);
+const cur=()=>RAD?inR(RAD):rows.slice(0,5);
+function setHome(i,km,scroll){
+  H=i;
+  rows=[];
+  R.forEach((r,k)=>{const L=LOC[k];if(!L)return;let d=Infinity,same=false;for(const j of L.pts){if(G.same(i,j)){same=true;d=0;break}const x=G.d(i,j);if(x<d)d=x}rows.push({r,k,d,same})});
+  rows.sort((a,b)=>a.d-b.d||fol(a.r)-fol(b.r));
+  if(!RADS.includes(km)){km=RADS.find(x=>inR(x).length>=5);if(km===undefined)km=inR(100).length?100:0}
+  setRad(km);
+  ga("follow_area",{n:cur().length,km:RAD});
+  if(scroll)setTimeout(()=>$("res").scrollIntoView({behavior:"smooth",block:"start"}),60);
+}
+function setRad(km){RAD=km;sel=new Set(cur().filter(x=>!OP[x.r[4]]).map(x=>x.k));render()}
+function render(){
+  $("res").hidden=false;
+  const L=cur(),home=C[H][1];
+  $("rh").textContent=`${home}の近くの議員・予定候補者`;
+  $("rs").textContent=RAD?`${RAD}km以内に${L.length}人。近い順に並べています。`:`100km以内にいないため、近い順に${L.length}人を表示しています。`;
+  $("rng").innerHTML=RADS.map(km=>{const n=inR(km).length;return `<button type="button" data-km="${km}" aria-pressed="${km===RAD}"${n?"":" disabled"}>${km}km<small>${n}人</small></button>`}).join("");
+  $("list").innerHTML=L.length?L.map(x=>{const r=x.r,f=fol(r),op=OP[r[4]],on=sel.has(x.k);return `<li class="${on?"on":""}"><label><input type="checkbox" data-k="${x.k}"${on?" checked":""} aria-label="${esc(r[1])}をフォローする人に入れる">${av(r)}<span class="tx"><span class="nm">${esc(r[1])}</span><span class="as">${esc(aff(r))}</span><span class="mt"><span>@${esc(r[4])}</span>${f>=0?`<span>フォロワー${f.toLocaleString()}人</span>`:""}${f>=0&&f<=LOW?'<span class="chip c">300人以下</span>':""}${op?'<span class="chip g">フォロー画面を開いた</span>':""}</span></span><span class="ds">${x.same?'<span class="chip">同じまち</span>':dl(x.d)}</span></label></li>`}).join(""):`<li class="none">近くに載っている人がいませんでした。範囲を広げてみてください。</li>`;
+  $("shareA").href="https://x.com/intent/post?text="+encodeURIComponent(`${home}の近くの国民民主党の議員・予定候補者を、まとめてフォローできます👇\n#ろかぽり`)+"&url="+encodeURIComponent(SITE+"?a="+C[H][4]);
+  upd();
+}
+function upd(){const n=sel.size;$("selN").textContent=n;$("goN").textContent=n;$("go").disabled=!n}
+$("rng").addEventListener("click",e=>{const b=e.target.closest("button[data-km]");if(!b||b.disabled)return;setRad(+b.dataset.km);ga("follow_range",{km:RAD})});
+$("list").addEventListener("change",e=>{const c=e.target;if(!c.matches("input[data-k]"))return;const k=+c.dataset.k;c.checked?sel.add(k):sel.delete(k);c.closest("li").classList.toggle("on",c.checked);upd()});
+$("all").addEventListener("click",()=>{sel=new Set(cur().map(x=>x.k));render()});
+$("none").addEventListener("click",()=>{sel=new Set();render()});
+
+// 3. 順番にフォロー
+const DESK=matchMedia("(hover:hover) and (pointer:fine)").matches&&Math.min(screen.width,screen.height)>=700;
+let Q=[],qi=0,pend=false,at=0,cool=0,opened=0,lastFocus=null;
+const SKEY="lp_follow_q";
+const saveQ=()=>{try{sessionStorage.setItem(SKEY,JSON.stringify({h:Q.map(r=>r[4]),i:qi,p:pend?1:0,o:opened,home:H,km:RAD,t:Date.now()}))}catch(e){}};
+const dropQ=()=>{try{sessionStorage.removeItem(SKEY)}catch(e){}};
+function openFm(){lastFocus=document.activeElement;$("fm").hidden=false;document.documentElement.style.overflow="hidden";fmRender();setTimeout(()=>{try{$(qi<Q.length?"fmGo":"fmClose").focus({preventScroll:true})}catch(e){}},30)}
+function closeFm(){$("fm").hidden=true;document.documentElement.style.overflow="";pend=false;dropQ();if(H>=0){sel=new Set([...sel].filter(k=>!OP[R[k][4]]));render()}try{lastFocus&&lastFocus.focus({preventScroll:true})}catch(e){}}
+$("go").addEventListener("click",()=>{Q=cur().filter(x=>sel.has(x.k)).map(x=>x.r);if(!Q.length)return;qi=0;opened=0;pend=false;openFm();ga("follow_start",{n:Q.length})});
+function fmRender(){
+  if(qi>=Q.length){fmDone();return}
+  $("fmStep").hidden=false;$("fmDone").hidden=true;
+  const r=Q[qi],f=fol(r);
+  $("fmN").textContent=`${qi+1} / ${Q.length}人目`;
+  $("fmBar").style.width=`${qi/Q.length*100}%`;
+  $("fmCard").innerHTML=`${av(r)}<div class="tx"><p class="fm-nm">${esc(r[1])}</p><p class="fm-as">${esc(aff(r))}</p><p class="fm-mt">@${esc(r[4])}${f>=0?` ・ フォロワー${f.toLocaleString()}人`:""}</p></div>`;
+  const go=$("fmGo");go.href=fu(r[4]);go.textContent=`@${r[4]} をフォローする`;go.classList.remove("dn");
+  $("fmPrev").disabled=qi===0;
+  $("fmNext").textContent=qi===Q.length-1?"スキップしておわる →":"スキップ →";
+  $("fmNote").textContent="ボタンを押すとXのフォロー画面が開きます。フォローしたら、このページに戻ってきてください。";
+  saveQ();
+}
+function fmDone(){
+  $("fmStep").hidden=true;$("fmDone").hidden=false;$("fmBar").style.width="100%";
+  $("fmDP").textContent=opened?`${opened}人のフォロー画面を開きました。フォローできたかは、Xの「フォロー中」で確かめられます。`:"フォロー画面は開きませんでした。気になる人がいたら、また来てください。";
+  $("shareG").href="https://x.com/intent/post?text="+encodeURIComponent("家の近くの国民民主党の議員・予定候補者を、まとめてフォローできるページ👇\n#ろかぽり")+"&url="+encodeURIComponent(SITE);
+  dropQ();ga("follow_done",{n:opened});
+  setTimeout(()=>{try{$("fmClose").focus({preventScroll:true})}catch(e){}},30);
+}
+$("fmGo").addEventListener("click",e=>{
+  if(Date.now()<cool){e.preventDefault();return}
+  const r=Q[qi];if(!r){e.preventDefault();return}
+  if(DESK){const w=window.open(fu(r[4]),"lp_follow",`popup=yes,width=600,height=720,left=${Math.max(0,(window.screenX||0)+(window.outerWidth||1200)-640)},top=${(window.screenY||0)+60}`);if(w){e.preventDefault();try{w.focus()}catch(_){}}}
+  if(!OP[r[4]])opened++;
+  OP[r[4]]=Date.now();saveOP();
+  pend=true;at=Date.now();
+  const go=$("fmGo");go.classList.add("dn");go.textContent="フォロー画面を開きました ✓";
+  $("fmNext").textContent=qi===Q.length-1?"おわる →":"次の人へ →";
+  $("fmNote").textContent="フォローできたら、このページに戻ってきてください。自動で次の人に進みます。";
+  ga("follow_open",{i:qi+1});saveQ();
+});
+function back(){if(!pend||$("fm").hidden||Date.now()-at<800)return;pend=false;qi++;cool=Date.now()+700;fmRender()}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")back()});
+window.addEventListener("focus",back);
+window.addEventListener("pageshow",back);
+$("fmNext").addEventListener("click",()=>{pend=false;qi++;fmRender()});
+$("fmPrev").addEventListener("click",()=>{pend=false;qi=Math.max(0,qi-1);fmRender()});
+$("fmX").addEventListener("click",closeFm);
+$("fmClose").addEventListener("click",closeFm);
+$("fm").addEventListener("click",e=>{if(e.target===$("fm"))closeFm()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("fm").hidden)closeFm()});
+$("clr").addEventListener("click",()=>{OP={};saveOP();if(H>=0)setRad(RAD);$("clr").textContent="記録を消しました"});
+
+// リンクで地域が指定されたとき（?a=市区町村コード&r=範囲）、またはフォローの途中で戻ってきたとき
+let restored=false;
+try{
+  const s=JSON.parse(sessionStorage.getItem(SKEY)||"null");
+  if(s&&Date.now()-s.t<30*60*1000&&Array.isArray(s.h)&&s.h.length){
+    const by=new Map(R.map(r=>[r[4],r]));
+    Q=s.h.map(h=>by.get(h)).filter(Boolean);
+    if(Q.length){
+      if(s.home>=0&&C[s.home]){selectHome(s.home);setHome(s.home,s.km,false)}
+      qi=Math.min(s.i+(s.p?1:0),Q.length);opened=s.o||0;openFm();restored=true;
+    }
+  }
+}catch(e){}
+if(!restored){
+  const q=new URLSearchParams(location.search),a=+q.get("a"),km=+q.get("r");
+  const i=a?G.byCode.get(a):undefined;
+  if(i!==undefined){selectHome(i);setHome(i,RADS.includes(km)?km:0,false)}
+}
+}
+</script>
+</body>
+</html>
