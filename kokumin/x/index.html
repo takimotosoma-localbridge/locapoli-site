@@ -87,6 +87,43 @@
 </section>
 
 <style>
+.trtab{display:inline-flex;gap:4px;margin-top:28px;padding:4px;background:var(--b50);border-radius:999px}
+.trtab button{font:inherit;font-size:14px;font-weight:700;min-height:42px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--blue);cursor:pointer}
+.trtab button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(32,104,176,.16)}
+.trp{font-size:13px;color:var(--sub);margin-top:12px;line-height:1.7}
+.trk{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.trk{grid-template-columns:1fr}}
+.tk{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px 14px;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:inset 0 0 0 1px var(--line)}
+.tk .rk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:700;color:var(--blue);background:var(--bluel)}
+.tk:nth-child(-n+3) .rk{background:var(--grad);color:#fff}
+.tk .who{min-width:0;gap:10px}
+.tk .nm{font-size:16px;font-weight:700;color:var(--ink);line-height:1.4}
+.tk .as{display:block;font-size:12.5px;color:var(--sub);line-height:1.5}
+.tk .tv{text-align:right;line-height:1.25;white-space:nowrap}
+.tk .tv b{display:block;font-size:24px;color:var(--blue)}
+.tk .tv small{display:block;font-size:12px;color:var(--sub)}
+.tk .ac{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tk .h{font-size:13px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.trn{grid-column:1/-1;padding:22px;background:var(--b50);border-radius:16px;color:var(--sub);font-size:14px}
+@media(max-width:560px){.tk{padding:14px;gap:6px 10px}.tk .tv b{font-size:21px}}
+.trmore{display:none;margin-top:12px}
+@media(max-width:860px){.trk.cut .tk:nth-child(n+6){display:none}.trk.cut+.trmore{display:inline-flex}}
+</style>
+<section class="sec" id="trend">
+  <div class="wrap">
+    <p class="label">TREND</p>
+    <h2>今週の勢い</h2>
+    <p class="lead">この1週間でフォロワーがぐっと増えた議員・予定候補者です。頑張りが数字に表れ始めた人を、フォローでさらに後押ししよう。</p>
+    <div class="trtab" role="group" aria-label="並べ方"><button type="button" data-m="n" aria-pressed="true">増えた人数</button><button type="button" data-m="r" aria-pressed="false">伸び率</button></div>
+    <p class="trp" id="trp">集計しています…</p>
+    <ol class="trk cut" id="trk"></ol>
+    <button class="btn s trmore" id="trmore" type="button">6位から10位も見る</button>
+    <p class="hint" style="margin-top:16px;font-size:12.5px;line-height:1.7">フォロワー1,000人未満の人が対象です。伸び率は、はじめのフォロワーが30人以上の人で計算しています。フォロワー数はXのプロフィールから自動で集計しています。</p>
+  </div>
+</section>
+
+
+<style>
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,250px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:32px}
 .nc{scroll-snap-align:start;background:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--text)}
 .nc .when{font-size:13px;font-weight:700;color:var(--blue)}
@@ -175,6 +212,7 @@
 </div></footer>
 
 <script src="../data.js"></script>
+<script>window.LP_BASE0={t:(window.LP_DATA||{}).updated,f:Object.fromEntries(((window.LP_DATA||{}).R||[]).map(function(r){return[r[4],r[13]]}))};</script>
 <script src="../fol.js"></script>
 <script src="../pin.js"></script>
 <script src="../icons.js"></script>
@@ -256,6 +294,64 @@ function view(){
 $("more").addEventListener("click",()=>{shown+=120;view()});
 $("supAll").addEventListener("click",()=>{$("low").checked=true;$("sort").value="new";shown=120;view();$("list").scrollIntoView({behavior:"smooth"})});
 view();
+}
+</script>
+<script>
+{
+// 今週の勢い：fol.js の1週間前の版（GitHubの履歴）と今の値をくらべる
+const D=window.LP_DATA,P=D.P,R=D.R,F=window.LP_FOL||{t:"",f:{}},B0=window.LP_BASE0||null;
+const REPO="takimotosoma-localbridge/locapoli-site",FIRST="6734188016ba60acf1d6c70ac598a47199b66840";
+const CAP=1000,DAYS=7,MINB=30,MINR=3,TOP=10;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const xu=h=>"https://x.com/"+encodeURIComponent(h);
+const fu=h=>"https://x.com/intent/follow?screen_name="+encodeURIComponent(h);
+const IC=(window.LP_ICON&&window.LP_ICON.i)||{};
+const ini=r=>esc([...String(r[1]).replace(/[\s\u3000]/g,"")][0]||"？");
+const av=r=>{const p=IC[r[4]];return `<span class="av s" aria-hidden="true"><b>${ini(r)}</b>${p?`<img src="https://pbs.twimg.com/profile_images/${esc(p.replace(/(\.\w+)?$/,m=>"_bigger"+m))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}</span>`};
+const place=r=>`${esc(P[r[0]])}　${esc(r[6]||r[8]+"議員選挙")}`;
+const jst=s=>{const m=/^(\d{4})-(\d{2})-(\d{2}) (\d{1,2}):(\d{2})/.exec(s||"");return m?Date.UTC(+m[1],m[2]-1,+m[3],m[4]-9,+m[5]):NaN};
+const fmt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})(?: (\d{1,2}):(\d{2}))?/.exec(s||"");return m?`${+m[2]}月${+m[3]}日${m[4]!==undefined?` ${+m[4]}:${m[5]}`:""}`:""};
+const parseFol=tx=>{const s=tx.indexOf("LP_FOL=");if(s<0)throw new Error("format");const e=tx.indexOf("};",s);const o=JSON.parse(tx.slice(s+7,e+1));if(!o||!o.f)throw new Error("format");return o};
+const cur=r=>F.f&&typeof F.f[r[4]]==="number"?F.f[r[4]]:r[13];
+async function getBase(){
+  const key="lp_trend_v1";
+  try{const c=JSON.parse(localStorage.getItem(key)||"null");if(c&&c.cur===F.t&&Date.now()-c.at<3*3600e3&&c.f)return c}catch(e){}
+  const tc=jst(F.t),until=new Date((isNaN(tc)?Date.now():tc)-DAYS*864e5).toISOString();
+  const r=await fetch(`https://api.github.com/repos/${REPO}/commits?path=kokumin/fol.js&until=${encodeURIComponent(until)}&per_page=1`,{headers:{Accept:"application/vnd.github+json"}});
+  if(!r.ok)throw new Error("api "+r.status);
+  const j=await r.json(),full=Array.isArray(j)&&j.length>0,sha=full?j[0].sha:FIRST;
+  const x=await fetch(`https://raw.githubusercontent.com/${REPO}/${sha}/kokumin/fol.js`);
+  if(!x.ok)throw new Error("raw "+x.status);
+  const o=parseFol(await x.text());
+  const c={cur:F.t,at:Date.now(),t:o.t,f:o.f,full,src:"git"};
+  try{localStorage.setItem(key,JSON.stringify(c))}catch(e){}
+  return c;
+}
+let BASE=null,MODE="n";
+function pick(){
+  const out=[];
+  for(const r of R){
+    const b=BASE.f[r[4]],c=cur(r);
+    if(typeof b!=="number"||typeof c!=="number"||b<0||b>=CAP)continue;
+    const inc=c-b;if(inc<=0)continue;
+    out.push({r,b,c,inc,rate:b>0?inc/b:0});
+  }
+  if(MODE==="r")return out.filter(x=>x.b>=MINB&&x.inc>=MINR).sort((a,b)=>b.rate-a.rate||b.inc-a.inc).slice(0,TOP);
+  return out.sort((a,b)=>b.inc-a.inc||b.rate-a.rate).slice(0,TOP);
+}
+const pct=x=>x>=10?Math.round(x*100).toLocaleString()+"%":(Math.round(x*1000)/10)+"%";
+function render(){
+  if(!BASE)return;
+  $("trp").textContent=BASE.src==="git"?(BASE.full?`${fmt(BASE.t)} 〜 ${fmt(F.t)} の1週間の増加です。`:`記録を始めた${fmt(BASE.t)}から、${fmt(F.t)}までの増加です。1週間分たまると、直近1週間で集計します。`):`${fmt(BASE.t)}から、${fmt(F.t)}までの増加です。`;
+  const L=pick();
+  $("trmore").hidden=L.length<=5;
+  $("trk").innerHTML=L.length?L.map((x,i)=>{const r=x.r;return `<li class="tk"><span class="rk">${i+1}</span><div class="who">${av(r)}<div class="nmw"><span class="nm">${esc(r[1])}</span><span class="as">${place(r)}</span></div></div><div class="tv">${MODE==="r"?`<b>+${pct(x.rate)}</b><small>+${x.inc.toLocaleString()}人・${x.c.toLocaleString()}人に</small>`:`<b>+${x.inc.toLocaleString()}人</b><small>${x.c.toLocaleString()}人・+${pct(x.rate)}</small>`}</div><div class="ac"><a class="h" href="${xu(r[4])}" target="_blank" rel="noopener">@${esc(r[4])}</a><a class="btn p s" href="${fu(r[4])}" target="_blank" rel="noopener" data-rk="${i+1}">フォローする</a></div></li>`}).join(""):`<li class="trn">${MODE==="r"?"伸び率で並べられるほどの動きは、まだありません。":"まだ大きな動きはありません。"}</li>`;
+}
+$("trmore").addEventListener("click",()=>{$("trk").classList.remove("cut")});
+document.querySelector(".trtab").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;MODE=b.dataset.m;document.querySelectorAll(".trtab button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()});
+$("trk").addEventListener("click",e=>{const a=e.target.closest("a[data-rk]");if(a){try{window.gtag&&gtag("event","trend_follow",{mode:MODE,rank:+a.dataset.rk})}catch(_){}}});
+getBase().catch(()=>B0&&B0.f?{t:B0.t,f:B0.f,full:false,src:"data"}:null).then(b=>{BASE=b;if(b)render();else{$("trp").textContent="いまは集計を表示できません。";}});
 }
 </script>
 </body>
