@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5TLKPS74BD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5TLKPS74BD');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>動画撮影用カンペ｜ろかぽり</title>
+<meta name="claude:search" content="動画撮影用のカンペ（プロンプター）の無料ツール。台本を入れると、読む速さ（1分あたりの字数）に合わせて文字が流れる。文字の大きさ、読む位置の線、カウントダウン、左右反転を選べ、読み終わるまでの時間を表示する。全画面で使え、インカメラの映像を後ろに映してそのまま録画もできる（台本の文字は録画に入らない）。">
+<meta name="description" content="台本を画面に流しながら、スマホで自撮り動画を撮れる無料のプロンプター（カンペ）です。">
+<link rel="canonical" href="https://locapoli.jp/kokumin/prompter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ろかぽり">
+<meta property="og:title" content="動画撮影用カンペ｜ろかぽり">
+<meta property="og:description" content="台本を画面に流しながら、スマホで自撮り動画を撮れる無料のプロンプター（カンペ）です。">
+<meta property="og:url" content="https://locapoli.jp/kokumin/prompter/">
+<meta property="og:image" content="https://locapoli.jp/assets/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/maker.css">
+</head>
+<body>
+
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html">Xまとめ</a>
+    <a href="../index.html#tools" aria-current="page">ツール</a>
+    <a class="cta" href="../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<section class="ph tph">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">ろかぽり</a> ／ <a href="../index.html">国民民主党エリア</a> ／ 動画撮影用カンペ</p>
+    <h1>動画撮影用カンペ</h1>
+    <p class="lead">台本を画面に流して、カメラ目線で話せます。インカメラで撮りながら使うこともできます。</p>
+    <nav class="tnav" aria-label="ツール一覧" data-cur="prompter">
+      <a href="../thumbnail/index.html">バナー・サムネ</a>
+      <a href="../profile/index.html">Xプロフィール</a>
+      <a href="../post/index.html">投稿文テンプレート</a>
+      <a href="../cards/index.html">政策カード</a>
+      <a href="../frame/index.html">動画フレーム</a>
+      <a href="../video/index.html">ショート動画編集</a>
+      <a href="../prompter/index.html" aria-current="page">撮影用カンペ</a>
+      <a href="../neta/index.html">動画ネタおみくじ</a>
+      <a href="../ballot/index.html">投票用紙の書き方</a>
+      <a href="../day/index.html">1日の街頭予定</a>
+      <a href="../week/index.html">週間予定表</a>
+      <a href="../tamegaki/index.html">為書き</a>
+      <a href="../qrcard/index.html">QR付きカード</a>
+      <a href="../schedule/index.html">日程とSNSルール</a>
+      <a href="../line/index.html">当選ライン計算</a>
+    </nav>
+  </div>
+</section>
+
+<style>
+.pv{width:100%;max-width:520px;aspect-ratio:9/12;background:#0B0E14;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 12px 32px rgba(11,40,80,.18)}
+.pv .tx,.pm .tx{position:absolute;left:0;right:0;top:0;padding:0 8%;color:#fff;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;will-change:transform}
+.pv .ln,.pm .ln{position:absolute;left:0;right:0;height:0;border-top:3px solid rgba(255,210,63,.85);pointer-events:none;z-index:2}
+.pv .ln::before,.pm .ln::before{content:"";position:absolute;left:10px;top:-11px;border:10px solid transparent;border-left:14px solid #FFD23F}
+.mir{transform:scaleX(-1)}
+.est{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:14px;color:var(--text)}
+.est b{color:var(--blue);font-size:18px}
+.pm{position:fixed;inset:0;background:#000;z-index:80;overflow:hidden;touch-action:none}
+.pm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.55}
+.pm .tx{text-shadow:0 2px 6px rgba(0,0,0,.8)}
+.pm .bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.75));z-index:3}
+.pm .bar button{font:inherit;font-weight:700;font-size:14px;min-height:46px;min-width:46px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.45);color:#fff;cursor:pointer}
+.pm .bar button.rec{background:#D7263D;border-color:#D7263D}
+.pm .top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;font-weight:700;font-size:14px;z-index:3;background:linear-gradient(rgba(0,0,0,.6),transparent);font-variant-numeric:tabular-nums}
+.pm .cd{position:absolute;inset:0;display:grid;place-items:center;font-size:160px;font-weight:900;color:#fff;z-index:4;pointer-events:none;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.pm .tap{position:absolute;inset:0;z-index:1}
+.recdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF3B4E;margin-right:6px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+</style>
+<section class="tool">
+  <div class="wrap lay">
+    <div class="form" id="F">
+      <div class="card">
+        <h2><span class="n">1</span>台本</h2>
+        <div class="fi"><label for="sc">読む文章（改行は、そのまま改行されます）</label><textarea id="sc" data-k="sc" rows="9" style="min-height:220px">こんにちは。〇〇市議会議員の、ろかぽり太郎です。
+
+今日は、子育て支援について、
+少しだけお話しさせてください。
+
+市内の保育園では、
+まだ入れない子どもたちがいます。
+
+働きたいのに、預け先がない。
+そんな声を、毎朝の駅立ちで
+たくさんいただいています。
+
+だから私は、
+保育士さんの働く環境を整えて、
+受け入れを増やす提案をしています。
+
+みなさんの声を、これからも議会に届けます。
+最後まで見ていただき、ありがとうございました。</textarea></div>
+        <div class="est" id="est"></div>
+      </div>
+      <div class="card">
+        <h2><span class="n">2</span>表示</h2>
+        <div><label class="fl" for="sp">読む速さ：<span id="spv"></span></label><input type="range" id="sp" data-k="sp" min="150" max="600" step="10" value="300"></div>
+        <div><label class="fl" for="fs">文字の大きさ：<span id="fsv"></span></label><input type="range" id="fs" data-k="fs" min="24" max="90" step="2" value="44"></div>
+        <div><span class="fl">読む位置の線</span><div class="seg" data-k="lp" id="lp"></div></div>
+        <div><span class="fl">始める前のカウント</span><div class="seg" data-k="cd" id="cd"></div></div>
+        <label class="chk"><input type="checkbox" id="mi" data-k="mi">左右を反転する（プロンプター用の鏡に映すとき）</label>
+      </div>
+      <div class="card">
+        <h2><span class="n">3</span>撮影</h2>
+        <label class="chk"><input type="checkbox" id="cam" data-k="cam">インカメラの映像を後ろに映して、そのまま録画する</label>
+        <p class="sub" style="margin:0">録画した動画には台本の文字は入りません。カメラはこの端末の中だけで使い、どこにも送りません。アプリの中のブラウザでは使えないことがあるので、SafariやChromeで開いてください。</p>
+        <div class="note">スマホで撮るときは、文字の大きさを小さめにして、読む位置の線を「上」にすると、目線がカメラに近くなります。</div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="pv" id="pv"><div class="ln" id="pln"></div><div class="tx" id="ptx"></div></div>
+      <div class="acts"><button class="btn p" type="button" id="go">全画面で始める</button><button class="btn" type="button" id="play">ここで再生</button></div>
+      <p class="msg">全画面では、画面をタップで止める・再開。キーボードはスペースで止める、↑↓で速さを変えます。</p>
+    </div>
+  </div>
+</section>
+<div class="pm" id="pm" hidden>
+  <video id="vid" playsinline muted hidden></video>
+  <div class="tap" id="tap"></div>
+  <div class="ln" id="mln"></div>
+  <div class="tx" id="mtx"></div>
+  <div class="cd" id="cdv" hidden></div>
+  <div class="top"><span id="tm">0:00</span><span id="rs"></span><span id="spd"></span></div>
+  <div class="bar"><button type="button" id="b0" aria-label="最初から">⏮</button><button type="button" id="bm" aria-label="遅く">－</button><button type="button" id="bp" aria-label="再生・一時停止">❚❚</button><button type="button" id="bu" aria-label="速く">＋</button><button type="button" id="brec" hidden>● 録画</button><button type="button" id="bx" aria-label="閉じる">閉じる</button></div>
+</div>
+
+<footer class="gf"><div class="wrap">
+  <div>
+    <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+    <p>SNSの運用や選挙の広報物の制作は、ろかぽりの制作チームがお手伝いします。</p>
+  </div>
+  <div class="ftools"><b>ツール</b><a href="../thumbnail/index.html">バナー・サムネメーカー</a><a href="../profile/index.html">Xプロフィール一式メーカー</a><a href="../post/index.html">投稿文テンプレート</a><a href="../cards/index.html">政策カードメーカー</a><a href="../frame/index.html">動画フレームメーカー</a><a href="../video/index.html">ショート動画 自動編集</a><a href="../prompter/index.html">動画撮影用カンペ</a><a href="../neta/index.html">動画ネタおみくじ</a><a href="../ballot/index.html">投票用紙の書き方メーカー</a><a href="../day/index.html">1日の街頭予定メーカー</a><a href="../week/index.html">週間活動予定表メーカー</a><a href="../tamegaki/index.html">為書きメーカー</a><a href="../qrcard/index.html">QR付き配布カードメーカー</a><a href="../schedule/index.html">選挙日程とSNSルール早見表</a><a href="../line/index.html">当選ラインの目安計算</a></div>
+  <div><b>ろかぽり</b><a href="../../index.html">トップ</a><a href="../index.html">国民民主党エリア</a><a href="../x/index.html">議員・予定候補者 Xまとめ</a><a href="../../index.html#entry">制作を相談する</a></div>
+  <p class="copy"><a href="../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="../../assets/maker.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),F=$("F");
+MK.opts($("lp"),[["22","上"],["35","上より"],["50","まん中"]],"35");
+MK.opts($("cd"),[["0","なし"],["3","3秒"],["5","5秒"]],"3");
+const DEF=MK.vals(F),store=MK.store("locapoli-prompter-v1");MK.fill(F,store.get());
+let V=DEF;
+const nchar=t=>[...String(t).replace(/\s/g,"")].length;
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const pace=c=>c<250?"ゆっくり":c<=350?"ふつう":"はやめ";
+function info(){
+  const n=nchar(V.sc),sec=n/(+V.sp/60);
+  $("est").innerHTML=`<span>文字数 <b>${n}</b>字</span><span>読み終わるまで 約<b>${fmt(sec)}</b></span>`+(sec>60?`<span style="color:#B45309;font-weight:700">60秒のショート動画には長めです</span>`:"");
+  $("spv").textContent=`1分に${V.sp}字（${pace(+V.sp)}）`;
+  $("fsv").textContent=`${V.fs}`;
+}
+/* ---------- 流す仕組み（プレビューと全画面で共通） ---------- */
+function runner(box,tx,ln,small){
+  const R={pos:0,run:false,t0:0,last:0,used:0,end:false,raf:0,cb:null};
+  R.size=()=>{const k=Math.min(box.clientWidth/390,small?1.4:2.2);return Math.round(+V.fs*k)};
+  R.layout=()=>{
+    const fs=R.size();tx.style.fontSize=fs+"px";tx.style.lineHeight="1.55";tx.textContent=V.sc;
+    R.lineY=box.clientHeight*(+V.lp/100);ln.style.top=R.lineY+"px";
+    R.h=tx.scrollHeight;R.fs=fs;R.place();
+  };
+  R.speed=()=>{const n=Math.max(1,nchar(V.sc)),sec=n/(+V.sp/60);return R.h/Math.max(1,sec)};
+  R.place=()=>{tx.style.transform=`translateY(${R.lineY-R.fs*1.1-R.pos}px)${V.mi?" scaleX(-1)":""}`};
+  const tick=t=>{
+    if(!R.run)return;
+    const dt=Math.min(.1,(t-R.last)/1000);R.last=t;R.used+=dt;
+    R.pos+=R.speed()*dt;
+    if(R.pos>=R.h-R.fs){R.pos=R.h-R.fs;R.run=false;R.end=true}
+    R.place();R.cb&&R.cb();
+    if(R.run)R.raf=requestAnimationFrame(tick);
+  };
+  R.play=()=>{if(R.end){R.pos=0;R.used=0;R.end=false}R.run=true;R.last=performance.now();cancelAnimationFrame(R.raf);R.raf=requestAnimationFrame(tick);R.cb&&R.cb()};
+  R.pause=()=>{R.run=false;cancelAnimationFrame(R.raf);R.cb&&R.cb()};
+  R.reset=()=>{R.pause();R.pos=0;R.used=0;R.end=false;R.place();R.cb&&R.cb()};
+  R.left=()=>Math.max(0,(R.h-R.fs-R.pos)/Math.max(1,R.speed()));
+  return R;
+}
+const P1=runner($("pv"),$("ptx"),$("pln"),true);
+P1.cb=()=>{$("play").textContent=P1.run?"一時停止":(P1.pos>0&&!P1.end?"続きから再生":"ここで再生")};
+$("play").addEventListener("click",()=>P1.run?P1.pause():P1.play());
+
+/* ---------- 全画面 ---------- */
+const pm=$("pm"),P2=runner(pm,$("mtx"),$("mln"),false);
+let stream=null,rec=null,chunks=[],cdTimer=0;
+function hud(){
+  $("tm").textContent=fmt(P2.used);$("rs").innerHTML=(rec&&rec.state==="recording"?'<span class="recdot"></span>録画中　':"")+"残り "+fmt(P2.left());
+  $("spd").textContent=`1分に${V.sp}字`;$("bp").textContent=P2.run?"❚❚":"▶";
+}
+P2.cb=hud;
+function countdown(n,done){
+  const el=$("cdv");clearInterval(cdTimer);
+  if(!n){el.hidden=true;done();return}
+  el.hidden=false;el.textContent=n;
+  cdTimer=setInterval(()=>{n--;if(n<=0){clearInterval(cdTimer);el.hidden=true;done()}else el.textContent=n},1000);
+}
+async function openCam(){
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1080},height:{ideal:1920}},audio:true});
+    const v=$("vid");v.srcObject=stream;v.hidden=false;await v.play().catch(()=>{});
+    $("brec").hidden=!window.MediaRecorder;
+  }catch(e){stream=null;$("vid").hidden=true;$("brec").hidden=true;MK.toast("カメラを使えませんでした。ブラウザでカメラを許可するか、SafariやChromeで開いてください")}
+}
+function closeCam(){if(rec&&rec.state!=="inactive")rec.stop();if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;const v=$("vid");v.srcObject=null;v.hidden=true;$("brec").hidden=true}
+function toggleRec(){
+  if(!stream)return;
+  if(rec&&rec.state==="recording"){rec.stop();return}
+  const types=["video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"],mime=types.find(t=>MediaRecorder.isTypeSupported(t))||"";
+  try{rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined)}catch(e){MK.toast("この端末では録画できませんでした");return}
+  chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onstop=()=>{const type=rec.mimeType||mime||"video/webm",ext=type.includes("mp4")?"mp4":"webm";$("brec").textContent="● 録画";$("brec").classList.remove("rec");hud();if(chunks.length)MK.saveBlob(new Blob(chunks,{type}),MK.fname("カンペ撮影_"+new Date().toISOString().slice(0,16).replace(/[-T:]/g,""),ext))};
+  rec.start(500);$("brec").textContent="■ 止める";$("brec").classList.add("rec");
+  if(!P2.run)countdown(+V.cd,()=>P2.play());
+  hud();
+}
+async function open(){
+  pm.hidden=false;document.body.style.overflow="hidden";
+  try{if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen({navigationUI:"hide"})}catch(e){}
+  if(V.cam)await openCam();
+  P2.layout();P2.reset();hud();
+  countdown(+V.cd,()=>P2.play());
+}
+function close(){
+  clearInterval(cdTimer);$("cdv").hidden=true;P2.pause();closeCam();pm.hidden=true;document.body.style.overflow="";
+  try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+}
+$("go").addEventListener("click",open);
+$("bx").addEventListener("click",close);
+$("bp").addEventListener("click",()=>P2.run?P2.pause():P2.play());
+$("tap").addEventListener("click",()=>P2.run?P2.pause():P2.play());
+$("b0").addEventListener("click",()=>{P2.reset();hud()});
+const step=d=>{const s=Math.max(150,Math.min(600,+V.sp+d));$("sp").value=s;V=MK.vals(F);info();hud();save()};
+$("bm").addEventListener("click",()=>step(-20));$("bu").addEventListener("click",()=>step(20));
+$("brec").addEventListener("click",toggleRec);
+document.addEventListener("keydown",e=>{
+  if(pm.hidden)return;
+  if(e.key===" "){e.preventDefault();P2.run?P2.pause():P2.play()}
+  else if(e.key==="ArrowUp"){e.preventDefault();step(20)}
+  else if(e.key==="ArrowDown"){e.preventDefault();step(-20)}
+  else if(e.key==="Escape")close();
+});
+addEventListener("resize",()=>{if(!pm.hidden){const r=P2.pos/Math.max(1,P2.h);P2.layout();P2.pos=r*P2.h;P2.place()}const r1=P1.pos/Math.max(1,P1.h);P1.layout();P1.pos=r1*P1.h;P1.place()});
+
+const save=MK.later(()=>store.set(MK.vals(F)));
+const redo=MK.later(()=>{V=MK.vals(F);info();const r=P1.pos/Math.max(1,P1.h);P1.layout();P1.pos=Math.min(r*P1.h,P1.h);P1.place();save()});
+F.addEventListener("input",()=>redo());
+MK.onSeg(F,()=>redo());
+V=MK.vals(F);info();P1.layout();
+if(document.fonts)document.fonts.load('700 40px "Zen Kaku Gothic New"',"あ").then(()=>P1.layout()).catch(()=>{});
+}
+</script>
+</body>
+</html>
