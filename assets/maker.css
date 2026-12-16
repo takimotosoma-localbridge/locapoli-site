@@ -68,3 +68,12 @@ details.more>div{display:grid;gap:16px;padding:4px 0 6px}
  .stage .btn{min-height:44px}
 }
 @media(max-width:420px){.f3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 文章を作るツール（プレビューが文字のもの） */
+.stage.txt{justify-items:stretch;max-height:calc(100vh - 110px);overflow:auto;padding:2px}
+.outc{background:#fff;border-radius:18px;padding:18px;display:grid;gap:10px;box-shadow:0 12px 32px rgba(11,40,80,.08)}
+.outc h3{font-size:15px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.outc textarea{min-height:180px;font-size:15px;line-height:1.75}
+.cnt{font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap}
+.cnt.ng{color:#D7263D}
+.cnt.ok{color:#0B7A3E}
+@media(max-width:900px){.stage.txt{position:static;order:0;margin:0;padding:0;background:none;box-shadow:none;max-height:none;overflow:visible}}

@@ -388,4 +388,77 @@ MK.slotData=sl=>{if(!sl||!sl.img)return null;const [iw,ih]=dims(sl.img),k=Math.m
 MK.slotLoad=(sl,d)=>new Promise(res=>{if(!d||!d.src){sl.img=null;res();return}const im=new Image();im.onload=()=>{sl.img=im;sl.px=d.px||0;sl.py=d.py||0;sl.z=d.z||1;sl.sync&&sl.sync();res()};im.onerror=()=>res();im.src=d.src});
 MK.saveJSON=(obj,name)=>MK.saveBlob(new Blob([JSON.stringify(obj)],{type:"application/json"}),name);
 MK.readJSON=file=>file.text().then(t=>JSON.parse(t));
+
+/* ---------- ツール一覧（ナビとフッターはここから作る） ---------- */
+MK.TOOLS=[
+  ["thumbnail","バナー・サムネ","バナー・サムネメーカー"],
+  ["profile","Xプロフィール","Xプロフィール一式メーカー"],
+  ["post","投稿文テンプレート","投稿文テンプレート"],
+  ["cards","政策カード","政策カードメーカー"],
+  ["frame","動画フレーム","動画フレームメーカー"],
+  ["video","ショート動画編集","ショート動画 自動編集"],
+  ["prompter","撮影用カンペ","動画撮影用カンペ"],
+  ["neta","動画ネタおみくじ","動画ネタおみくじ"],
+  ["ballot","投票用紙の書き方","投票用紙の書き方メーカー"],
+  ["day","1日の街頭予定","1日の街頭予定メーカー"],
+  ["week","週間予定表","週間活動予定表メーカー"],
+  ["tamegaki","為書き","為書きメーカー"],
+  ["qrcard","QR付きカード","QR付き配布カードメーカー"],
+  ["schedule","日程とSNSルール","選挙日程とSNSルール早見表"],
+  ["line","当選ライン計算","当選ラインの目安計算"]
+];
+(function(){
+  const nav=document.querySelector(".tnav[data-cur]");
+  if(nav){
+    const cur=nav.dataset.cur;
+    if(!nav.querySelector("a"))nav.innerHTML=MK.TOOLS.map(([k,s])=>`<a href="../${k}/index.html"${k===cur?' aria-current="page"':""}>${s}</a>`).join("");
+    const a=nav.querySelector("[aria-current]");
+    if(a)requestAnimationFrame(()=>{nav.scrollLeft=Math.max(0,a.offsetLeft-nav.offsetLeft-(nav.clientWidth-a.offsetWidth)/2)});
+  }
+  document.querySelectorAll(".ftools").forEach(ft=>ft.querySelector("a")||ft.insertAdjacentHTML("beforeend",MK.TOOLS.map(([k,,l])=>`<a href="../${k}/index.html">${l}</a>`).join("")));
+})();
+
+/* ---------- Xの文字数（日本語・絵文字は2、URLは23として数える） ---------- */
+MK.xlen=text=>{
+  let t=String(text||"").normalize("NFC"),n=0;
+  t=t.replace(/https?:\/\/[^\s　]+/g,()=>{n+=23;return ""});
+  const seg=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter("ja",{granularity:"grapheme"}).segment(t)].map(x=>x.segment):[...t];
+  for(const g of seg){
+    if(/\p{Extended_Pictographic}/u.test(g)){n+=2;continue}
+    for(const ch of g){const c=ch.codePointAt(0);n+=(c<=4351||(c>=8192&&c<=8205)||(c>=8208&&c<=8223)||(c>=8242&&c<=8247))?1:2}
+  }
+  return n;
+};
+MK.clen=text=>[...String(text||"")].length;
+
+/* ---------- コピー ---------- */
+MK.copy=async text=>{
+  try{await navigator.clipboard.writeText(text);MK.toast("コピーしました");return true}catch(e){}
+  try{const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();if(ok){MK.toast("コピーしました");return true}}catch(e){}
+  MK.toast("コピーできませんでした。文章を長押しして選んでください");return false;
+};
+
+/* ---------- ZIP（無圧縮） ---------- */
+const CRC=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+MK.zip=async files=>{
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  const now=new Date(),dt=((now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1))&0xFFFF,dd=(((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate())&0xFFFF;
+  for(const f of files){
+    const data=new Uint8Array(await f.blob.arrayBuffer()),name=enc.encode(f.name),crc=crc32(data);
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);
+    h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);h.setUint16(28,0,true);
+    parts.push(h,name,data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,dt,true);c.setUint16(14,dd,true);
+    c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);
+    c.setUint32(42,off,true);cen.push(c,name);
+    off+=30+name.length+data.length;
+  }
+  const csize=cen.reduce((a,x)=>a+x.byteLength,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,csize,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,e],{type:"application/zip"});
+};
+MK.toBlob=cv=>new Promise(r=>cv.toBlob(r,"image/png"));
 })();
