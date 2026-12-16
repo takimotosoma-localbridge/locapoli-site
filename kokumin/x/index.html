@@ -126,6 +126,11 @@
 .row .c4 .chip{display:table;margin-bottom:2px}
 .row .pf{display:block;font-size:12px;color:var(--sub);text-decoration:none}
 .row .pf:hover{color:var(--blue)}
+.row .pn{font:inherit;display:inline-flex;align-items:center;gap:4px;min-height:36px;margin:2px 0;padding:0 12px;border-radius:999px;border:1.5px solid #C7DDF2;background:#fff;color:var(--blue);font-size:13px;font-weight:700;cursor:pointer}
+.row .pn[aria-expanded=true]{background:var(--bluel);border-color:var(--blue)}
+.row .pinbox{grid-column:1/-1;max-width:560px;width:100%;justify-self:center}
+.row .pinbox .ld{font-size:13px;color:var(--sub);padding:8px 0}
+.row .pinbox .fb{display:inline-block;font-size:14px;font-weight:700;color:var(--blue);padding:8px 0}
 @media(max-width:760px){.row{grid-template-columns:76px minmax(0,1fr);gap:4px 14px;padding:16px 10px}.row .c3,.row .c4{grid-column:2}}
 .empty{padding:40px 0;color:var(--sub)}
 .morew{text-align:center;margin-top:32px}
@@ -170,6 +175,7 @@
 
 <script src="../data.js"></script>
 <script src="../fol.js"></script>
+<script src="../pin.js"></script>
 <script src="../icons.js"></script>
 <script>
 {
@@ -223,13 +229,26 @@ function aff(r){
   }
   return out.join("");
 }
+const PIN=(window.LP_PIN&&window.LP_PIN.p)||{};
+let wjs=null;
+const loadW=()=>wjs||(wjs=new Promise((ok,ng)=>{if(window.twttr&&twttr.widgets)return ok();const sc=document.createElement("script");sc.src="https://platform.twitter.com/widgets.js";sc.async=true;sc.charset="utf-8";sc.onload=()=>{const w=()=>window.twttr&&twttr.widgets?ok():setTimeout(w,100);w()};sc.onerror=ng;document.head.appendChild(sc)}));
+$("rows").addEventListener("click",async e=>{
+  const b=e.target.closest(".pn");if(!b)return;
+  const row=b.closest(".row");let box=row.querySelector(".pinbox");
+  if(box){box.remove();b.setAttribute("aria-expanded","false");return}
+  box=document.createElement("div");box.className="pinbox";row.appendChild(box);b.setAttribute("aria-expanded","true");
+  const url=`https://x.com/${b.dataset.h}/status/${b.dataset.id}`;
+  box.innerHTML='<p class="ld">固定ポストを読み込んでいます…</p>';
+  const fb=()=>{box.innerHTML=`<a class="fb" href="${url}" target="_blank" rel="noopener">Xで固定ポストを見る →</a>`};
+  try{await loadW();const el=await twttr.widgets.createTweet(b.dataset.id,box,{lang:"ja",dnt:true,conversation:"none",align:"center"});if(el){box.querySelector(".ld")&&box.querySelector(".ld").remove()}else fb()}catch(err){fb()}
+});
 let shown=60;
 function view(){
   const q=$("q").value.trim().toLowerCase(),p=$("pref").value,k=$("kind").value,s=$("sort").value,lo=$("low").checked;
   let L=R.filter(r=>(!lo||isLow(r))&&(!k||(k==="m"&&r[6])||(k==="c"&&r[8])||(k==="n"&&r[8]&&r[10]!=="現職"))&&(p===""||r[0]===+p)&&(!q||[P[r[0]],r[1],r[2],r[6],r[7],r[8],r[9],r[4]].join(" ").toLowerCase().includes(q)));
   L=[...L].sort(s==="old"?(a,b)=>a[5]-b[5]:s==="few"?(a,b)=>a[13]-b[13]||b[5]-a[5]:s==="pref"?(a,b)=>a[0]-b[0]||(a[6]||a[8]).localeCompare(b[6]||b[8],"ja")||b[5]-a[5]:(a,b)=>b[5]-a[5]);
   $("count").textContent=`${L.length}件`;
-  $("rows").innerHTML=L.length?L.slice(0,shown).map(r=>`<div class="row${isLow(r)?" low":""}"><div class="ym${r[5]>=NEW_FROM?" n":""}">${ym(r[5])}</div><div class="who">${av(r,"s")}<div class="nmw"><span class="nm">${esc(r[1])}</span><span class="kn">${esc(r[2])}</span></div></div><div class="c3">${aff(r)}</div><div class="c4">${isLow(r)?`<span class="chip c">フォロワー${r[13]}人</span>`:""}<a class="xl" href="${xu(r[4])}" target="_blank" rel="noopener">@${esc(r[4])}</a><a class="pf" href="https://new-kokumin.jp/member/${r[3]}" target="_blank" rel="noopener">党サイトのプロフィール</a></div></div>`).join(""):`<p class="empty">該当するアカウントがありません。</p>`;
+  $("rows").innerHTML=L.length?L.slice(0,shown).map(r=>`<div class="row${isLow(r)?" low":""}"><div class="ym${r[5]>=NEW_FROM?" n":""}">${ym(r[5])}</div><div class="who">${av(r,"s")}<div class="nmw"><span class="nm">${esc(r[1])}</span><span class="kn">${esc(r[2])}</span></div></div><div class="c3">${aff(r)}</div><div class="c4">${isLow(r)?`<span class="chip c">フォロワー${r[13]}人</span>`:""}<a class="xl" href="${xu(r[4])}" target="_blank" rel="noopener">@${esc(r[4])}</a>${PIN[r[4]]?`<button class="pn" type="button" data-id="${PIN[r[4]]}" data-h="${esc(r[4])}" aria-expanded="false">📌 固定ポスト</button>`:""}<a class="pf" href="https://new-kokumin.jp/member/${r[3]}" target="_blank" rel="noopener">党サイトのプロフィール</a></div></div>`).join(""):`<p class="empty">該当するアカウントがありません。</p>`;
   $("more").hidden=L.length<=shown;
 }
 ["q","pref","kind","sort","low"].forEach(id=>$(id).addEventListener(id==="q"?"input":"change",()=>{shown=60;view()}));
