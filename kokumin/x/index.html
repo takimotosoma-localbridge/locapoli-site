@@ -47,10 +47,17 @@
 </section>
 
 <style>
+.av{position:relative;flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--bluel);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(11,14,20,.06)}
+.av b{font-size:20px;font-weight:700;color:var(--blue);line-height:1}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.av.ld img{opacity:1}.av.ld b{visibility:hidden}
+.av.s{width:44px;height:44px}.av.s b{font-size:17px}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.who .nmw{min-width:0;display:flex;flex-direction:column}
 .sup{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:40px}
 .sc{background:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:4px;box-shadow:inset 0 4px 0 var(--c,#28B8F0)}
 .sc:nth-child(4n+2){--c:#42A5F5}.sc:nth-child(4n+3){--c:#3088C8}.sc:nth-child(4n+4){--c:#2068B0}
-.sc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.sc .tp{margin-top:10px}
 .sc .nm{font-size:18px;font-weight:700;color:var(--ink)}
 .sc .kn{font-size:12px;color:var(--sub)}
 .sc .as{font-size:13px;color:var(--sub);margin-top:4px}
@@ -74,7 +81,8 @@
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,250px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:32px}
 .nc{scroll-snap-align:start;background:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--text)}
 .nc .when{font-size:13px;font-weight:700;color:var(--blue)}
-.nc .nm{font-size:18px;font-weight:700;color:var(--ink);margin-top:8px}
+.nc .who{margin-top:10px;gap:10px}
+.nc .nm{font-size:18px;font-weight:700;color:var(--ink)}
 .nc .as{font-size:13px;color:var(--sub)}
 .nc .tp{margin-top:6px}
 .nc .h{margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;color:var(--blue);overflow-wrap:anywhere}
@@ -154,6 +162,7 @@
 
 <script src="../data.js"></script>
 <script src="../fol.js"></script>
+<script src="../icons.js"></script>
 <script>
 {
 // R: [都道府県番号, 氏名, かな, slug, X, 開設年月, 現職の議会, 現職の地域, 立候補予定の議会, 立候補の地域, 区分, 投開票日, 推薦, フォロワー数]
@@ -178,14 +187,20 @@ const nw=R.filter(r=>r[5]>=NEW_FROM).sort((a,b)=>b[5]-a[5]);
 $("sN").textContent=nw.length;
 $("asof").textContent=asofF;$("upd").textContent=`（アカウントの一覧は${asof}時点、フォロワー数は${asofF}時点。フォロワー数は1時間ごとに更新しています）`;
 
+const IC=(window.LP_ICON&&window.LP_ICON.i)||{};
+const ini=r=>esc([...String(r[1]).replace(/[\s\u3000]/g,"")][0]||"？");
+const av=(r,sz)=>{const p=IC[r[4]];return `<span class="av${sz?" "+sz:""}" aria-hidden="true"><b>${ini(r)}</b>${p?`<img src="https://pbs.twimg.com/profile_images/${esc(p.replace(/(\.\w+)?$/,m=>(sz==="s"?"_bigger":"_200x200")+m))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}</span>`};
+const avOf=t=>t&&t.tagName==="IMG"&&t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains("av")?t.parentNode:null;
+document.addEventListener("load",e=>{const a=avOf(e.target);if(a)a.classList.add("ld")},true);
+document.addEventListener("error",e=>{const a=avOf(e.target);if(a)e.target.remove()},true);
 const place=r=>`${esc(P[r[0]])}　${esc(r[6]||r[8]+"議員選挙")}`;
 const kindChip=r=>r[6]&&r[8]?'<span class="chip g">議員</span> <span class="chip">立候補予定</span>':r[6]?'<span class="chip g">議員</span>':`<span class="chip">予定候補・${esc(r[10])}</span>`;
 
 // フォロワー300人以下（12人まで表示）
-$("sup").innerHTML=lows.slice(0,12).map(r=>`<div class="sc"><div class="top"><span class="nm">${esc(r[1])}</span>${kindChip(r)}</div><span class="kn">${esc(r[2])}</span><span class="as">${place(r)}</span><span class="fl"><b>${r[13]}</b>フォロワー</span><div class="acts"><a class="h" href="${xu(r[4])}" target="_blank" rel="noopener">@${esc(r[4])}</a><a class="btn p s" href="${fu(r[4])}" target="_blank" rel="noopener">フォローする</a></div></div>`).join("");
+$("sup").innerHTML=lows.slice(0,12).map(r=>`<div class="sc"><div class="who">${av(r)}<div class="nmw"><span class="nm">${esc(r[1])}</span><span class="kn">${esc(r[2])}</span></div></div><div class="tp">${kindChip(r)}</div><span class="as">${place(r)}</span><span class="fl"><b>${r[13]}</b>フォロワー</span><div class="acts"><a class="h" href="${xu(r[4])}" target="_blank" rel="noopener">@${esc(r[4])}</a><a class="btn p s" href="${fu(r[4])}" target="_blank" rel="noopener">フォローする</a></div></div>`).join("");
 
 // 最近Xを始めた人
-$("rail").innerHTML=nw.map(r=>`<a class="nc" href="${xu(r[4])}" target="_blank" rel="noopener"><span class="when">${ym(r[5])} 開設</span><span class="nm">${esc(r[1])}</span><span class="as">${place(r)}</span><span class="tp">${kindChip(r)}</span><span class="h">@${esc(r[4])}</span></a>`).join("");
+$("rail").innerHTML=nw.map(r=>`<a class="nc" href="${xu(r[4])}" target="_blank" rel="noopener"><span class="when">${ym(r[5])} 開設</span><span class="who">${av(r)}<span class="nm">${esc(r[1])}</span></span><span class="as">${place(r)}</span><span class="tp">${kindChip(r)}</span><span class="h">@${esc(r[4])}</span></a>`).join("");
 
 const used=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b);
 $("pref").insertAdjacentHTML("beforeend",used.map(i=>`<option value="${i}">${P[i]}（${R.filter(r=>r[0]===i).length}）</option>`).join(""));
@@ -206,7 +221,7 @@ function view(){
   let L=R.filter(r=>(!lo||isLow(r))&&(!k||(k==="m"&&r[6])||(k==="c"&&r[8])||(k==="n"&&r[8]&&r[10]!=="現職"))&&(p===""||r[0]===+p)&&(!q||[P[r[0]],r[1],r[2],r[6],r[7],r[8],r[9],r[4]].join(" ").toLowerCase().includes(q)));
   L=[...L].sort(s==="old"?(a,b)=>a[5]-b[5]:s==="few"?(a,b)=>a[13]-b[13]||b[5]-a[5]:s==="pref"?(a,b)=>a[0]-b[0]||(a[6]||a[8]).localeCompare(b[6]||b[8],"ja")||b[5]-a[5]:(a,b)=>b[5]-a[5]);
   $("count").textContent=`${L.length}件`;
-  $("rows").innerHTML=L.length?L.slice(0,shown).map(r=>`<div class="row${isLow(r)?" low":""}"><div class="ym${r[5]>=NEW_FROM?" n":""}">${ym(r[5])}</div><div><span class="nm">${esc(r[1])}</span><span class="kn">${esc(r[2])}</span></div><div class="c3">${aff(r)}</div><div class="c4">${isLow(r)?`<span class="chip c">フォロワー${r[13]}人</span>`:""}<a class="xl" href="${xu(r[4])}" target="_blank" rel="noopener">@${esc(r[4])}</a><a class="pf" href="https://new-kokumin.jp/member/${r[3]}" target="_blank" rel="noopener">党サイトのプロフィール</a></div></div>`).join(""):`<p class="empty">該当するアカウントがありません。</p>`;
+  $("rows").innerHTML=L.length?L.slice(0,shown).map(r=>`<div class="row${isLow(r)?" low":""}"><div class="ym${r[5]>=NEW_FROM?" n":""}">${ym(r[5])}</div><div class="who">${av(r,"s")}<div class="nmw"><span class="nm">${esc(r[1])}</span><span class="kn">${esc(r[2])}</span></div></div><div class="c3">${aff(r)}</div><div class="c4">${isLow(r)?`<span class="chip c">フォロワー${r[13]}人</span>`:""}<a class="xl" href="${xu(r[4])}" target="_blank" rel="noopener">@${esc(r[4])}</a><a class="pf" href="https://new-kokumin.jp/member/${r[3]}" target="_blank" rel="noopener">党サイトのプロフィール</a></div></div>`).join(""):`<p class="empty">該当するアカウントがありません。</p>`;
   $("more").hidden=L.length<=shown;
 }
 ["q","pref","kind","sort","low"].forEach(id=>$(id).addEventListener(id==="q"?"input":"change",()=>{shown=60;view()}));
