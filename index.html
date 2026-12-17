@@ -508,6 +508,7 @@ $("form").addEventListener("submit",e=>{
   if(!$("agree").checked){done.textContent="プライバシーポリシーへの同意にチェックしてください。";return}
   const needs=[...f.querySelectorAll("input[name=need]:checked")].map(x=>x.value).join("・")||"（未選択）";
   const body=`ご用件：${needs}\nお名前：${f.name.value}\n議員名・陣営名：${f.camp.value}\n予定している選挙：${f.elec.value}\n選挙の時期：${f.when.value}\nメール：${f.email.value}\n電話：${f.tel.value}\nシミュレーターで選択中：${$("selNames").textContent}\n概算（初期・税込）：${$("one").textContent}円〜／月額：${$("mon").textContent}円〜\n\nご相談内容：\n${f.body.value}`;
+  try{if(typeof window.gtag==="function")gtag("event","consult_submit",{needs})}catch(_){}
   location.href="mailto:takimoto.soma@localbridge.jp?subject="+encodeURIComponent("【ろかぽり】見積もり・相談 "+f.name.value)+"&body="+encodeURIComponent(body);
   done.textContent="メールアプリで送信内容を開きました。開かない場合は takimoto.soma@localbridge.jp まで直接お送りください。";
 });
