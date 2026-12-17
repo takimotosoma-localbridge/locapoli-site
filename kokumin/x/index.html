@@ -91,19 +91,38 @@
 .trtab button{font:inherit;font-size:14px;font-weight:700;min-height:42px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--blue);cursor:pointer}
 .trtab button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(32,104,176,.16)}
 .trp{font-size:13px;color:var(--sub);margin-top:12px;line-height:1.7}
-.trk{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:860px){.trk{grid-template-columns:1fr}}
-.tk{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px 14px;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:inset 0 0 0 1px var(--line)}
-.tk .rk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:700;color:var(--blue);background:var(--bluel)}
+.trk{list-style:none;margin:16px 0 0;padding:4px 0;background:#fff;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.tk{display:grid;grid-template-columns:34px minmax(150px,240px) minmax(0,1fr) auto;grid-template-areas:"rk who gx fo";align-items:center;gap:6px 16px;padding:12px 20px;border-top:1px solid var(--line);cursor:default;outline:none}
+.tk:first-child{border-top:0}
+.tk:hover,.tk.on,.tk:focus-visible{background:var(--b50)}
+.tk:focus-visible{box-shadow:inset 0 0 0 2px var(--b500)}
+.tk .rk{grid-area:rk;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:700;color:var(--blue);background:var(--bluel)}
 .tk:nth-child(-n+3) .rk{background:var(--grad);color:#fff}
-.tk .who{min-width:0;gap:10px}
-.tk .nm{font-size:16px;font-weight:700;color:var(--ink);line-height:1.4}
-.tk .as{display:block;font-size:12.5px;color:var(--sub);line-height:1.5}
-.tk .tv{text-align:right;line-height:1.25;white-space:nowrap}
-.tk .tv b{display:block;font-size:24px;color:var(--blue)}
-.tk .tv small{display:block;font-size:12px;color:var(--sub)}
-.tk .ac{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.tk .h{font-size:13px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.tk .who{grid-area:who;min-width:0;gap:10px}
+.tk .nm{font-size:15px;font-weight:700;color:var(--ink);line-height:1.4;text-decoration:none}
+.tk .nm:hover{text-decoration:underline;text-underline-offset:3px}
+.tk .as{display:block;font-size:12px;color:var(--sub);line-height:1.5}
+.tk .gx{grid-area:gx;display:flex;align-items:center;gap:16px;min-width:0}
+.tk .bw{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.tk .bar{flex:none;display:block;height:14px;min-width:3px;width:calc((100% - 96px) * var(--p));border-radius:0 4px 4px 0;background:var(--blue)}
+.tk .bv{flex:none;font-size:16px;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tk .sp{flex:none;display:block;width:96px;height:30px;overflow:visible}
+.tk .fo{grid-area:fo}
+.trkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:12.5px;color:var(--sub)}
+.trkey span{display:inline-flex;align-items:center;gap:6px}
+.trkey i{display:inline-block;width:18px;height:10px;border-radius:0 3px 3px 0;background:var(--blue)}
+.trkey svg{width:22px;height:10px}
+.trtip{position:fixed;z-index:60;max-width:260px;padding:10px 14px;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(11,42,79,.18),0 0 0 1px rgba(11,14,20,.06);pointer-events:none;line-height:1.55}
+.trtip b{display:block;font-size:18px;color:var(--ink)}
+.trtip .tn{display:block;font-size:13px;font-weight:700;color:var(--sub)}
+.trtip .td{display:block;font-size:12.5px;color:var(--text);font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+  .tk{grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"rk who fo" ". gx gx";gap:8px 12px;padding:12px 14px}
+  .tk .rk{width:30px;height:30px;font-size:15px}
+  .tk .gx{gap:12px}
+  .tk .sp{width:76px}
+  .tk .bar{width:calc((100% - 72px) * var(--p))}
+}
 .trn{grid-column:1/-1;padding:22px;background:var(--b50);border-radius:16px;color:var(--sub);font-size:14px}
 @media(max-width:560px){.tk{padding:14px;gap:6px 10px}.tk .tv b{font-size:21px}}
 .trmore{display:none;margin-top:12px}
@@ -116,6 +135,7 @@
     <p class="lead">この1週間でフォロワーがぐっと増えた議員・予定候補者です。頑張りが数字に表れ始めた人を、フォローでさらに後押ししよう。</p>
     <div class="trtab" role="group" aria-label="並べ方"><button type="button" data-m="n" aria-pressed="true">増えた人数</button><button type="button" data-m="r" aria-pressed="false">伸び率</button></div>
     <p class="trp" id="trp">集計しています…</p>
+    <p class="trkey" id="trkey" hidden><span><i aria-hidden="true"></i><em id="trkb" style="font-style:normal">増えた人数</em></span><span><svg viewBox="0 0 22 10" aria-hidden="true"><polyline points="1,9 8,6 14,7 21,1" fill="none" stroke="#2068B0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>この1週間のふえ方（日ごと）</span></p>
     <ol class="trk cut" id="trk"></ol>
     <button class="btn s trmore" id="trmore" type="button">6位から10位も見る</button>
     <p class="hint" style="margin-top:16px;font-size:12.5px;line-height:1.7">フォロワー1,000人未満の人が対象です。伸び率は、はじめのフォロワーが30人以上の人で計算しています。フォロワー数はXのプロフィールから自動で集計しています。</p>
@@ -328,7 +348,7 @@ async function getBase(){
   try{localStorage.setItem(key,JSON.stringify(c))}catch(e){}
   return c;
 }
-let BASE=null,MODE="n";
+let BASE=null,MODE="n",HIST=null,CUR=[];
 function pick(){
   const out=[];
   for(const r of R){
@@ -341,17 +361,74 @@ function pick(){
   return out.sort((a,b)=>b.inc-a.inc||b.rate-a.rate).slice(0,TOP);
 }
 const pct=x=>x>=10?Math.round(x*100).toLocaleString()+"%":(Math.round(x*1000)/10)+"%";
+const fmtD=t=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(t||"");return m?`${+m[2]}/${+m[3]}`:""};
+function series(x){
+  const h=x.r[4],pts=[{t:BASE.t,v:0}];
+  if(HIST)for(const p of HIST){const v=p.f[h];if(typeof v==="number"&&p.t>BASE.t&&p.t<F.t)pts.push({t:p.t,v:v-x.b})}
+  pts.push({t:F.t,v:x.inc});return pts;
+}
+function spark(x){
+  if(!HIST)return"";
+  const S=series(x);if(S.length<3)return"";
+  const W=96,H=30,pd=4,t0=jst(S[0].t),t1=jst(S[S.length-1].t),vs=S.map(p=>p.v),mn=Math.min(0,...vs),mx=Math.max(1,...vs);
+  const X=t=>pd+(jst(t)-t0)/Math.max(1,t1-t0)*(W-pd*2),Y=v=>H-pd-(v-mn)/((mx-mn)||1)*(H-pd*2);
+  const e=S[S.length-1];
+  return `<svg class="sp" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${S.map(p=>X(p.t).toFixed(1)+","+Y(p.v).toFixed(1)).join(" ")}" fill="none" stroke="#2068B0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(e.t).toFixed(1)}" cy="${Y(e.v).toFixed(1)}" r="4" fill="#2068B0" stroke="#fff" stroke-width="2"/></svg>`;
+}
 function render(){
   if(!BASE)return;
   $("trp").textContent=BASE.src==="git"?(BASE.full?`${fmt(BASE.t)} 〜 ${fmt(F.t)} の1週間の増加です。`:`記録を始めた${fmt(BASE.t)}から、${fmt(F.t)}までの増加です。1週間分たまると、直近1週間で集計します。`):`${fmt(BASE.t)}から、${fmt(F.t)}までの増加です。`;
-  const L=pick();
+  const L=pick();CUR=L;hideTip();
   $("trmore").hidden=L.length<=5;
-  $("trk").innerHTML=L.length?L.map((x,i)=>{const r=x.r;return `<li class="tk"><span class="rk">${i+1}</span><div class="who">${av(r)}<div class="nmw"><span class="nm">${esc(r[1])}</span><span class="as">${place(r)}</span></div></div><div class="tv">${MODE==="r"?`<b>+${pct(x.rate)}</b><small>+${x.inc.toLocaleString()}人・${x.c.toLocaleString()}人に</small>`:`<b>+${x.inc.toLocaleString()}人</b><small>${x.c.toLocaleString()}人・+${pct(x.rate)}</small>`}</div><div class="ac"><a class="h" href="${xu(r[4])}" target="_blank" rel="noopener">@${esc(r[4])}</a><a class="btn p s" href="${fu(r[4])}" target="_blank" rel="noopener" data-rk="${i+1}">フォローする</a></div></li>`}).join(""):`<li class="trn">${MODE==="r"?"伸び率で並べられるほどの動きは、まだありません。":"まだ大きな動きはありません。"}</li>`;
+  $("trkey").hidden=!L.length;$("trkb").textContent=MODE==="r"?"伸び率":"増えた人数";
+  $("trkey").lastElementChild.hidden=!HIST;
+  const mx=L.length?Math.max(...L.map(x=>MODE==="r"?x.rate:x.inc)):1;
+  $("trk").innerHTML=L.length?L.map((x,i)=>{const r=x.r,v=MODE==="r"?x.rate:x.inc;return `<li class="tk" tabindex="0" data-i="${i}" aria-label="${i+1}位 ${esc(r[1])} ${MODE==="r"?"伸び率 +"+pct(x.rate):"+"+x.inc.toLocaleString()+"人"}"><span class="rk">${i+1}</span><div class="who">${av(r)}<div class="nmw"><a class="nm" href="${xu(r[4])}" target="_blank" rel="noopener">${esc(r[1])}</a><span class="as">${place(r)}</span></div></div><div class="gx"><div class="bw"><span class="bar" style="--p:${(v/mx).toFixed(4)}" aria-hidden="true"></span><b class="bv">+${MODE==="r"?pct(x.rate):x.inc.toLocaleString()+"人"}</b></div>${spark(x)}</div><a class="btn p s fo" href="${fu(r[4])}" target="_blank" rel="noopener" data-rk="${i+1}">フォロー</a></li>`}).join(""):`<li class="trn">${MODE==="r"?"伸び率で並べられるほどの動きは、まだありません。":"まだ大きな動きはありません。"}</li>`;
+}
+/* 行に合わせて出す説明（ホバー・フォーカス・タップ） */
+const tip=document.createElement("div");tip.className="trtip";tip.setAttribute("role","tooltip");tip.hidden=true;document.body.appendChild(tip);
+function hideTip(){tip.hidden=true;document.querySelectorAll("#trk .tk.on").forEach(t=>t.classList.remove("on"))}
+function showTip(li){
+  const x=CUR[+li.dataset.i];if(!x||!BASE)return;
+  const mk=(tag,cls,tx)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=tx;return e};
+  tip.replaceChildren(mk("b","",MODE==="r"?`+${pct(x.rate)}`:`+${x.inc.toLocaleString()}人`),mk("span","tn",String(x.r[1])),mk("span","td",`${x.b.toLocaleString()}人（${fmtD(BASE.t)}）→ ${x.c.toLocaleString()}人（${fmtD(F.t)}）`),mk("span","td",MODE==="r"?`増えた人数 +${x.inc.toLocaleString()}人`:`伸び率 +${pct(x.rate)}`));
+  tip.hidden=false;
+  const rb=(li.querySelector(".bar")||li).getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+  let left=rb.right+12,top=rb.top+rb.height/2-th/2;
+  if(left+tw>innerWidth-8)left=Math.max(8,Math.min(innerWidth-8-tw,rb.left));
+  if(left+tw>innerWidth-8||left<8)left=8;
+  if(left<rb.right&&left+tw>rb.left)top=rb.top-th-10;
+  if(top<8)top=rb.bottom+10;
+  tip.style.left=left+"px";tip.style.top=top+"px";
+  document.querySelectorAll("#trk .tk.on").forEach(t=>t!==li&&t.classList.remove("on"));li.classList.add("on");
+}
+$("trk").addEventListener("pointerover",e=>{if(e.pointerType==="touch")return;const li=e.target.closest(".tk[data-i]");if(li)showTip(li)});
+$("trk").addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")hideTip()});
+let lastPT="";$("trk").addEventListener("pointerdown",e=>{lastPT=e.pointerType;setTimeout(()=>{lastPT=""},700)});
+$("trk").addEventListener("focusin",e=>{if(lastPT)return;const li=e.target.closest(".tk[data-i]");if(li&&e.target===li)showTip(li)});
+$("trk").addEventListener("focusout",()=>hideTip());
+$("trk").addEventListener("click",e=>{if(e.target.closest("a"))return;const li=e.target.closest(".tk[data-i]");if(!li)return;if(li.classList.contains("on")&&!tip.hidden)hideTip();else showTip(li)});
+addEventListener("scroll",()=>{if(!tip.hidden)hideTip()},{passive:true});
+/* 日ごとの推移（GitHubの履歴から1日1つずつ） */
+async function getHist(){
+  const key="lp_trend_hist_v1";
+  try{const c=JSON.parse(localStorage.getItem(key)||"null");if(c&&c.cur===F.t&&c.base===BASE.t&&Date.now()-c.at<3*3600e3&&Array.isArray(c.p))return c.p}catch(e){}
+  const since=new Date(jst(BASE.t)+60e3).toISOString();
+  const r=await fetch(`https://api.github.com/repos/${REPO}/commits?path=kokumin/fol.js&since=${encodeURIComponent(since)}&per_page=100`,{headers:{Accept:"application/vnd.github+json"}});
+  if(!r.ok)throw new Error("api "+r.status);
+  const L=await r.json();if(!Array.isArray(L))throw new Error("format");
+  const byDay=new Map();
+  for(const c of L){const d=new Date(Date.parse(c.commit.committer.date)+9*3600e3).toISOString().slice(0,10);if(!byDay.has(d))byDay.set(d,c.sha)}
+  const shas=[...byDay.entries()].sort((a,b)=>a[0]<b[0]?-1:1).slice(-8).map(x=>x[1]);
+  const got=await Promise.all(shas.map(sha=>fetch(`https://raw.githubusercontent.com/${REPO}/${sha}/kokumin/fol.js`).then(x=>x.ok?x.text():null).then(t=>{try{return t?parseFol(t):null}catch(e){return null}}).catch(()=>null)));
+  const p=got.filter(Boolean).map(o=>({t:o.t,f:o.f})).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);
+  try{localStorage.setItem(key,JSON.stringify({cur:F.t,base:BASE.t,at:Date.now(),p}))}catch(e){}
+  return p;
 }
 $("trmore").addEventListener("click",()=>{$("trk").classList.remove("cut")});
 document.querySelector(".trtab").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;MODE=b.dataset.m;document.querySelectorAll(".trtab button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()});
 $("trk").addEventListener("click",e=>{const a=e.target.closest("a[data-rk]");if(a){try{window.gtag&&gtag("event","trend_follow",{mode:MODE,rank:+a.dataset.rk})}catch(_){}}});
-getBase().catch(()=>B0&&B0.f?{t:B0.t,f:B0.f,full:false,src:"data"}:null).then(b=>{BASE=b;if(b)render();else{$("trp").textContent="いまは集計を表示できません。";}});
+getBase().catch(()=>B0&&B0.f?{t:B0.t,f:B0.f,full:false,src:"data"}:null).then(b=>{BASE=b;if(b){render();if(b.src==="git")getHist().then(p=>{if(p&&p.length){HIST=p;render()}}).catch(()=>{})}else{$("trp").textContent="いまは集計を表示できません。";}});
 }
 </script>
 </body>
