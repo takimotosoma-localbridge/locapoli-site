@@ -126,6 +126,29 @@
 .trn{grid-column:1/-1;padding:22px;background:var(--b50);border-radius:16px;color:var(--sub);font-size:14px}
 @media(max-width:560px){.tk{padding:14px;gap:6px 10px}.tk .tv b{font-size:21px}}
 .trmore{display:none;margin-top:12px}
+.trbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:28px}
+.trbar .trtab{margin-top:0}
+.trg button{padding:0 18px}
+.tk .bv small{font-size:12px;font-weight:700;color:var(--sub);margin:0 1px}
+.ops{margin-top:36px}
+.opsh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.opsh b{font-size:16px;color:var(--ink)}
+.opsh span{font-size:13px;color:var(--sub)}
+.opsl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.opc{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"av who fo" ". on on";align-items:center;gap:8px 14px;padding:16px 18px;background:#fff;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}
+.opc .av{grid-area:av}
+.opc .nmw{grid-area:who;min-width:0}
+.opc .nm{font-size:15px;font-weight:700;color:var(--ink);line-height:1.4;text-decoration:none}
+.opc .nm:hover{text-decoration:underline;text-underline-offset:3px}
+.opc .as{display:block;font-size:12px;color:var(--sub);line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.opc .fo{grid-area:fo}
+.opc .on{grid-area:on;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;min-width:0}
+.opc .on b{font-size:24px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.opc .on b small{font-size:13px;margin-left:2px;color:var(--sub)}
+.opc .od{font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.opc .od i{font-style:normal;font-weight:500;font-size:12.5px;color:var(--sub);margin-left:4px}
+.opc .sp{flex:none;display:block;width:96px;height:30px;overflow:visible}
+@media(max-width:760px){.opsl{grid-template-columns:1fr}.opc{padding:14px}}
 @media(max-width:860px){.trk.cut .tk:nth-child(n+6){display:none}.trk.cut+.trmore{display:inline-flex}}
 </style>
 <section class="sec" id="trend">
@@ -133,12 +156,13 @@
     <p class="label">TREND</p>
     <h2>今週の勢い</h2>
     <p class="lead">この1週間でフォロワーがぐっと増えた議員・予定候補者です。頑張りが数字に表れ始めた人を、フォローでさらに後押ししよう。</p>
-    <div class="trtab" role="group" aria-label="並べ方"><button type="button" data-m="n" aria-pressed="true">増えた人数</button><button type="button" data-m="r" aria-pressed="false">伸び率</button></div>
+    <div class="trbar"><div class="trtab trg" role="group" aria-label="対象"><button type="button" data-g="l" aria-pressed="true">地方議員・予定候補者</button><button type="button" data-g="n" aria-pressed="false">国会議員</button></div><div class="trtab trm" role="group" aria-label="並べ方"><button type="button" data-m="n" aria-pressed="true">増えた人数</button><button type="button" data-m="r" aria-pressed="false">伸び率</button></div></div>
     <p class="trp" id="trp">集計しています…</p>
     <p class="trkey" id="trkey" hidden><span><i aria-hidden="true"></i><em id="trkb" style="font-style:normal">増えた人数</em></span><span><svg viewBox="0 0 22 10" aria-hidden="true"><polyline points="1,9 8,6 14,7 21,1" fill="none" stroke="#2068B0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>この1週間のふえ方（日ごと）</span></p>
     <ol class="trk cut" id="trk"></ol>
     <button class="btn s trmore" id="trmore" type="button">6位から10位も見る</button>
-    <p class="hint" style="margin-top:16px;font-size:12.5px;line-height:1.7">フォロワー1,000人未満の人が対象です。伸び率は、はじめのフォロワーが30人以上の人で計算しています。フォロワー数はXのプロフィールから自動で集計しています。</p>
+    <p class="hint" id="trhint" style="margin-top:16px;font-size:12.5px;line-height:1.7">フォロワー1,000人未満の人が対象です。伸び率は、はじめのフォロワーが30人以上の人で計算しています。フォロワー数はXのプロフィールから自動で集計しています。</p>
+    <div class="ops" id="ops" hidden><p class="opsh"><b>運営のフォロワー数</b><span>ろかぽりを運営している2つのアカウントも、同じように数えています。</span></p><div class="opsl" id="opsl"></div></div>
   </div>
 </section>
 
@@ -320,8 +344,10 @@ view();
 {
 // 今週の勢い：fol.js の1週間前の版（GitHubの履歴）と今の値をくらべる
 const D=window.LP_DATA,P=D.P,R=D.R,F=window.LP_FOL||{t:"",f:{}},B0=window.LP_BASE0||null;
+// 国会議員と運営のアカウント（data.js の X）。Xt は追加したときのフォロワー数の時刻
+const XR=Array.isArray(D.X)?D.X:[],NX=XR.filter(r=>r[0]==="国会"),OX=XR.filter(r=>r[0]==="運営"),XT=D.Xt||"";
 const REPO="takimotosoma-localbridge/locapoli-site",FIRST="6734188016ba60acf1d6c70ac598a47199b66840";
-const CAP=1000,DAYS=7,MINB=30,MINR=3,TOP=10;
+const CAP=1000,DAYS=7,MINB=30,MINR=3,TOP=10,ROUND=10000;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const xu=h=>"https://x.com/"+encodeURIComponent(h);
@@ -329,11 +355,13 @@ const fu=h=>"https://x.com/intent/follow?screen_name="+encodeURIComponent(h);
 const IC=(window.LP_ICON&&window.LP_ICON.i)||{};
 const ini=r=>esc([...String(r[1]).replace(/[\s\u3000]/g,"")][0]||"？");
 const av=r=>{const p=IC[r[4]];return `<span class="av s" aria-hidden="true"><b>${ini(r)}</b>${p?`<img src="https://pbs.twimg.com/profile_images/${esc(p.replace(/(\.\w+)?$/,m=>"_bigger"+m))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}</span>`};
-const place=r=>`${esc(P[r[0]])}　${esc(r[6]||r[8]+"議員選挙")}`;
-const jst=s=>{const m=/^(\d{4})-(\d{2})-(\d{2}) (\d{1,2}):(\d{2})/.exec(s||"");return m?Date.UTC(+m[1],m[2]-1,+m[3],m[4]-9,+m[5]):NaN};
+const isX=r=>typeof r[0]==="string";
+const place=r=>isX(r)?`${esc(r[5])}　${esc(r[6])}`:`${esc(P[r[0]])}　${esc(r[6]||r[8]+"議員選挙")}`;
+const jst=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})(?: (\d{1,2}):(\d{2}))?/.exec(s||"");return m?Date.UTC(+m[1],m[2]-1,+m[3],(m[4]===undefined?0:+m[4])-9,m[5]===undefined?0:+m[5]):NaN};
 const fmt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})(?: (\d{1,2}):(\d{2}))?/.exec(s||"");return m?`${+m[2]}月${+m[3]}日${m[4]!==undefined?` ${+m[4]}:${m[5]}`:""}`:""};
+const fmtS=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})(?: (\d{1,2}):(\d{2}))?/.exec(s||"");return m?`${+m[2]}/${+m[3]}${m[4]!==undefined?` ${+m[4]}:${m[5]}`:""}`:""};
 const parseFol=tx=>{const s=tx.indexOf("LP_FOL=");if(s<0)throw new Error("format");const e=tx.indexOf("};",s);const o=JSON.parse(tx.slice(s+7,e+1));if(!o||!o.f)throw new Error("format");return o};
-const cur=r=>F.f&&typeof F.f[r[4]]==="number"?F.f[r[4]]:r[13];
+const cur=r=>F.f&&typeof F.f[r[4]]==="number"?F.f[r[4]]:(isX(r)?r[7]:r[13]);
 async function getBase(){
   const key="lp_trend_v1";
   try{const c=JSON.parse(localStorage.getItem(key)||"null");if(c&&c.cur===F.t&&Date.now()-c.at<3*3600e3&&c.f)return c}catch(e){}
@@ -348,23 +376,36 @@ async function getBase(){
   try{localStorage.setItem(key,JSON.stringify(c))}catch(e){}
   return c;
 }
-let BASE=null,MODE="n",HIST=null,CUR=[];
+let BASE=null,MODE="n",GRP="l",HIST=null,CUR=[];
+/* くらべる元：1週間前の版にあればそれ。なければ、記録を始めた時点（追加したときの数か、履歴で最初に出てきた版） */
+function baseOf(r){
+  const h=r[4];
+  if(typeof BASE.f[h]==="number")return{v:BASE.f[h],t:BASE.t};
+  const c=[];
+  if(isX(r)&&typeof r[7]==="number"&&XT&&XT>=BASE.t)c.push({v:r[7],t:XT});
+  if(HIST)for(const p of HIST){if(p.t>BASE.t&&typeof p.f[h]==="number"){c.push({v:p.f[h],t:p.t});break}}
+  c.sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);
+  return c[0]||null;
+}
 function pick(){
-  const out=[];
-  for(const r of R){
-    const b=BASE.f[r[4]],c=cur(r);
-    if(typeof b!=="number"||typeof c!=="number"||b<0||b>=CAP)continue;
-    const inc=c-b;if(inc<=0)continue;
-    out.push({r,b,c,inc,rate:b>0?inc/b:0});
+  const out=[],L=GRP==="n"?NX:R;
+  for(const r of L){
+    const bb=baseOf(r),c=cur(r);
+    if(!bb||typeof bb.v!=="number"||typeof c!=="number"||bb.v<0||!(bb.t<F.t))continue;
+    if(GRP==="l"&&bb.v>=CAP)continue;
+    if(GRP==="n"&&(bb.v>=ROUND||c>=ROUND))continue;   // 1万人以上はXの表示が丸められるので数えない
+    const b=bb.v,inc=c-b;if(inc<=0)continue;
+    out.push({r,b,bt:bb.t,c,inc,rate:b>0?inc/b:0,ap:false});
   }
   if(MODE==="r")return out.filter(x=>x.b>=MINB&&x.inc>=MINR).sort((a,b)=>b.rate-a.rate||b.inc-a.inc).slice(0,TOP);
   return out.sort((a,b)=>b.inc-a.inc||b.rate-a.rate).slice(0,TOP);
 }
 const pct=x=>x>=10?Math.round(x*100).toLocaleString()+"%":(Math.round(x*1000)/10)+"%";
 const fmtD=t=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(t||"");return m?`${+m[2]}/${+m[3]}`:""};
+const val=x=>MODE==="r"?`+${x.ap?"約":""}${pct(x.rate)}`:`+${x.ap?"約":""}${x.inc.toLocaleString()}人`;
 function series(x){
-  const h=x.r[4],pts=[{t:BASE.t,v:0}];
-  if(HIST)for(const p of HIST){const v=p.f[h];if(typeof v==="number"&&p.t>BASE.t&&p.t<F.t)pts.push({t:p.t,v:v-x.b})}
+  const h=x.r[4],pts=[{t:x.bt,v:0}];
+  if(HIST)for(const p of HIST){const v=p.f[h];if(typeof v==="number"&&p.t>x.bt&&p.t<F.t)pts.push({t:p.t,v:v-x.b})}
   pts.push({t:F.t,v:x.inc});return pts;
 }
 function spark(x){
@@ -375,15 +416,37 @@ function spark(x){
   const e=S[S.length-1];
   return `<svg class="sp" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${S.map(p=>X(p.t).toFixed(1)+","+Y(p.v).toFixed(1)).join(" ")}" fill="none" stroke="#2068B0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(e.t).toFixed(1)}" cy="${Y(e.v).toFixed(1)}" r="4" fill="#2068B0" stroke="#fff" stroke-width="2"/></svg>`;
 }
+const HL="フォロワー1,000人未満の人が対象です。伸び率は、はじめのフォロワーが30人以上の人で計算しています。フォロワー数はXのプロフィールから自動で集計しています。";
+const HN="国民民主党の衆議院議員・参議院議員のうち、Xアカウントがあり、フォロワーが1万人未満の人が対象です（1万人以上の人は、Xの表示が「2.1万」のように丸められていて、増えた人数を正しく数えられないため）。伸び率は、はじめのフォロワーが30人以上の人で計算しています。";
+function period(){
+  if(GRP==="n"){
+    let st=null;for(const r of NX){const b=baseOf(r);if(b&&(st===null||b.t<st))st=b.t}
+    if(st&&st>BASE.t)return st<F.t?`国会議員は${fmt(st)}から記録を始めました。${fmt(F.t)}までの増加です。1週間分たまると、直近1週間で集計します。`:`国会議員は${fmt(st)}から記録を始めました。次の集計（約3時間ごと）から、増えた人数が出ます。`;
+  }
+  return BASE.src==="git"?(BASE.full?`${fmt(BASE.t)} 〜 ${fmt(F.t)} の1週間の増加です。`:`記録を始めた${fmt(BASE.t)}から、${fmt(F.t)}までの増加です。1週間分たまると、直近1週間で集計します。`):`${fmt(BASE.t)}から、${fmt(F.t)}までの増加です。`;
+}
 function render(){
   if(!BASE)return;
-  $("trp").textContent=BASE.src==="git"?(BASE.full?`${fmt(BASE.t)} 〜 ${fmt(F.t)} の1週間の増加です。`:`記録を始めた${fmt(BASE.t)}から、${fmt(F.t)}までの増加です。1週間分たまると、直近1週間で集計します。`):`${fmt(BASE.t)}から、${fmt(F.t)}までの増加です。`;
+  $("trp").textContent=period();
+  $("trhint").textContent=GRP==="n"?HN:HL;
   const L=pick();CUR=L;hideTip();
   $("trmore").hidden=L.length<=5;
   $("trkey").hidden=!L.length;$("trkb").textContent=MODE==="r"?"伸び率":"増えた人数";
   $("trkey").lastElementChild.hidden=!HIST;
   const mx=L.length?Math.max(...L.map(x=>MODE==="r"?x.rate:x.inc)):1;
-  $("trk").innerHTML=L.length?L.map((x,i)=>{const r=x.r,v=MODE==="r"?x.rate:x.inc;return `<li class="tk" tabindex="0" data-i="${i}" aria-label="${i+1}位 ${esc(r[1])} ${MODE==="r"?"伸び率 +"+pct(x.rate):"+"+x.inc.toLocaleString()+"人"}"><span class="rk">${i+1}</span><div class="who">${av(r)}<div class="nmw"><a class="nm" href="${xu(r[4])}" target="_blank" rel="noopener">${esc(r[1])}</a><span class="as">${place(r)}</span></div></div><div class="gx"><div class="bw"><span class="bar" style="--p:${(v/mx).toFixed(4)}" aria-hidden="true"></span><b class="bv">+${MODE==="r"?pct(x.rate):x.inc.toLocaleString()+"人"}</b></div>${spark(x)}</div><a class="btn p s fo" href="${fu(r[4])}" target="_blank" rel="noopener" data-rk="${i+1}">フォロー</a></li>`}).join(""):`<li class="trn">${MODE==="r"?"伸び率で並べられるほどの動きは、まだありません。":"まだ大きな動きはありません。"}</li>`;
+  const none=GRP==="n"?"国会議員は記録を始めたばかりです。次の集計から、増えた人がここに出ます。":(MODE==="r"?"伸び率で並べられるほどの動きは、まだありません。":"まだ大きな動きはありません。");
+  $("trk").innerHTML=L.length?L.map((x,i)=>{const r=x.r,v=MODE==="r"?x.rate:x.inc;return `<li class="tk" tabindex="0" data-i="${i}" aria-label="${i+1}位 ${esc(r[1])} ${MODE==="r"?"伸び率 ":""}${esc(val(x))}"><span class="rk">${i+1}</span><div class="who">${av(r)}<div class="nmw"><a class="nm" href="${xu(r[4])}" target="_blank" rel="noopener">${esc(r[1])}</a><span class="as">${place(r)}</span></div></div><div class="gx"><div class="bw"><span class="bar" style="--p:${(v/mx).toFixed(4)}" aria-hidden="true"></span><b class="bv">${x.ap?`+<small>約</small>${MODE==="r"?pct(x.rate):x.inc.toLocaleString()+"人"}`:esc(val(x))}</b></div>${spark(x)}</div><a class="btn p s fo" href="${fu(r[4])}" target="_blank" rel="noopener" data-rk="${i+1}">フォロー</a></li>`}).join(""):`<li class="trn">${none}</li>`;
+}
+/* 運営のフォロワー数 */
+function renderOps(){
+  if(!OX.length){$("ops").hidden=true;return}
+  $("ops").hidden=false;
+  $("opsl").innerHTML=OX.map(r=>{
+    const c=cur(r),bb=BASE?baseOf(r):null,ok=!!(bb&&bb.t<F.t&&typeof c==="number"),d=ok?c-bb.v:0;
+    const since=ok?(bb.t===BASE.t&&BASE.full?"この1週間":`${fmtS(bb.t)}から`):"";
+    const sp=ok?spark({r,b:bb.v,bt:bb.t,inc:d}):"";
+    return `<div class="opc">${av(r)}<div class="nmw"><a class="nm" href="${xu(r[4])}" target="_blank" rel="noopener">${esc(r[1])}</a><span class="as">@${esc(r[4])}・${esc(r[6])}</span></div><a class="btn s fo" href="${fu(r[4])}" target="_blank" rel="noopener" data-op="${esc(r[4])}">フォロー</a><div class="on"><b>${typeof c==="number"?c.toLocaleString():"–"}<small>人</small></b>${ok?`<span class="od">${d>=0?"+":"−"}${Math.abs(d).toLocaleString()}人<i>（${since}）</i></span>`:`<span class="od"><i>${fmtS(XT)}から記録を始めました</i></span>`}${sp}</div></div>`;
+  }).join("");
 }
 /* 行に合わせて出す説明（ホバー・フォーカス・タップ） */
 const tip=document.createElement("div");tip.className="trtip";tip.setAttribute("role","tooltip");tip.hidden=true;document.body.appendChild(tip);
@@ -391,7 +454,8 @@ function hideTip(){tip.hidden=true;document.querySelectorAll("#trk .tk.on").forE
 function showTip(li){
   const x=CUR[+li.dataset.i];if(!x||!BASE)return;
   const mk=(tag,cls,tx)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=tx;return e};
-  tip.replaceChildren(mk("b","",MODE==="r"?`+${pct(x.rate)}`:`+${x.inc.toLocaleString()}人`),mk("span","tn",String(x.r[1])),mk("span","td",`${x.b.toLocaleString()}人（${fmtD(BASE.t)}）→ ${x.c.toLocaleString()}人（${fmtD(F.t)}）`),mk("span","td",MODE==="r"?`増えた人数 +${x.inc.toLocaleString()}人`:`伸び率 +${pct(x.rate)}`));
+  const ap=x.ap?"約":"";
+  tip.replaceChildren(mk("b","",val(x)),mk("span","tn",String(x.r[1])),mk("span","td",`${ap}${x.b.toLocaleString()}人（${fmtS(x.bt)}）→ ${ap}${x.c.toLocaleString()}人（${fmtS(F.t)}）`),mk("span","td",MODE==="r"?`増えた人数 +${ap}${x.inc.toLocaleString()}人`:`伸び率 +${ap}${pct(x.rate)}`));
   tip.hidden=false;
   const rb=(li.querySelector(".bar")||li).getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
   let left=rb.right+12,top=rb.top+rb.height/2-th/2;
@@ -426,9 +490,11 @@ async function getHist(){
   return p;
 }
 $("trmore").addEventListener("click",()=>{$("trk").classList.remove("cut")});
-document.querySelector(".trtab").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;MODE=b.dataset.m;document.querySelectorAll(".trtab button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()});
-$("trk").addEventListener("click",e=>{const a=e.target.closest("a[data-rk]");if(a){try{window.gtag&&gtag("event","trend_follow",{mode:MODE,rank:+a.dataset.rk})}catch(_){}}});
-getBase().catch(()=>B0&&B0.f?{t:B0.t,f:B0.f,full:false,src:"data"}:null).then(b=>{BASE=b;if(b){render();if(b.src==="git")getHist().then(p=>{if(p&&p.length){HIST=p;render()}}).catch(()=>{})}else{$("trp").textContent="いまは集計を表示できません。";}});
+document.querySelector(".trm").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;MODE=b.dataset.m;document.querySelectorAll(".trm button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()});
+document.querySelector(".trg").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;GRP=b.dataset.g;document.querySelectorAll(".trg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("trk").classList.add("cut");render();try{window.gtag&&gtag("event","trend_group",{group:GRP})}catch(_){}});
+$("trk").addEventListener("click",e=>{const a=e.target.closest("a[data-rk]");if(a){try{window.gtag&&gtag("event","trend_follow",{mode:MODE,group:GRP,rank:+a.dataset.rk})}catch(_){}}});
+$("opsl").addEventListener("click",e=>{const a=e.target.closest("a[data-op]");if(a){try{window.gtag&&gtag("event","ops_follow",{account:a.dataset.op})}catch(_){}}});
+getBase().catch(()=>B0&&B0.f?{t:B0.t,f:B0.f,full:false,src:"data"}:null).then(b=>{BASE=b;if(b){render();renderOps();if(b.src==="git")getHist().then(p=>{if(p&&p.length){HIST=p;render();renderOps()}}).catch(()=>{})}else{$("trp").textContent="いまは集計を表示できません。";}});
 }
 </script>
 </body>
