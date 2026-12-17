@@ -552,4 +552,40 @@ MK.zip=async files=>{
   return new Blob([...parts,...cen,e],{type:"application/zip"});
 };
 MK.toBlob=cv=>new Promise(r=>cv.toBlob(r,"image/png"));
+
+/* ---------- マイページ：名前・肩書きなどを自動で入れる（見本のままの欄だけ） ---------- */
+(function(){
+  let me=null;try{me=JSON.parse(localStorage.getItem("lp_me")||"null")}catch(e){}
+  let standalone=false;try{standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){}
+  if(me||standalone){const nav=document.querySelector(".gh .gnav");if(nav&&!nav.querySelector('a[href*="my/"]'))nav.insertAdjacentHTML("afterbegin",'<a href="../my/index.html">マイページ</a>')}
+  if(!me||!me.name)return;
+  const seg=(location.pathname.match(/\/kokumin\/([^/]+)\//)||[])[1]||"";
+  if(/^(tamegaki|yosegaki)$/.test(seg))return;
+  const h=String(me.h||"").replace(/^[@＠]/,""),todayJ=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+  const vote=me.vote&&me.vote>=todayJ?me.vote:"";
+  const RULES=[
+    [/^ろかぽり 太郎$/,me.name],
+    [/^ろかぽり太郎$/,String(me.name).replace(/[\s\u3000]/g,"")],
+    [/^〇〇市議会議員$/,me.title],
+    [/^locapoli$/,h],
+    [/^@locapoli$/,h?"@"+h:""],
+    [/^〇〇市$/,me.area],
+    [/^〇〇県〇〇市$/,me.pref&&me.area?me.pref+me.area:""],
+    [/^〇〇市議会議員選挙$/,vote?me.elec:""],
+    [/^2027-04-25$/,vote]
+  ];
+  const run=()=>{
+    let n=0;
+    document.querySelectorAll("input,textarea").forEach(el=>{
+      if(el.closest(".gh,.gf,.svy")||/^(file|checkbox|radio|hidden|button|submit|color|range)$/.test(el.type))return;
+      const v0=el.value;let v=null;
+      if(!v0&&el.dataset.m==="name")v=me.name;
+      else if(!v0&&el.dataset.m==="role")v=me.title;
+      else for(const [re,val] of RULES){if(re.test(v0)){v=val;break}}
+      if(v&&v!==v0){el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));n++}
+    });
+    if(n)MK.toast("マイページの名前・肩書きを入れました（書きかえられます）",3600);
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(run,0));else setTimeout(run,0);
+})();
 })();
