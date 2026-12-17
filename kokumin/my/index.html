@@ -131,6 +131,46 @@
 .ins ol{margin:10px 0 0;padding-left:1.4em;font-size:14.5px;line-height:1.9;color:var(--ink)}
 .ins .btn{margin-top:12px}
 .priv{margin-top:22px;font-size:12.5px;color:var(--sub);text-align:center}
+.greet{margin-top:14px;padding:14px 18px;border-radius:18px;background:#fff;color:var(--ink);font-size:15px;line-height:1.75;box-shadow:0 6px 18px rgba(32,104,176,.06)}
+.cele{background:linear-gradient(135deg,#FFF8DB,#FFFDF3);box-shadow:0 10px 26px rgba(201,150,0,.12)}
+.cele ul{list-style:none;margin:0;padding:0}
+.cele li{padding:10px 0;border-top:1px dashed #F1D98A}
+.cele li:first-child{border-top:0;padding-top:0}
+.cele li:last-child{padding-bottom:0}
+.cele b{display:block;font-size:17px;color:#5A4300;line-height:1.5}
+.cele span{display:block;font-size:13.5px;color:#7A5A00;margin-top:2px}
+.cele a{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:700;color:#2068B0}
+.wx .now{display:flex;align-items:center;gap:14px}
+.wx svg.ic{width:52px;height:52px;flex:none}
+.wx .wt{font-size:13px;color:var(--sub);line-height:1.5}
+.wx .ww{font-size:18px;font-weight:700;color:var(--ink);line-height:1.45}
+.wx .ww small{font-size:13px;font-weight:700;color:var(--blue);margin-left:6px}
+.wx .tm{margin-top:8px;font-size:13.5px;color:var(--text)}
+.wx .adv{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--b50);font-size:14.5px;line-height:1.75;color:var(--ink)}
+.wx .adv a{font-weight:700;white-space:nowrap}
+.wx .src{margin-top:8px;font-size:11.5px;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{font:inherit;font-size:13.5px;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid var(--b100);background:#fff;color:var(--text);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.lrow{display:flex;gap:8px;margin-top:10px}
+.lrow .in{font-size:15px;padding:11px 14px}
+.lrow .btn{flex:none}
+.lsum{margin-top:12px;font-size:14px;color:var(--ink)}
+.lsum b{color:var(--blue)}
+.lgs{list-style:none;margin:8px 0 0;padding:0}
+.lgs li{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink)}
+.lgs li time{flex:none;font-size:12.5px;color:var(--sub);width:5.2em}
+.lgs li i{font-style:normal;flex:none;font-size:12px;font-weight:700;color:var(--blue);background:var(--b50);border-radius:999px;padding:0 8px}
+.lgs li span{flex:1}
+.lgs li button{flex:none;font:inherit;font-size:16px;line-height:1;color:var(--sub);background:none;border:0;cursor:pointer;padding:2px 6px}
+.lacts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
+.help p{margin-top:8px;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.help ul{list-style:none;margin:10px 0 0;padding:0}
+.help li a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px;font-weight:700;color:var(--ink);text-decoration:none}
+.help li:first-child a{border-top:0}
+.help li a::after{content:"→";color:var(--blue)}
+.xg .nx{margin-top:8px;font-size:13.5px;color:var(--text)}
+.xg .nx b{color:var(--blue)}
 </style>
 </head>
 <body>
@@ -187,14 +227,28 @@
         <span class="av" id="hav" aria-hidden="true"></span>
         <div><h1 id="hname"></h1><p id="hsub"></p><button type="button" class="lk" id="hedit">プロフィールを変える</button></div>
       </div>
+      <p class="greet" id="greet"></p>
+
+      <div class="card cele" id="celec" hidden><ul id="cele"></ul></div>
 
       <div class="cd" id="cd"></div>
+
+      <div class="card wx" id="wxc" hidden><h2 id="wxh">今日の天気</h2><div id="wx"></div></div>
 
       <div class="card" id="todoc">
         <h2>今日やること <small id="tdate"></small> <span class="streak" id="streak" hidden></span></h2>
         <ul class="todo" id="todo"></ul>
         <div class="prog"><span class="bar"><i id="pbar"></i></span><span id="ptx"></span></div>
         <p class="yay" id="yay" hidden>今日の分、ぜんぶできました。おつかれさまでした！</p>
+      </div>
+
+      <div class="card" id="logc">
+        <h2>今日の活動メモ <small>1行でOK。あとで活動報告に使えます</small></h2>
+        <div class="chips" id="lkinds" role="group" aria-label="活動の種類"></div>
+        <div class="lrow"><input class="in" id="ltext" placeholder="例：八千代台駅で朝の街頭" autocomplete="off"><button class="btn p" id="ladd" type="button">記録</button></div>
+        <p class="lsum" id="lsum"></p>
+        <ul class="lgs" id="llist"></ul>
+        <div class="lacts" id="lacts" hidden><button class="btn" type="button" id="lcopy">今週のまとめ文をコピー</button><a class="lk" href="../post/index.html" data-tool="post">投稿文のツールを開く →</a></div>
       </div>
 
       <div class="card tip" id="tipc" hidden>
@@ -216,6 +270,16 @@
         <h2>よく使うツール <small>名前と肩書きは自動で入ります</small></h2>
         <div class="tools" id="tools"></div>
         <p class="hint"><a href="../index.html#tools">ツールをぜんぶ見る（28個）</a></p>
+      </div>
+
+      <div class="card help" id="helpc">
+        <h2>困ったときは</h2>
+        <p>ひとりで抱えこまなくて大丈夫です。ツールの使い方も、発信の悩みも、気軽に聞いてください。</p>
+        <ul>
+          <li><a href="../guide/index.html">やりたいことから、合うツールを探す（チャット）</a></li>
+          <li><a href="https://x.com/soma_takimoto" target="_blank" rel="noopener">ろかぽりの滝本に、XのDMで相談する</a></li>
+          <li><a href="../../index.html#entry">ポスターや動画などの制作を相談する</a></li>
+        </ul>
       </div>
 
       <div class="card ins" id="insc" hidden>
@@ -245,6 +309,7 @@
 <script src="../icons.js"></script>
 <script src="../kit/elections.js"></script>
 <script src="../news.js"></script>
+<script src="../follow/geo.js"></script>
 <script src="tasks.js"></script>
 <script>
 {
@@ -314,7 +379,7 @@ $("q").addEventListener("input",()=>{
 $("cands").addEventListener("click",e=>{const b=e.target.closest("button[data-h]");if(!b)return;const r=byH.get(lc(b.dataset.h));if(!r)return;picked=r;fillForm(fromRow(r));$("pft").textContent="この内容でよければ「保存する」を押してください";$("pf").hidden=false;$("pf").scrollIntoView({behavior:"smooth",block:"start"})});
 $("manual").addEventListener("click",()=>{picked=null;fillForm({});$("pft").textContent="あなたのことを教えてください";$("pf").hidden=false;$("f_name").focus()});
 $("pcancel").addEventListener("click",()=>{showHome()});
-$("pdel").addEventListener("click",()=>{if(!confirm("この端末のマイページ（名前・選挙の日・今日やることの記録）を消します。よろしいですか？"))return;for(const k of [KEY,"lp_me_done","lp_me_streak","lp_me_hist","lp_me_news","lp_me_tools"])LS.del(k);me=null;showSetup(false)});
+$("pdel").addEventListener("click",()=>{if(!confirm("この端末のマイページ（名前・選挙の日・今日やることの記録）を消します。よろしいですか？"))return;for(const k of [KEY,"lp_me_done","lp_me_streak","lp_me_hist","lp_me_news","lp_me_tools","lp_me_log","lp_me_visit","lp_me_ms","lp_me_prank","lp_me_wxa","lp_me_wx"])LS.del(k);me=null;showSetup(false)});
 $("pf").addEventListener("submit",e=>{
   e.preventDefault();
   const o={};for(const k of F_)o[k]=$("f_"+k).value.trim();
@@ -329,6 +394,105 @@ $("pf").addEventListener("submit",e=>{
   const first=!me;me=o;LS.set(KEY,o);
   ga(first?"my_setup":"my_edit",{found:!!(o.h&&byH.get(lc(o.h))),vote:!!o.vote});
   showHome();
+});
+
+/* ---- うれしいお知らせ ---- */
+const CEL=[];
+function renderCele(){$("celec").hidden=!CEL.length;$("cele").innerHTML=CEL.map(c=>`<li><b>${esc(c.t)}</b>${c.s?`<span>${esc(c.s)}</span>`:""}${c.a?`<a href="${c.a[1]}"${c.a[2]?` data-tool="${c.a[2]}"`:""}>${esc(c.a[0])} →</a>`:""}</li>`).join("")}
+const MS=[100,200,300,500,1000,1500,2000,3000,5000,7000,10000,20000,30000,50000,100000];
+/* ---- 声かけ ---- */
+function renderGreet(ph){
+  const hr=new Date(Date.now()+9*3600e3).getUTCHours();
+  const a=hr>=5&&hr<10?"おはようございます。":hr>=10&&hr<17?"こんにちは。":hr>=17&&hr<23?"おつかれさまです。":"夜おそくまで、おつかれさまです。";
+  const lv=LS.get("lp_me_visit","");const back=lv&&isD(lv)&&days(lv,today)>=3?"おかえりなさい。":"";LS.set("lp_me_visit",today);
+  let b;
+  if(ph.p==="period")b="選挙期間、本当におつかれさまです。のどと体を大事にしてください。";
+  else if(ph.p==="vote")b="ここまで、本当によくがんばりました。今日は見守る日です。";
+  else if(ph.p==="after")b="本当におつかれさまでした。まずは、ゆっくり休んでください。";
+  else if(ph.p==="pre")b=ph.dv<=30?"投票日まで、もう少し。準備はひとつずつで大丈夫です。":"準備の時期です。できることから、ひとつずつ。";
+  else{const L=["毎日の小さな発信が、まちとのつながりになります。","今日も、まちの声をひとつ届けましょう。","続けることが、いちばんの力になります。","がんばっている姿は、ちゃんと届いています。","無理せず、自分のペースで大丈夫です。"];b=L[Math.floor(Date.parse(today)/864e5)%L.length]}
+  $("greet").textContent=back+a+b;
+}
+/* ---- 今日の天気（気象庁の予報） ---- */
+const WXI={1:'<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9" fill="#FFC531"/><g stroke="#FFC531" stroke-width="3" stroke-linecap="round"><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.9 33.9l3.5 3.5M10.6 37.4l3.5-3.5M33.9 14.1l3.5-3.5"/></g></svg>',2:'<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 36h21a8 8 0 0 0 .8-16A11 11 0 0 0 15 18.5 8.8 8.8 0 0 0 14 36z" fill="#B8C7D9"/></svg>',3:'<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 30h21a8 8 0 0 0 .8-16A11 11 0 0 0 15 12.5 8.8 8.8 0 0 0 14 30z" fill="#8FA3BA"/><g stroke="#3088C8" stroke-width="3" stroke-linecap="round"><path d="M17 35l-2 5M25 35l-2 5M33 35l-2 5"/></g></svg>',4:'<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 30h21a8 8 0 0 0 .8-16A11 11 0 0 0 15 12.5 8.8 8.8 0 0 0 14 30z" fill="#B8C7D9"/><g fill="#7FB8E8"><circle cx="17" cy="37" r="2.5"/><circle cx="25" cy="40" r="2.5"/><circle cx="33" cy="37" r="2.5"/></g></svg>'};
+async function wxArea(m){
+  const key=(m.pref||"")+"|"+(m.area||"");
+  const c=LS.get("lp_me_wxa");if(c&&c.key===key&&c.office)return c;
+  const G=window.LP_GEO,C=window.LP_GEO_C,p=P.indexOf(m.pref);
+  if(p<0)throw new Error("pref");
+  let i=G&&C&&m.area?G.idx(p,m.area):-1;
+  if(i<0&&G&&m.h){const r=byH.get(lc(m.h));if(r){const L=G.locate(r);if(L&&L.pts&&L.pts.length)i=L.pts[0]}}
+  const A=await (await fetch("https://www.jma.go.jp/bosai/common/const/area.json")).json();
+  const pc=String(p+1).padStart(2,"0"),K=Object.keys(A.class20s);
+  let c20=null;
+  if(i>=0){const code=String(C[i][4]).padStart(5,"0")+"00";if(A.class20s[code])c20=code;else{const nm=C[i][1];c20=K.find(k=>k.startsWith(pc)&&A.class20s[k].name===nm)||K.find(k=>k.startsWith(pc)&&A.class20s[k].name.startsWith(nm))||null}}
+  if(!c20&&m.area)c20=K.find(k=>k.startsWith(pc)&&A.class20s[k].name===m.area)||K.find(k=>k.startsWith(pc)&&A.class20s[k].name.startsWith(m.area))||null;
+  let c10=null,office=null;
+  if(c20){const c15=A.class20s[c20].parent;c10=A.class15s[c15]&&A.class15s[c15].parent;office=c10&&A.class10s[c10]&&A.class10s[c10].parent}
+  if(!office){office=Object.keys(A.offices).find(k=>k.startsWith(pc));c10=null}
+  if(!office)throw new Error("office");
+  const o={key,office,c10,name:c10?A.class10s[c10].name:"",oname:A.offices[office].name};
+  LS.set("lp_me_wxa",o);return o;
+}
+async function wxData(o){
+  const c=LS.get("lp_me_wx");if(c&&c.office===o.office&&Date.now()-c.at<3600e3&&c.d)return c.d;
+  const j=await (await fetch(`https://www.jma.go.jp/bosai/forecast/data/forecast/${o.office}.json`)).json();
+  const d=j[0];LS.set("lp_me_wx",{office:o.office,at:Date.now(),d});return d;
+}
+function wxRender(m,ph,o,d){
+  const ts=d.timeSeries,A0=ts[0].areas,a=(o.c10&&A0.find(x=>x.area.code===o.c10))||A0[0],T0=ts[0].timeDefines;
+  let ti=T0.findIndex(t=>t.slice(0,10)===today);if(ti<0)ti=0;
+  const night=new Date(Date.now()+9*3600e3).getUTCHours()>=17;
+  const W=i=>a.weathers[i]?String(a.weathers[i]).replace(/[\u3000\s]+/g," ").trim():"";
+  const pa=(o.c10&&ts[1]&&ts[1].areas.find(x=>x.area.code===o.c10))||(ts[1]&&ts[1].areas[0]);
+  const popOf=day=>{let v=null;if(pa)ts[1].timeDefines.forEach((t,k)=>{if(t.slice(0,10)===day){const n=parseInt(pa.pops[k],10);if(!isNaN(n))v=Math.max(v??0,n)}});return v};
+  const tgt=night&&a.weathers[ti+1]?ti+1:ti,tday=tgt===ti?today:addD(today,1);
+  const code=+a.weatherCodes[tgt]||0,kind=Math.floor(code/100)||2,pop=popOf(tday);
+  const lab=tgt===ti?(night?"今夜":"今日"):"あす";
+  const place=(m.area||m.pref||"")+(o.name?`（${o.name}）`:"");
+  const mo=+today.slice(5,7),hot=mo>=6&&mo<=9,cold=mo===12||mo<=2;
+  let adv;
+  if(ph.p==="vote")adv="投票日の今日は、見守る日です。体を休めてください。";
+  else if(kind===4)adv=`${lab}は雪の予報です。足元に気をつけて、無理のない範囲で。屋内でできることもあります。 <a href="../cards/index.html" data-tool="cards">政策カードをつくる →</a>`;
+  else if(kind===3||(pop!=null&&pop>=50))adv=`${lab}は雨の予報です。街頭は短めにして、屋内で動画を撮る日にするのもおすすめです。 <a href="../prompter/index.html" data-tool="prompter">撮影用カンペ →</a> <a href="../edit/index.html" data-tool="edit">動画を無料編集に出す →</a>`;
+  else if(kind===1)adv=`${lab}は晴れの予報です。${cold?"朝の街頭は冷えるので、あたたかくして出かけてください。":hot?"暑さに気をつけて、水分をこまめにとってください。":"街頭に立つには、いい日です。"} <a href="../day/index.html" data-tool="day">街頭の予定をつくる →</a>`;
+  else adv=`${lab}はくもりの予報です。写真や動画は、明るいうちに撮るのがおすすめです。${cold?"冷えるので、あたたかくして。":""} <a href="../frame/index.html" data-tool="frame">動画フレームをつくる →</a>`;
+  const t2=ti+1<a.weathers.length&&tgt===ti?`<p class="tm">あす：${esc(W(ti+1))}</p>`:"";
+  $("wxh").textContent=`${lab}の天気`;
+  $("wx").innerHTML=`<div class="now">${WXI[kind]||WXI[2]}<div><p class="wt">${esc(place)}</p><p class="ww">${esc(W(tgt))}${pop!=null?`<small>降水確率 ${pop}%</small>`:""}</p></div></div>${t2}<p class="adv">${adv}</p><p class="src">出典：気象庁ホームページ（${esc(o.oname)}の天気予報）</p>`;
+  $("wxc").hidden=false;
+}
+function renderWx(m,ph){
+  $("wxc").hidden=true;
+  if(!m.pref)return;
+  wxArea(m).then(o=>wxData(o).then(d=>wxRender(m,ph,o,d))).catch(()=>{$("wxc").hidden=true});
+}
+/* ---- 今日の活動メモ ---- */
+const LK=["街頭","あいさつ回り","会議・議会","イベント","投稿・動画","その他"];
+let lkind=LK[0];
+const weekStart=()=>{const [y,mo,d]=PD(today),w=(new Date(Date.UTC(y,mo-1,d)).getUTCDay()+6)%7;return addD(today,-w)};
+function renderLog(){
+  $("lkinds").innerHTML=LK.map(k=>`<button type="button" aria-pressed="${k===lkind}" data-k="${esc(k)}">${esc(k)}</button>`).join("");
+  const L=(LS.get("lp_me_log",[])||[]).filter(x=>x&&isD(x.d)),ws=weekStart(),we=addD(ws,6);
+  const W=L.map((x,i)=>({...x,i})).filter(x=>x.d>=ws&&x.d<=we).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.i-b.i);
+  const td=W.filter(x=>x.d===today).length;
+  $("lsum").innerHTML=W.length?`今週は <b>${W.length}件</b> の活動を記録しました${td?`（今日は${td}件）`:""}。${W.length>=5?"着実に積み重なっています。":""}`:"今日の活動を、ひとつ記録してみましょう。";
+  $("llist").innerHTML=W.slice().reverse().map(x=>`<li><time>${md(x.d).replace(/^\d+月/,"")}</time><i>${esc(x.k)}</i><span>${esc(x.t||"")}</span><button type="button" data-del="${x.i}" aria-label="この記録を消す">×</button></li>`).join("");
+  $("lacts").hidden=!W.length;
+  return {W,ws,we};
+}
+$("lkinds").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;lkind=b.dataset.k;renderLog()});
+const addLog=()=>{const t=$("ltext").value.trim();const L=LS.get("lp_me_log",[])||[];L.push({d:today,k:lkind,t:t.slice(0,80)});LS.set("lp_me_log",L.slice(-400));$("ltext").value="";renderLog();ga("my_log",{kind:lkind})};
+$("ladd").addEventListener("click",addLog);
+$("ltext").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();addLog()}});
+$("llist").addEventListener("click",e=>{const b=e.target.closest("button[data-del]");if(!b)return;const L=LS.get("lp_me_log",[])||[];L.splice(+b.dataset.del,1);LS.set("lp_me_log",L);renderLog()});
+$("lcopy").addEventListener("click",async()=>{
+  const {W,ws,we}=renderLog();if(!W.length)return;
+  const s=d=>{const [,mo,dd]=PD(d);return `${mo}/${dd}（${dow(d)}）`};
+  const txt=`今週の活動（${s(ws)}〜${s(we)}）\n`+W.map(x=>`・${s(x.d)} ${x.k}${x.t?"："+x.t:""}`).join("\n")+(me&&me.area?`\n\n#${String(me.area).replace(/\s/g,"")}`:"");
+  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+  if(!ok){const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(e){}ta.remove()}
+  $("lcopy").textContent=ok?"コピーしました":"コピーできませんでした";setTimeout(()=>{$("lcopy").textContent="今週のまとめ文をコピー"},1800);ga("my_log_copy",{n:W.length});
 });
 
 /* ---- ホーム ---- */
@@ -365,6 +529,7 @@ function renderTodo(ph){
     const n=L.filter(t=>done.has(t.id)).length;
     $("pbar").style.width=(L.length?n/L.length*100:0)+"%";$("ptx").textContent=`${n} / ${L.length}`;
     $("yay").hidden=!(L.length&&n===L.length);
+    {const s2=LS.get("lp_me_streak",{});const big=[3,7,14,21,30,50,100].includes(s2.n)&&s2.last===today;$("yay").textContent=big?`続けて${s2.n}日目！今日の分も、ぜんぶできました。すばらしいです。`:"今日の分、ぜんぶできました。おつかれさまでした！";if(big&&n<L.length){$("yay").hidden=false;$("yay").textContent=`続けて${s2.n}日目です。この調子で。`}}
     const s=LS.get("lp_me_streak",{});$("streak").hidden=!(s.n>=2&&(s.last===today||s.last===addD(today,-1)));$("streak").textContent=`続けて${s.n||0}日目`;
   };
   $("todo").onchange=e=>{
@@ -409,7 +574,13 @@ function renderX(m){
   let hist=LS.get("lp_me_hist",[]);if(!Array.isArray(hist)||(hist[0]&&lc(hist[0].h)!==lc(r[4])))hist=[];
   if(typeof n==="number"&&F.t&&(!hist.length||hist[hist.length-1].t!==F.t)){hist.push({h:r[4],t:F.t,n});hist=hist.slice(-60);LS.set("lp_me_hist",hist)}
   const prev=hist.length>=2?hist[hist.length-2]:null,dPrev=prev&&typeof n==="number"?n-prev.n:null;
-  $("xg").innerHTML=`<div class="top"><div><div class="n">${typeof n==="number"?n.toLocaleString():"–"}<small>人</small></div><p class="hint" style="margin-top:4px">${F.t?fmtT(F.t)+" 時点のフォロワー":"フォロワー"}</p></div><div class="d" id="xw">…<small>この1週間</small></div>${dPrev!=null?`<div class="d" style="color:var(--b500)">${dPrev>=0?"+":""}${dPrev.toLocaleString()}<small>前に見たときから</small></div>`:""}</div>${spark(hist)}<p class="rk" id="xr"></p><h3 id="xph" hidden></h3><ul class="mini" id="xp"></ul><p class="hint"><a href="../x/index.html#trend">Xまとめの「今週の勢い」を見る →</a></p>`;
+  if(typeof n==="number"){
+    const ms=LS.get("lp_me_ms",{done:[]});ms.done=Array.isArray(ms.done)?ms.done:[];
+    if(prev){const th=MS.filter(x=>prev.n<x&&n>=x&&!ms.done.includes(x)).pop();if(th){ms.done.push(th);ms.th=th;ms.d=today;LS.set("lp_me_ms",ms)}}
+    if(ms.d===today&&ms.th)CEL.push({t:`フォロワーが${ms.th.toLocaleString()}人をこえました！`,s:"いつも見てくれている人へ、お礼を伝えてみませんか。",a:["お礼の投稿をつくる","../post/index.html","post"]});
+  }
+  const nx=typeof n==="number"?MS.find(x=>x>n):null;
+  $("xg").innerHTML=`<div class="top"><div><div class="n">${typeof n==="number"?n.toLocaleString():"–"}<small>人</small></div><p class="hint" style="margin-top:4px">${F.t?fmtT(F.t)+" 時点のフォロワー":"フォロワー"}</p></div><div class="d" id="xw">…<small>この1週間</small></div>${dPrev!=null?`<div class="d" style="color:var(--b500)">${dPrev>=0?"+":""}${dPrev.toLocaleString()}<small>前に見たときから</small></div>`:""}</div>${nx?`<p class="nx">次の目標の <b>${nx.toLocaleString()}人</b> まで、あと <b>${(nx-n).toLocaleString()}人</b></p>`:""}${spark(hist)}<p class="rk" id="xr"></p><h3 id="xph" hidden></h3><ul class="mini" id="xp"></ul><p class="hint"><a href="../x/index.html#trend">Xまとめの「今週の勢い」を見る →</a></p>`;
   const show=b=>{
     if(!b||!b.f){$("xw").innerHTML=`–<small>この1週間</small>`;return}
     const L=[];for(const x of R){const bb=b.f[x[4]],c=cur(x);if(typeof bb!=="number"||typeof c!=="number"||bb<0)continue;L.push({r:x,inc:c-bb})}
@@ -420,6 +591,7 @@ function renderX(m){
     $("xw").innerHTML=`${mine.inc>=0?"+":""}${mine.inc.toLocaleString()}<small>${lab}</small>`;
     const rank=L.indexOf(mine)+1,PL=L.filter(x=>x.r[0]===r[0]),prank=PL.indexOf(mine)+1;
     $("xr").innerHTML=mine.inc>0?`伸びた人数は、全体で <b>${rank}位</b>（${L.length}人中）・${esc(P[r[0]]||"")}で <b>${prank}位</b>（${PL.length}人中）です。`:`この期間は、まだ伸びていません。今日やることから、1つ発信してみましょう。`;
+    if(mine.inc>0){const pr=LS.get("lp_me_prank",{});if(pr.d!==today)LS.set("lp_me_prank",{r:prank,d:today,up:!!(pr.r&&prank<pr.r),from:pr.r||null});const c2=LS.get("lp_me_prank",{});if(c2.up&&c2.d===today){CEL.push({t:`${P[r[0]]||""}の伸びで、${prank}位に上がりました！`,s:c2.from?`前に見たときは${c2.from}位でした。発信が届いています。`:"発信が届いています。"});renderCele()}}
     const top=PL.filter(x=>x.inc>0&&lc(x.r[4])!==lc(r[4])).slice(0,3);
     if(top.length){$("xph").hidden=false;$("xph").textContent=`${P[r[0]]||""}で伸びている人`;$("xp").innerHTML=top.map(x=>`<li>${avHTML(x.r[1],x.r[4],"s")}<span class="nm">${esc(x.r[1])}<small>${esc(x.r[6]||x.r[8]||"")}</small></span><a class="v" href="https://x.com/${encodeURIComponent(x.r[4])}" target="_blank" rel="noopener">+${x.inc.toLocaleString()}人</a></li>`).join("")}
   };
@@ -463,7 +635,7 @@ function showHome(){
   $("hname").textContent=me.name+"さん";
   $("hsub").textContent=[me.title,[me.pref,me.area].filter(Boolean).join(" ")].filter(Boolean).join("・")||"肩書きや地域を入れると、ツールに自動で入ります";
   const ph=phaseOf(me);
-  renderCD(me,ph);renderTodo(ph);renderTip();renderX(me);renderNews();renderTools(ph);renderInstall();
+  CEL.length=0;renderGreet(ph);renderCD(me,ph);renderWx(me,ph);renderTodo(ph);renderLog();renderTip();renderX(me);renderCele();renderNews();renderTools(ph);renderInstall();
   window.scrollTo(0,0);
 }
 $("hedit").addEventListener("click",()=>showSetup(true));
