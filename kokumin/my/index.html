@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5TLKPS74BD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5TLKPS74BD');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>マイページ｜ろかぽり</title>
+<meta name="claude:search" content="国民民主党の議員・予定候補者のための、自分専用のマイページ。Xのユーザー名から自分を選ぶと、次の選挙の投票日までの日数と、時期（ふだん・告示前・選挙期間・投票日・選挙後）に合わせた今日やること3つ、自分のXのフォロワーの1週間の伸びと全体・都道府県での順位、ろかぽりの新しいツールやお知らせが毎日出る。ホーム画面に追加してアプリのように使える。名前と肩書きは、ろかぽりの画像・文面ツールに自動で入る。入れた内容はその端末の中だけに保存される。">
+<meta name="description" content="選挙までの日数、今日やること、Xの伸びが毎日わかる、議員・予定候補者のためのマイページ。ホーム画面に追加できます。">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#2068B0">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ろかぽり">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ろかぽり">
+<meta property="og:title" content="マイページ｜ろかぽり">
+<meta property="og:description" content="選挙までの日数、今日やること、Xの伸びが毎日わかる、議員・予定候補者のためのマイページ。ホーム画面に追加できます。">
+<meta property="og:url" content="https://takimotosoma-localbridge.github.io/locapoli-site/kokumin/my/">
+<meta property="og:image" content="https://takimotosoma-localbridge.github.io/locapoli-site/assets/og.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.my{background:var(--b50);padding:28px 0 80px;min-height:72vh}
+.my .wrap{max-width:780px}
+.card{background:#fff;border-radius:22px;padding:22px;margin-top:14px;box-shadow:0 8px 26px rgba(32,104,176,.08)}
+.card>h2{font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card>h2 small{font-size:12.5px;font-weight:500;color:var(--sub)}
+.card .hint{margin-top:10px}
+.av{position:relative;flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--bluel);display:grid;place-items:center}
+.av b{font-size:20px;font-weight:700;color:var(--blue);line-height:1}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av.s{width:36px;height:36px}.av.s b{font-size:14px}
+.lk{font:inherit;font-size:14px;color:var(--blue);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* 初回設定 */
+.setup h1{font-size:clamp(24px,5vw,32px)}
+.setup .lead{margin-top:10px}
+.fl{display:block;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.in{width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:2px solid var(--b100);background:#fff;color:var(--ink);outline:none}
+.in:focus{border-color:var(--b500)}
+.cands{list-style:none;margin:10px 0 0;padding:0}
+.cands li button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;font:inherit;background:#fff;border:0;border-top:1px solid var(--line);padding:12px 4px;cursor:pointer;color:var(--text)}
+.cands li:first-child button{border-top:0}
+.cands li button:hover{background:var(--b50)}
+.cands .nm{display:block;font-weight:700;color:var(--ink);line-height:1.4}
+.cands .as{display:block;font-size:12.5px;color:var(--sub);line-height:1.5}
+.pf{display:grid;gap:14px}
+.pf h2{font-size:18px}
+.pf label{display:block;font-size:13.5px;font-weight:700;color:var(--ink)}
+.pf label small{font-weight:500;color:var(--sub)}
+.pf .in{margin-top:6px;font-size:16px;padding:12px 14px}
+.pf .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.pf .two{grid-template-columns:1fr}}
+.pf .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.pf .err{color:#C0392B;font-size:14px}
+.pf .del{color:#C0392B}
+/* ホーム */
+.hello{display:flex;align-items:center;gap:14px}
+.hello h1{font-size:22px;line-height:1.35}
+.hello p{font-size:13px;color:var(--sub);line-height:1.5;margin-top:2px}
+.hello .lk{font-size:13px;padding:2px 0}
+.cd{background:var(--grad);color:#fff;border-radius:24px;padding:22px 22px 20px;margin-top:18px;box-shadow:0 14px 34px rgba(32,104,176,.22)}
+.cd .ph{display:inline-block;padding:2px 12px;border-radius:999px;background:rgba(255,255,255,.2);font-size:12.5px;font-weight:700;color:#fff;margin:0;line-height:1.8}
+.cd .row{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-top:12px}
+.cd .k{font-size:13px;color:#DDF2FF;line-height:1.5}
+.cd .big{font-size:54px;font-weight:900;line-height:1;letter-spacing:.01em}
+.cd .big small{font-size:18px;font-weight:700;margin-left:3px}
+.cd .mid{font-size:26px;font-weight:900;line-height:1.1}
+.cd .mid small{font-size:14px;margin-left:2px}
+.cd .note{margin-top:12px;font-size:14px;line-height:1.7;color:#F1F8FF}
+.cd .note b{color:#FFD23F}
+.cd .lk{color:#fff}
+.todo{list-style:none;margin:12px 0 0;padding:0}
+.todo li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0}
+.todo input{width:24px;height:24px;flex:none;margin:3px 0 0;accent-color:#2068B0;cursor:pointer}
+.todo .tx{flex:1;font-size:15px;line-height:1.65;color:var(--ink)}
+.todo li.done .tx{color:var(--sub);text-decoration:line-through;text-decoration-color:var(--b500)}
+.todo .go{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:var(--blue);text-decoration:none}
+.prog{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--sub)}
+.prog .bar{flex:1;height:8px;border-radius:99px;background:var(--b100);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
+.streak{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:#FFF4CC;color:#7A5A00;font-size:12.5px;font-weight:700}
+.yay{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--b50);color:var(--ink);font-size:14px;font-weight:700}
+.tip{border-left:5px solid #FFD23F}
+.tip p{font-size:14.5px;line-height:1.8;color:var(--ink)}
+.xg .top{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-top:10px}
+.xg .n{font-size:36px;font-weight:900;color:var(--ink);line-height:1}
+.xg .n small{font-size:14px;margin-left:2px;color:var(--sub);font-weight:700}
+.xg .d{font-size:20px;font-weight:900;color:var(--blue);line-height:1.2}
+.xg .d small{display:block;font-size:12px;font-weight:500;color:var(--sub)}
+.xg .rk{margin-top:12px;font-size:14px;color:var(--text)}
+.xg .rk b{color:var(--blue);font-size:17px}
+.xg svg.sp{display:block;width:100%;height:48px;margin-top:12px}
+.xg h3{font-size:14px;margin-top:16px;color:var(--sub);font-weight:700}
+.mini{list-style:none;margin:6px 0 0;padding:0}
+.mini li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.mini li:first-child{border-top:0}
+.mini .nm{flex:1;font-size:14px;font-weight:700;color:var(--ink);line-height:1.4}
+.mini .nm small{display:block;font-size:12px;font-weight:500;color:var(--sub)}
+.mini .v{font-size:14px;font-weight:900;color:var(--blue);white-space:nowrap}
+.news{list-style:none;margin:8px 0 0;padding:0}
+.news li{border-top:1px solid var(--line)}
+.news li:first-child{border-top:0}
+.news a{display:block;padding:12px 0;text-decoration:none;color:var(--ink)}
+.news b{font-size:15px;line-height:1.5}
+.news span{display:block;font-size:13px;color:var(--sub);line-height:1.6;margin-top:2px}
+.news .new{display:inline-block;margin-right:6px;padding:0 8px;border-radius:999px;background:#E5484D;color:#fff;font-size:11px;font-weight:700;vertical-align:2px;line-height:1.7}
+.news time{font-size:12px;color:var(--sub);margin-right:6px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:420px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tools a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border-radius:16px;background:var(--b50);color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.35;text-align:center}
+.tools a:hover{background:var(--bluel)}
+.tools svg{width:28px;height:28px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ins{border:2px dashed var(--b100);box-shadow:none}
+.ins ol{margin:10px 0 0;padding-left:1.4em;font-size:14.5px;line-height:1.9;color:var(--ink)}
+.ins .btn{margin-top:12px}
+.priv{margin-top:22px;font-size:12.5px;color:var(--sub);text-align:center}
+</style>
+</head>
+<body>
+
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="index.html" aria-current="page">マイページ</a>
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html">Xまとめ</a>
+    <a href="../index.html#tools">ツール</a>
+  </nav>
+</div></header>
+
+<main class="my">
+  <div class="wrap">
+
+    <section id="setup" class="setup" hidden>
+      <p class="label">MY PAGE</p>
+      <h1>あなた専用のマイページをつくる</h1>
+      <p class="lead">次の選挙までの日数、今日やること、Xの伸びが毎日ここに出ます。名前と肩書きは、ろかぽりの画像や文面のツールに自動で入ります。</p>
+      <div class="card" id="findc">
+        <label class="fl" for="q">Xのユーザー名か、お名前で探す</label>
+        <input class="in" id="q" type="search" placeholder="例：locapoli／ろかぽり" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <ul class="cands" id="cands"></ul>
+        <p class="hint" id="qh">国民民主党の議員・予定候補者のXまとめから探します。</p>
+        <button type="button" class="lk" id="manual">見つからない・自分で入力する</button>
+      </div>
+      <form class="card pf" id="pf" novalidate hidden>
+        <h2 id="pft">この内容でよければ「保存する」を押してください</h2>
+        <div class="two">
+          <label>お名前（表示する書き方）<input class="in" id="f_name" autocomplete="name" required></label>
+          <label>肩書き <small>（例：〇〇市議会議員）</small><input class="in" id="f_title" placeholder="例：国民民主党 〇〇市政策委員"></label>
+        </div>
+        <div class="two">
+          <label>都道府県<select class="in" id="f_pref"></select></label>
+          <label>市区町村 <small>（活動している地域）</small><input class="in" id="f_area" placeholder="例：八千代市"></label>
+        </div>
+        <label>Xのユーザー名 <small>（任意。@のあと）</small><input class="in" id="f_h" autocapitalize="off" spellcheck="false" placeholder="例：locapoli"></label>
+        <div class="two">
+          <label>次の選挙の投票日 <small>（任意）</small><input class="in" id="f_vote" type="date"></label>
+          <label>告示日 <small>（任意。選挙管理委員会の発表で確かめた日）</small><input class="in" id="f_kokuji" type="date"></label>
+        </div>
+        <label>選挙の名前 <small>（任意）</small><input class="in" id="f_elec" placeholder="例：〇〇市議会議員選挙"></label>
+        <p class="err" id="perr" role="alert" hidden></p>
+        <div class="acts"><button class="btn p" type="submit">保存する</button><button class="btn" type="button" id="pcancel" hidden>やめる</button></div>
+        <p class="hint">入れた内容は、この端末（ブラウザ）の中だけに保存されます。ろかぽりには送られません。</p>
+        <button type="button" class="lk del" id="pdel" hidden>この端末のマイページを消す</button>
+      </form>
+    </section>
+
+    <section id="home" hidden>
+      <div class="hello">
+        <span class="av" id="hav" aria-hidden="true"></span>
+        <div><h1 id="hname"></h1><p id="hsub"></p><button type="button" class="lk" id="hedit">プロフィールを変える</button></div>
+      </div>
+
+      <div class="cd" id="cd"></div>
+
+      <div class="card" id="todoc">
+        <h2>今日やること <small id="tdate"></small> <span class="streak" id="streak" hidden></span></h2>
+        <ul class="todo" id="todo"></ul>
+        <div class="prog"><span class="bar"><i id="pbar"></i></span><span id="ptx"></span></div>
+        <p class="yay" id="yay" hidden>今日の分、ぜんぶできました。おつかれさまでした！</p>
+      </div>
+
+      <div class="card tip" id="tipc" hidden>
+        <h2>この時期の注意</h2>
+        <p id="tip"></p>
+      </div>
+
+      <div class="card xg" id="xgc">
+        <h2>あなたのXの伸び</h2>
+        <div id="xg"><p class="hint">読み込んでいます…</p></div>
+      </div>
+
+      <div class="card" id="newsc">
+        <h2>ろかぽりのお知らせ</h2>
+        <ul class="news" id="news"></ul>
+      </div>
+
+      <div class="card" id="toolsc">
+        <h2>よく使うツール <small>名前と肩書きは自動で入ります</small></h2>
+        <div class="tools" id="tools"></div>
+        <p class="hint"><a href="../index.html#tools">ツールをぜんぶ見る（28個）</a></p>
+      </div>
+
+      <div class="card ins" id="insc" hidden>
+        <h2>ホーム画面に追加すると、アプリのように毎日すぐ開けます</h2>
+        <div id="ins"></div>
+      </div>
+
+      <p class="priv">入れた内容は、この端末の中だけに保存されます。</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="gf"><div class="wrap">
+  <div>
+    <a class="logo" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+    <p>運営：合同会社Local Bridge</p>
+  </div>
+  <div><b>国民民主党エリア</b><a href="../index.html">エリアトップ</a><a href="../x/index.html">議員・予定候補者 Xまとめ</a><a href="../index.html#tools">ツール</a></div>
+  <div><b>ろかぽり</b><a href="../../index.html">トップ</a><a href="../../index.html#entry">制作を相談する</a></div>
+  <p class="copy"><a href="../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="../data.js"></script>
+<script>window.LP_BASE0={t:(window.LP_DATA||{}).updated,f:Object.fromEntries(((window.LP_DATA||{}).R||[]).map(function(r){return[r[4],r[13]]}))};</script>
+<script src="../fol.js"></script>
+<script src="../icons.js"></script>
+<script src="../kit/elections.js"></script>
+<script src="../news.js"></script>
+<script src="tasks.js"></script>
+<script>
+{
+const D=window.LP_DATA||{R:[],P:[]},R=D.R||[],P=D.P||[],F=window.LP_FOL||{t:"",f:{}},B0=window.LP_BASE0||null;
+const IC=(window.LP_ICON&&window.LP_ICON.i)||{},KIT=(window.LP_KIT&&window.LP_KIT.E)||[],NEWS=window.LP_NEWS||[],T=window.LP_TASKS||{},TIPS=window.LP_TIPS||[];
+const REPO="takimotosoma-localbridge/locapoli-site",FIRST="6734188016ba60acf1d6c70ac598a47199b66840";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ga=(n,p)=>{try{if(typeof window.gtag==="function")window.gtag("event",n,p||{})}catch(e){}};
+const LS={get(k,d=null){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const KEY="lp_me";
+
+/* ---- 日付（日本時間） ---- */
+const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+const PD=s=>s.split("-").map(Number);
+const dow=s=>{const [y,m,d]=PD(s);return "日月火水木金土"[new Date(Date.UTC(y,m-1,d)).getUTCDay()]};
+const md=s=>{const [,m,d]=PD(s);return `${m}月${d}日（${dow(s)}）`};
+const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+const addD=(s,n)=>{const [y,m,d]=PD(s);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10)};
+const isD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
+const ymd=v=>{v=String(v||"");return /^\d{8}$/.test(v)?`${v.slice(0,4)}-${v.slice(4,6)}-${v.slice(6)}`:""};
+const jst=s=>{const m=/^(\d{4})-(\d{2})-(\d{2}) (\d{1,2}):(\d{2})/.exec(s||"");return m?Date.UTC(+m[1],m[2]-1,+m[3],m[4]-9,+m[5]):NaN};
+const fmtT=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})(?: (\d{1,2}):(\d{2}))?/.exec(s||"");return m?`${+m[2]}月${+m[3]}日${m[4]!==undefined?` ${+m[4]}:${m[5]}`:""}`:""};
+
+/* ---- 議員の一覧 ---- */
+const lc=s=>String(s||"").toLowerCase();
+const byH=new Map(R.map(r=>[lc(r[4]),r]));
+const norm=s=>String(s||"").replace(/[\s\u3000@＠]/g,"").toLowerCase();
+const hira=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const cur=r=>F.f&&typeof F.f[r[4]]==="number"?F.f[r[4]]:(typeof r[13]==="number"?r[13]:null);
+const ini=n=>esc([...String(n||"").replace(/[\s\u3000]/g,"")][0]||"？");
+const avHTML=(name,h,cls="")=>{const p=h&&IC[h];return `<span class="av ${cls}" aria-hidden="true"><b>${ini(name)}</b>${p?`<img src="https://pbs.twimg.com/profile_images/${esc(p.replace(/(\.\w+)?$/,m=>"_bigger"+m))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span>`};
+const placeOf=r=>`${esc(P[r[0]]||"")}　${esc(r[6]||r[8]||r[9]||"")}${r[10]?`・${esc(r[10])}`:""}`;
+function search(q){
+  q=norm(q);if(!q)return[];const qh=hira(q),out=[];
+  for(const r of R){
+    const h=lc(r[4]),n=norm(r[1]),k=hira(norm(r[2]));let s=-1;
+    if(h===q)s=100;else if(h.startsWith(q))s=80;else if(n.includes(q)||k.includes(qh))s=60;else if(h.includes(q))s=40;
+    if(s>=0)out.push([s,r]);
+  }
+  return out.sort((a,b)=>b[0]-a[0]||(cur(b[1])||0)-(cur(a[1])||0)).slice(0,8).map(x=>x[1]);
+}
+const elecName=r=>{const g=String(r[8]||"");return !g?"":/議会$/.test(g)?g+"議員選挙":/長$/.test(g)?g+"選挙":g};
+function fromRow(r){
+  const vote=ymd(r[11]);let kokuji="";
+  const k=KIT.find(e=>e.vote===vote&&(e.cands||[]).some(x=>lc(x)===lc(r[4])));if(k)kokuji=k.kokuji;
+  return {h:r[4],name:String(r[1]).trim(),title:(r[10]==="現職"&&r[6])?r[6]+"議員":"",pref:P[r[0]]||"",area:r[9]||r[7]||"",party:"国民民主党",vote,kokuji,elec:vote?elecName(r):""};
+}
+
+/* ---- 初回設定 ---- */
+let me=LS.get(KEY),editing=false,picked=null;
+$("f_pref").innerHTML=`<option value="">選んでください</option>`+P.map(p=>`<option>${esc(p)}</option>`).join("");
+const F_=["name","title","pref","area","h","vote","kokuji","elec"];
+function fillForm(o){for(const k of F_)$("f_"+k).value=o&&o[k]||""}
+function showSetup(edit){
+  editing=!!edit;$("home").hidden=true;$("setup").hidden=false;
+  $("pcancel").hidden=$("pdel").hidden=!editing;
+  if(editing){$("findc").hidden=true;$("pf").hidden=false;$("pft").textContent="プロフィールを変える";fillForm(me)}
+  else{$("findc").hidden=false;$("pf").hidden=true;setTimeout(()=>$("q").focus(),50)}
+  window.scrollTo(0,0);
+}
+$("q").addEventListener("input",()=>{
+  const L=search($("q").value);
+  $("cands").innerHTML=L.map(r=>`<li><button type="button" data-h="${esc(r[4])}">${avHTML(r[1],r[4],"s")}<span><span class="nm">${esc(r[1])}</span><span class="as">@${esc(r[4])}・${placeOf(r)}</span></span></button></li>`).join("");
+  $("qh").textContent=$("q").value.trim()&&!L.length?"見つかりませんでした。「見つからない・自分で入力する」から入れてください。":"国民民主党の議員・予定候補者のXまとめから探します。";
+});
+$("cands").addEventListener("click",e=>{const b=e.target.closest("button[data-h]");if(!b)return;const r=byH.get(lc(b.dataset.h));if(!r)return;picked=r;fillForm(fromRow(r));$("pft").textContent="この内容でよければ「保存する」を押してください";$("pf").hidden=false;$("pf").scrollIntoView({behavior:"smooth",block:"start"})});
+$("manual").addEventListener("click",()=>{picked=null;fillForm({});$("pft").textContent="あなたのことを教えてください";$("pf").hidden=false;$("f_name").focus()});
+$("pcancel").addEventListener("click",()=>{showHome()});
+$("pdel").addEventListener("click",()=>{if(!confirm("この端末のマイページ（名前・選挙の日・今日やることの記録）を消します。よろしいですか？"))return;for(const k of [KEY,"lp_me_done","lp_me_streak","lp_me_hist","lp_me_news","lp_me_tools"])LS.del(k);me=null;showSetup(false)});
+$("pf").addEventListener("submit",e=>{
+  e.preventDefault();
+  const o={};for(const k of F_)o[k]=$("f_"+k).value.trim();
+  o.h=o.h.replace(/^[@＠]/,"").replace(/\s/g,"");
+  const err=t=>{$("perr").textContent=t;$("perr").hidden=false};
+  if(!o.name)return err("お名前を入れてください。");
+  if(o.h&&!/^[A-Za-z0-9_]{1,15}$/.test(o.h))return err("Xのユーザー名は、英数字と _ の15文字までです。");
+  if(o.kokuji&&!o.vote)return err("告示日を入れたときは、投票日も入れてください。");
+  if(o.kokuji&&o.vote&&o.kokuji>=o.vote)return err("告示日は、投票日より前の日にしてください。");
+  $("perr").hidden=true;
+  o.party=(me&&me.party)||"国民民主党";o.v=1;o.at=Date.now();
+  const first=!me;me=o;LS.set(KEY,o);
+  ga(first?"my_setup":"my_edit",{found:!!(o.h&&byH.get(lc(o.h))),vote:!!o.vote});
+  showHome();
+});
+
+/* ---- ホーム ---- */
+function phaseOf(m){
+  const v=m.vote;if(!isD(v))return{p:"normal",none:true};
+  const dv=days(today,v);
+  if(dv===0)return{p:"vote",dv};
+  if(dv<0)return -dv<=14?{p:"after",dv}:{p:"normal",past:true};
+  if(isD(m.kokuji)&&today>=m.kokuji)return{p:"period",dv,last:addD(v,-1)};
+  if(dv<=120)return{p:"pre",dv,dk:isD(m.kokuji)?days(today,m.kokuji):null};
+  return{p:"normal",dv};
+}
+function renderCD(m,ph){
+  const en=m.elec?esc(m.elec):"次の選挙";let h="";
+  if(ph.none){h=`<p class="ph">ふだんの活動</p><p class="note">次の選挙の投票日を入れると、ここに残りの日数と、その時期にやることが出ます。<br><button type="button" class="lk" data-edit>投票日を入れる</button></p>`}
+  else if(ph.p==="vote"){h=`<p class="ph">${en}</p><div class="row"><div><div class="big" style="font-size:40px">今日は投票日です</div></div></div><p class="note">今日は、投稿やプロフィールの変更はできません。<b>前日までの投稿は、そのままで大丈夫です。</b></p>`}
+  else if(ph.p==="after"){h=`<p class="ph">${en}</p><div class="row"><div><div class="big" style="font-size:36px">選挙、おつかれさまでした</div></div></div><p class="note">お礼は、SNSと自筆の手紙で伝えられます。<b>印刷したはがきやチラシでのお礼はできません。</b></p>`}
+  else if(ph.p==="period"){h=`<p class="ph">選挙期間中・${en}</p><div class="row"><div><div class="k">投票日（${md(m.vote)}）まで</div><div class="big">${ph.dv}<small>日</small></div></div></div><p class="note">選挙運動ができるのは、<b>${md(ph.last)}まで</b>です。投票日の当日は、投稿やプロフィールの変更はできません。</p>`}
+  else if(ph.p==="pre"){h=`<p class="ph">告示の前・${en}</p><div class="row"><div><div class="k">投票日（${md(m.vote)}）まで</div><div class="big">${ph.dv}<small>日</small></div></div>${ph.dk!=null?`<div><div class="k">告示（${md(m.kokuji)}）まで</div><div class="mid">${ph.dk}<small>日</small></div></div>`:""}</div><p class="note">告示の前は、「投票してください」と呼びかけることはできません。ふだんの活動の報告は大丈夫です。${ph.dk==null?`<br><button type="button" class="lk" data-edit>告示日を入れる（選挙管理委員会の発表で確かめた日）</button>`:""}</p>`}
+  else{h=`<p class="ph">ふだんの活動</p><div class="row"><div><div class="k">${ph.past?"前の選挙から":`投票日（${md(m.vote)}）まで`}</div><div class="big">${ph.past?Math.abs(days(today,m.vote)):ph.dv}<small>日</small></div></div></div><p class="note">${ph.past?"次の選挙の投票日がわかったら、プロフィールから入れてください。":"毎日の発信を、少しずつ積み重ねる時期です。"}${ph.past?`<br><button type="button" class="lk" data-edit>次の投票日を入れる</button>`:""}</p>`}
+  $("cd").innerHTML=h;
+}
+const toolURL=k=>{const [p,hs]=String(k).split("#");return `../${p}/index.html${hs?"#"+hs:""}`};
+function pickTasks(ph){
+  const pool=T[ph]||T.normal||[];if(pool.length<=3)return pool.slice();
+  const n=Math.floor(Date.parse(today)/864e5),st=(n*3)%pool.length,out=[];
+  for(let i=0;i<3;i++)out.push(pool[(st+i)%pool.length]);return out;
+}
+function renderTodo(ph){
+  const L=pickTasks(ph.p),st=LS.get("lp_me_done",{});const done=new Set(st.d===today?st.ids||[]:[]);
+  $("tdate").textContent=md(today);
+  $("todo").innerHTML=L.map(t=>`<li class="${done.has(t.id)?"done":""}"><input type="checkbox" data-id="${t.id}" ${done.has(t.id)?"checked":""} aria-label="できた"><div class="tx">${esc(t.t)}${t.k?`<br><a class="go" href="${toolURL(t.k)}" data-tool="${esc(t.k)}">ツールを開く →</a>`:""}</div></li>`).join("");
+  const upd=()=>{
+    const n=L.filter(t=>done.has(t.id)).length;
+    $("pbar").style.width=(L.length?n/L.length*100:0)+"%";$("ptx").textContent=`${n} / ${L.length}`;
+    $("yay").hidden=!(L.length&&n===L.length);
+    const s=LS.get("lp_me_streak",{});$("streak").hidden=!(s.n>=2&&(s.last===today||s.last===addD(today,-1)));$("streak").textContent=`続けて${s.n||0}日目`;
+  };
+  $("todo").onchange=e=>{
+    const c=e.target.closest("input[data-id]");if(!c)return;
+    if(c.checked)done.add(c.dataset.id);else done.delete(c.dataset.id);
+    c.closest("li").classList.toggle("done",c.checked);
+    LS.set("lp_me_done",{d:today,ids:[...done]});
+    if(c.checked){const s=LS.get("lp_me_streak",{});if(s.last!==today){s.n=s.last===addD(today,-1)?(s.n||0)+1:1;s.last=today;LS.set("lp_me_streak",s)}ga("my_task",{id:c.dataset.id})}
+    upd();
+  };
+  upd();
+}
+function renderTip(){
+  const mdN=today.slice(5);const t=TIPS.find(x=>x.from<=x.to?(mdN>=x.from&&mdN<=x.to):(mdN>=x.from||mdN<=x.to));
+  $("tipc").hidden=!t;if(t)$("tip").innerHTML=esc(t.t)+(t.k?` <a href="${toolURL(t.k)}">投稿文をつくる →</a>`:"");
+}
+/* Xの伸び */
+const parseFol=tx=>{const s=tx.indexOf("LP_FOL=");if(s<0)throw new Error("format");const e=tx.indexOf("};",s);const o=JSON.parse(tx.slice(s+7,e+1));if(!o||!o.f)throw new Error("format");return o};
+async function getBase(){
+  const key="lp_trend_v1";
+  try{const c=JSON.parse(localStorage.getItem(key)||"null");if(c&&c.cur===F.t&&Date.now()-c.at<3*3600e3&&c.f)return c}catch(e){}
+  const tc=jst(F.t),until=new Date((isNaN(tc)?Date.now():tc)-7*864e5).toISOString();
+  const r=await fetch(`https://api.github.com/repos/${REPO}/commits?path=kokumin/fol.js&until=${encodeURIComponent(until)}&per_page=1`,{headers:{Accept:"application/vnd.github+json"}});
+  if(!r.ok)throw new Error("api "+r.status);
+  const j=await r.json(),full=Array.isArray(j)&&j.length>0,sha=full?j[0].sha:FIRST;
+  const x=await fetch(`https://raw.githubusercontent.com/${REPO}/${sha}/kokumin/fol.js`);
+  if(!x.ok)throw new Error("raw "+x.status);
+  const o=parseFol(await x.text()),c={cur:F.t,at:Date.now(),t:o.t,f:o.f,full,src:"git"};
+  try{localStorage.setItem(key,JSON.stringify(c))}catch(e){}
+  return c;
+}
+function spark(hist){
+  if(hist.length<2)return"";
+  const v=hist.map(x=>x.n),mn=Math.min(...v),mx=Math.max(...v),w=300,h=48,n=v.length;
+  const pts=v.map((y,i)=>`${(i/(n-1)*w).toFixed(1)},${(mx===mn?h/2:h-4-(y-mn)/(mx-mn)*(h-8)).toFixed(1)}`).join(" ");
+  return `<svg class="sp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#2068B0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function renderX(m){
+  const r=m.h&&byH.get(lc(m.h));
+  if(!r){$("xg").innerHTML=m.h?`<p>@${esc(m.h)} は、まだXまとめに載っていないため、伸びを出せません。<br>載せてほしいときは、Xの <a href="https://x.com/soma_takimoto" target="_blank" rel="noopener">@soma_takimoto</a> にDMでお知らせください。</p>`:`<p>Xのユーザー名を入れると、フォロワーの伸びと順位がここに出ます。<br><button type="button" class="lk" data-edit>Xのユーザー名を入れる</button></p>`;return}
+  const n=cur(r);
+  let hist=LS.get("lp_me_hist",[]);if(!Array.isArray(hist)||(hist[0]&&lc(hist[0].h)!==lc(r[4])))hist=[];
+  if(typeof n==="number"&&F.t&&(!hist.length||hist[hist.length-1].t!==F.t)){hist.push({h:r[4],t:F.t,n});hist=hist.slice(-60);LS.set("lp_me_hist",hist)}
+  const prev=hist.length>=2?hist[hist.length-2]:null,dPrev=prev&&typeof n==="number"?n-prev.n:null;
+  $("xg").innerHTML=`<div class="top"><div><div class="n">${typeof n==="number"?n.toLocaleString():"–"}<small>人</small></div><p class="hint" style="margin-top:4px">${F.t?fmtT(F.t)+" 時点のフォロワー":"フォロワー"}</p></div><div class="d" id="xw">…<small>この1週間</small></div>${dPrev!=null?`<div class="d" style="color:var(--b500)">${dPrev>=0?"+":""}${dPrev.toLocaleString()}<small>前に見たときから</small></div>`:""}</div>${spark(hist)}<p class="rk" id="xr"></p><h3 id="xph" hidden></h3><ul class="mini" id="xp"></ul><p class="hint"><a href="../x/index.html#trend">Xまとめの「今週の勢い」を見る →</a></p>`;
+  const show=b=>{
+    if(!b||!b.f){$("xw").innerHTML=`–<small>この1週間</small>`;return}
+    const L=[];for(const x of R){const bb=b.f[x[4]],c=cur(x);if(typeof bb!=="number"||typeof c!=="number"||bb<0)continue;L.push({r:x,inc:c-bb})}
+    L.sort((a,b2)=>b2.inc-a.inc);
+    const mine=L.find(x=>lc(x.r[4])===lc(r[4]));
+    const lab=b.src==="git"&&b.full?"この1週間":`${fmtT(b.t)}から`;
+    if(!mine){$("xw").innerHTML=`–<small>${lab}</small>`;return}
+    $("xw").innerHTML=`${mine.inc>=0?"+":""}${mine.inc.toLocaleString()}<small>${lab}</small>`;
+    const rank=L.indexOf(mine)+1,PL=L.filter(x=>x.r[0]===r[0]),prank=PL.indexOf(mine)+1;
+    $("xr").innerHTML=mine.inc>0?`伸びた人数は、全体で <b>${rank}位</b>（${L.length}人中）・${esc(P[r[0]]||"")}で <b>${prank}位</b>（${PL.length}人中）です。`:`この期間は、まだ伸びていません。今日やることから、1つ発信してみましょう。`;
+    const top=PL.filter(x=>x.inc>0&&lc(x.r[4])!==lc(r[4])).slice(0,3);
+    if(top.length){$("xph").hidden=false;$("xph").textContent=`${P[r[0]]||""}で伸びている人`;$("xp").innerHTML=top.map(x=>`<li>${avHTML(x.r[1],x.r[4],"s")}<span class="nm">${esc(x.r[1])}<small>${esc(x.r[6]||x.r[8]||"")}</small></span><a class="v" href="https://x.com/${encodeURIComponent(x.r[4])}" target="_blank" rel="noopener">+${x.inc.toLocaleString()}人</a></li>`).join("")}
+  };
+  getBase().catch(()=>B0&&B0.f?{t:B0.t,f:B0.f,full:false,src:"data"}:null).then(show).catch(()=>show(null));
+}
+function renderNews(){
+  const seen=LS.get("lp_me_news","");const fresh=d=>seen?d>seen:days(d,today)<=2;
+  $("news").innerHTML=NEWS.slice(0,6).map(x=>`<li><a href="../${esc(x.u)}"><b>${fresh(x.d)?`<span class="new">NEW</span>`:""}${esc(x.t)}</b><span><time>${md(x.d)}</time>${esc(x.s)}</span></a></li>`).join("");
+  const mx=NEWS.reduce((a,x)=>x.d>a?x.d:a,"");if(mx)LS.set("lp_me_news",mx);
+}
+const TOOLS={post:["投稿文","M4 5h16v11H10l-4.5 3.5V16H4z"],thumbnail:["バナー・サムネ","M4 5h16v14H4zM4 15l4.5-4.5 4 4 3-3L20 15"],edit:["動画の無料編集","M7 2.5h10v19H7zM10.5 9.5v5l4-2.5z"],frame:["動画フレーム","M4 5.5h16v13H4zM10 9v6l5-3z"],cards:["政策カード","M7 3h7l4 4v14H7zM14 3v4h4M9.5 11h6M9.5 14.5h6"],profile:["Xプロフィール","M12 12.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1.3-3.6 4.2-5.5 7.5-5.5s6.2 1.9 7.5 5.5"],report:["議会報告","M5 3.5h14v17H5zM8 7.5h8M8 11h8M8 14.5h5"],speech:["演説原稿","M12 3.5a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0v-5a3 3 0 0 0-3-3zM6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3.5"],week:["週間予定","M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4"],qrcard:["QR付きカード","M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM18 14h2v2.5"],kit:["応援キット","M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"],follow:["まとめてフォロー","M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M16 11a2.5 2.5 0 1 0 0-5M17.5 15c1.8.4 3 1.8 3.5 4"],neta:["動画ネタ","M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"],schedule:["日程とSNSルール","M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4M8 14h3"]};
+const DEF=["post","thumbnail","edit","frame","cards","profile","report","speech"];
+function renderTools(ph){
+  const rec=(LS.get("lp_me_tools",[])||[]).filter(k=>TOOLS[k]);
+  const base=ph.p==="period"?["kit",...DEF]:DEF;
+  const list=[...new Set([...rec,...base])].slice(0,8);
+  $("tools").innerHTML=list.map(k=>`<a href="${toolURL(k)}" data-tool="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${TOOLS[k][1]}"/></svg>${esc(TOOLS[k][0])}</a>`).join("");
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[data-tool]");
+  if(a){const k=String(a.dataset.tool).split("#")[0];if(TOOLS[k]){const rec=(LS.get("lp_me_tools",[])||[]).filter(x=>x!==k);rec.unshift(k);LS.set("lp_me_tools",rec.slice(0,8))}ga("my_tool",{tool:k})}
+  if(e.target.closest("[data-edit]"))showSetup(true);
+});
+/* ホーム画面に追加 */
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;renderInstall()});
+window.addEventListener("appinstalled",()=>{ga("my_installed");$("insc").hidden=true});
+function renderInstall(){
+  if(standalone()||$("home").hidden){$("insc").hidden=true;return}
+  $("insc").hidden=false;
+  if(deferred){$("ins").innerHTML=`<p class="hint" style="margin-top:6px">ボタンを押すと、ホーム画面にろかぽりのアイコンができます。</p><button class="btn p" type="button" id="insb">ホーム画面に追加する</button>`;$("insb").onclick=async()=>{ga("my_install",{via:"prompt"});deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;renderInstall()};return}
+  if(iOS){$("ins").innerHTML=`<ol><li>Safariで、画面の下（iPadは上）の<b>共有ボタン</b>（四角から矢印が出ているマーク）を押す</li><li>メニューを下にずらして<b>「ホーム画面に追加」</b>を選ぶ</li><li>右上の<b>「追加」</b>を押す</li></ol>`;return}
+  $("ins").innerHTML=`<ol><li>ブラウザの<b>メニュー</b>（︙ や ⋯ のマーク）を開く</li><li><b>「ホーム画面に追加」</b>か<b>「アプリをインストール」</b>を選ぶ</li></ol>`;
+}
+function showHome(){
+  me=LS.get(KEY);if(!me){showSetup(false);return}
+  $("setup").hidden=true;$("home").hidden=false;
+  $("hav").outerHTML=avHTML(me.name,me.h).replace('class="av ','id="hav" class="av ');
+  $("hname").textContent=me.name+"さん";
+  $("hsub").textContent=[me.title,[me.pref,me.area].filter(Boolean).join(" ")].filter(Boolean).join("・")||"肩書きや地域を入れると、ツールに自動で入ります";
+  const ph=phaseOf(me);
+  renderCD(me,ph);renderTodo(ph);renderTip();renderX(me);renderNews();renderTools(ph);renderInstall();
+  window.scrollTo(0,0);
+}
+$("hedit").addEventListener("click",()=>showSetup(true));
+if(/[?&]src=home/.test(location.search))ga("my_open",{src:"home"});
+if(standalone())ga("my_open",{src:"standalone"});
+if(me)showHome();else showSetup(false);
+/* ホーム画面に追加したとき、電波がなくても開けるように */
+if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>{try{navigator.serviceWorker.register("../../sw.js").catch(()=>{})}catch(e){}})}
+}
+</script>
+</body>
+</html>
