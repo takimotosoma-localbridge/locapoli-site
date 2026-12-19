@@ -140,11 +140,22 @@
 .chs .g{font-size:14px;font-weight:700;color:var(--blue)}
 @media(max-width:900px){.wk{grid-template-columns:1fr}.chs{grid-template-columns:1fr}}
 </style>
+<style>
+.hps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.hps a{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--tint);border-radius:16px;padding:24px 26px;color:var(--text);box-shadow:inset 4px 0 0 var(--cyan)}
+.hps a:nth-child(2n){box-shadow:inset 4px 0 0 var(--b500)}
+.hps .k{font-size:12px;font-weight:700;color:var(--sub)}
+.hps b{font-size:18px;color:var(--ink)}
+.hps .u{font-size:13px;color:var(--sub);word-break:break-all}
+.hps .g{margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;color:var(--blue)}
+.hps a:hover b{color:var(--blue)}
+@media(max-width:900px){.hps{grid-template-columns:1fr}}
+</style>
 <section class="sec" id="works">
   <div class="wrap">
     <p class="label">WORKS</p>
-    <h2>動画制作実績</h2>
-    <p class="lead">撮影・編集を担当した動画の一部です。</p>
+    <h2>制作実績</h2>
+    <p class="lead">撮影・編集を担当した動画と、制作したホームページの一部です。</p>
     <div class="wk">
       <a class="w" href="https://www.youtube.com/watch?v=4D8xD46TTgg&amp;t=95s" target="_blank" rel="noopener"><span class="pl" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1.5v15l14-7.5z" fill="currentColor"/></svg></span><span class="k">政策・メッセージ動画</span><span class="t">【秋吉ともき】想いと政策の一部をお伝え‼️</span><span class="g">YouTubeで見る →</span></a>
       <a class="w" href="https://www.youtube.com/watch?v=mReL3z176RI" target="_blank" rel="noopener"><span class="pl" aria-hidden="true"><svg viewBox="0 0 16 18"><path d="M1 1.5v15l14-7.5z" fill="currentColor"/></svg></span><span class="k">福岡市長選挙／選挙PV</span><span class="t">【佐々木あやの・29歳】タスキをつなぐ。福岡を新しいステージへ【福岡市長選挙】</span><span class="g">YouTubeで見る →</span></a>
@@ -154,6 +165,14 @@
     <div class="chs">
       <a href="https://www.youtube.com/@sasaki.ayano.fukuoka/videos" target="_blank" rel="noopener"><span><span class="k">福岡市長選挙</span><b>佐々木あやの 様</b></span><span class="g">チャンネルを見る →</span></a>
       <a href="https://www.youtube.com/@kokumin_otsuka/videos" target="_blank" rel="noopener"><span><span class="k">福岡県議会議員選挙（福岡市東区）</span><b>大塚ひろたか 様（国民民主党）</b></span><span class="g">チャンネルを見る →</span></a>
+    </div>
+    <h3 class="sh">候補者・議員のホームページ制作</h3>
+    <div class="hps">
+      <a href="https://morita-shiori.jp/" target="_blank" rel="noopener"><span class="k">奈良県議会議員選挙 公認内定予定候補者（生駒市）</span><b>森田しおり 様</b><span class="u">morita-shiori.jp</span><span class="g">サイトを見る →</span></a>
+      <a href="https://takadakenji.jp/" target="_blank" rel="noopener"><span class="k">国民民主党 さいたま市大宮区 政策委員</span><b>高田けんじ 様</b><span class="u">takadakenji.jp</span><span class="g">サイトを見る →</span></a>
+      <!-- 公開確認後に追加（この形式でコピー）
+      <a href="https://example.jp/" target="_blank" rel="noopener"><span class="k">肩書き</span><b>氏名 様</b><span class="u">example.jp</span><span class="g">サイトを見る →</span></a>
+      -->
     </div>
   </div>
 </section>
