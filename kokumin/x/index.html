@@ -75,7 +75,21 @@
 .sc .acts{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .sc .h{font-size:13px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
 .supm{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pks .sc{box-shadow:inset 0 4px 0 var(--c,#28B8F0),inset 0 0 0 1px var(--line)}
+.pkt{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-bottom:12px;padding:3px 12px;border-radius:999px;background:var(--bluel);color:var(--blue);font-size:12px;font-weight:700;line-height:1.6}
+.pkt svg{width:14px;height:14px}
+.pkh{margin-top:20px;font-size:12.5px;color:var(--sub);line-height:1.7}
 </style>
+<section class="sec" id="pickup" hidden>
+  <div class="wrap">
+    <p class="label">PICK UP</p>
+    <h2>運営からのおすすめ</h2>
+    <p class="lead">ろかぽりが発信や制作をお手伝いしている議員・予定候補者です。地域のために動いている人たちを、フォローで応援してください。</p>
+    <div class="sup pks" id="pks"></div>
+    <p class="pkh">ろかぽり（合同会社Local Bridge）が、SNSの発信や広報物・ホームページの制作をお手伝いしている方を載せています。</p>
+  </div>
+</section>
+
 <section class="sec c" id="support">
   <div class="wrap">
     <p class="label">SUPPORT</p>
@@ -295,6 +309,18 @@ const kindChip=r=>r[6]&&r[8]?'<span class="chip g">議員</span> <span class="ch
 
 // フォロワー300人以下（12人まで表示）
 $("sup").innerHTML=lows.slice(0,12).map(r=>`<div class="sc"><div class="who">${av(r)}<div class="nmw"><span class="nm">${esc(r[1])}</span><span class="kn">${esc(r[2])}</span></div></div><div class="tp">${kindChip(r)}</div><span class="as">${place(r)}</span><span class="fl"><b>${r[13]}</b>フォロワー</span><div class="acts"><a class="h" href="${xu(r[4])}" target="_blank" rel="noopener">@${esc(r[4])}</a><a class="btn p s" href="${fu(r[4])}" target="_blank" rel="noopener">フォローする</a></div></div>`).join("");
+
+// 運営からのおすすめ：ろかぽりがお手伝いしている人のXハンドル（data.js の R にいる人だけ表示）
+{
+  const PICKS=["Hisayuki_SAKAI","mrt_kokuminnara","TERADA_Soichiro","manamimatsfy","sasaki_takuma_","hashimoto_1st","kosei_nakamura_"];
+  const byH=new Map(R.map(r=>[String(r[4]).toLowerCase(),r]));
+  const PK=PICKS.map(h=>byH.get(String(h).toLowerCase())).filter(Boolean);
+  if(PK.length){
+    $("pickup").hidden=false;
+    $("pks").innerHTML=PK.map(r=>`<div class="sc"><span class="pkt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>ろかぽりがお手伝い中</span><div class="who">${av(r)}<div class="nmw"><span class="nm">${esc(r[1])}</span><span class="kn">${esc(r[2])}</span></div></div><div class="tp">${kindChip(r)}</div><span class="as">${place(r)}</span>${r[13]>=0?`<span class="fl"><b>${r[13].toLocaleString()}</b>フォロワー</span>`:""}<div class="acts"><a class="h" href="${xu(r[4])}" target="_blank" rel="noopener">@${esc(r[4])}</a><a class="btn p s" href="${fu(r[4])}" target="_blank" rel="noopener" data-pk="${esc(r[4])}">フォローする</a></div></div>`).join("");
+    $("pks").addEventListener("click",e=>{const a=e.target.closest("a[data-pk]");if(a){try{window.gtag&&gtag("event","pickup_follow",{account:a.dataset.pk})}catch(_){}}});
+  }
+}
 
 // 最近Xを始めた人
 $("rail").innerHTML=nw.map(r=>`<a class="nc" href="${xu(r[4])}" target="_blank" rel="noopener"><span class="when">${ym(r[5])} 開設</span><span class="who">${av(r)}<span class="nm">${esc(r[1])}</span></span><span class="as">${place(r)}</span><span class="tp">${kindChip(r)}</span><span class="h">@${esc(r[4])}</span></a>`).join("");
