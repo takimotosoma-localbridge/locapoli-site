@@ -312,7 +312,7 @@ $("sup").innerHTML=lows.slice(0,12).map(r=>`<div class="sc"><div class="who">${a
 
 // 運営からのおすすめ：ろかぽりがお手伝いしている人のXハンドル（data.js の R にいる人だけ表示）
 {
-  const PICKS=["Hisayuki_SAKAI","mrt_kokuminnara","TERADA_Soichiro","manamimatsfy","sasaki_takuma_","hashimoto_1st","kosei_nakamura_"];
+  const PICKS=["Hisayuki_SAKAI","mrt_kokuminnara","TERADA_Soichiro","manamimatsfy","sasaki_takuma_","hashimoto_1st","kosei_nakamura_","_Takada_Kenji"];
   const byH=new Map(R.map(r=>[String(r[4]).toLowerCase(),r]));
   const PK=PICKS.map(h=>byH.get(String(h).toLowerCase())).filter(Boolean);
   if(PK.length){
