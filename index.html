@@ -439,6 +439,7 @@
         <label class="fl">電話番号<input type="tel" name="tel" autocomplete="tel"></label>
       </div>
       <div class="sel"><strong>シミュレーターで選択中：</strong><span id="selNames">なし</span></div>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
       <label class="fl">ご相談内容<textarea name="body" rows="4"></textarea></label>
       <label class="cb"><input type="checkbox" id="agree"><span><a href="privacy.html">プライバシーポリシー</a>に同意する</span></label>
       <button class="btn p" type="submit">送信する（メールが開きます）</button>
@@ -535,6 +536,13 @@ $("form").addEventListener("submit",e=>{
   const needs=[...f.querySelectorAll("input[name=need]:checked")].map(x=>x.value).join("・")||"（未選択）";
   const body=`ご用件：${needs}\nお名前：${f.name.value}\n議員名・陣営名：${f.camp.value}\n予定している選挙：${f.elec.value}\n選挙の時期：${f.when.value}\nメール：${f.email.value}\n電話：${f.tel.value}\nシミュレーターで選択中：${$("selNames").textContent}\n概算（初期・税込）：${$("one").textContent}円〜／月額：${$("mon").textContent}円〜\n\nご相談内容：\n${f.body.value}`;
   try{if(typeof window.gtag==="function")gtag("event","consult_submit",{needs})}catch(_){}
+  const ENDPOINT="";// Apps ScriptのウェブアプリURLを入れると、スプレッドシート記録とSlack通知に切り替わる
+  if(ENDPOINT){
+    const btn=f.querySelector("button[type=submit]");btn.disabled=true;
+    const fd=new URLSearchParams({needs,name:f.name.value,camp:f.camp.value,elec:f.elec.value,when:f.when.value,email:f.email.value,tel:f.tel.value,sel:$("selNames").textContent,one:$("one").textContent,mon:$("mon").textContent,body:f.body.value,website:f.website?f.website.value:""});
+    fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:fd}).then(()=>{done.textContent="送信しました。2営業日以内にご連絡します。";f.reset();btn.disabled=false}).catch(()=>{done.textContent="送信できませんでした。takimoto.soma@localbridge.jp まで直接お送りください。";btn.disabled=false});
+    return;
+  }
   location.href="mailto:takimoto.soma@localbridge.jp?subject="+encodeURIComponent("【ろかぽり】見積もり・相談 "+f.name.value)+"&body="+encodeURIComponent(body);
   done.textContent="メールアプリで送信内容を開きました。開かない場合は takimoto.soma@localbridge.jp まで直接お送りください。";
 });
