@@ -1,9 +1,9 @@
 /* ろかぽり 共通スタイル — 白基調に、Local Bridgeのロゴの青（#185A99〜#28B8F0）を重ねて使う */
 :root{color-scheme:only light;
---bg:#FFFFFF;--ink:#0B0E14;--text:#334155;--sub:#5B6B80;--line:#E1E9F2;
---b700:#185A99;--blue:#2068B0;--b500:#3088C8;--hi:#42A5F5;--cyan:#28B8F0;--cyand:#0B7FB0;
---b100:#D9ECFA;--b50:#EEF6FD;--c50:#E8F7FE;--tint:#F3F8FD;--bluel:#E3F0FB;--blue2:#185A99;
---grad:linear-gradient(120deg,#2068B0 0%,#3088C8 55%,#28B8F0 100%)}
+--bg:#FFFFFF;--ink:#0B0E14;--text:#334155;--sub:#5B6B80;--line:#E6E2CF;
+--b700:#0B2152;--blue:#12306E;--b500:#1F4C9A;--hi:#FFC800;--cyan:#FFC800;--cyand:#B07A00;
+--b100:#FFF0A8;--b50:#FFF9DC;--c50:#FFF3B8;--tint:#FFFBEA;--bluel:#FFF3B8;--blue2:#0B2152;
+--grad:linear-gradient(120deg,#0B2152 0%,#12306E 55%,#1F4C9A 100%)}
 html{color-scheme:only light;background:#fff}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -21,7 +21,7 @@ img,svg,canvas,video{max-width:100%}
 .sec.c{background:var(--c50)}
 .sec.g{background:var(--grad);color:#fff}
 .sec.g h2,.sec.g h3{color:#fff}
-.sec.g .label{color:#DDF2FF}
+.sec.g .label{color:#FFE680}
 .sec.g .label::before{background:#fff}
 .sec.g .lead,.sec.g .hint{color:#EAF5FF}
 .sec.g a:not(.btn){color:#fff}
@@ -55,7 +55,7 @@ h2{font-size:clamp(26px,3.2vw,36px)}
 
 /* ヘッダー（上に青のライン） */
 .gh{background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.gh::before{content:"";display:block;height:4px;background:var(--grad)}
+.gh::before{content:"\1F430  国民民主党のファンが作った、非公式のサイトです";display:block;background:#FFC800;color:#12306E;text-align:center;font-size:12px;font-weight:700;line-height:26px;height:26px;letter-spacing:.04em}
 .gh .wrap{display:flex;align-items:center;gap:20px;min-height:66px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:20px;line-height:1.25;flex:none}
 .logo svg{width:34px;height:34px;flex:none}
@@ -136,3 +136,5 @@ textarea{min-height:128px;resize:vertical}
 .gln{margin:18px 0 0;font-size:14.5px}
 .gln a{font-weight:700}
 @media (max-width:640px){.gbn-go{width:100%;text-align:center}}
+
+successfully downloaded text file (SHA: 841bee568b8dfef16a9d9cfd5276e1538913de0e)
