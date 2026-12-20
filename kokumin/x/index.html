@@ -318,7 +318,7 @@ $("sup").innerHTML=lows.slice(0,12).map(r=>`<div class="sc"><div class="who">${a
   // ホームページを公開している人（トップの「制作実績」と同じ）
   const HP={"mrt_kokuminnara":"https://morita-shiori.jp/","_takada_kenji":"https://takadakenji.jp/","shibata_shohei":"https://shibata-shohei.jp/","manamimatsfy":"https://matsumoto-manami.jp/"};
   // 選挙で使っている名前の表記（党サイトの表記とちがう人）
-  const NM={"mrt_kokuminnara":"森田 しおり","taminpnl":"平川 たかこ"};
+  const NM={"mrt_kokuminnara":"森田 しおり","taminpnl":"平川 たかこ","_takada_kenji":"高田 けんじ"};
   const lc=s=>String(s).toLowerCase();
   const byH=new Map(R.map(r=>[lc(r[4]),r]));
   const byX=new Map((Array.isArray(D.X)?D.X:[]).filter(x=>x[0]==="支援").map(x=>[lc(x[4]),x]));
