@@ -125,7 +125,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const PM={};D.people.forEach(p=>PM[p.h]=p);
 const KYU=[[30.9,129.4],[33.95,131.95]];
 const map=L.map('map',{scrollWheelZoom:true,zoomSnap:.5,minZoom:5,maxZoom:17}).fitBounds(KYU);
-L.tileLayer('https://cyberjapan.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a>'}).addTo(map);
+const gsi=L.tileLayer('https://cyberjapan.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a>'}).addTo(map);
+/* 国土地理院の地図が読み込めないときは、別の地図に切り替える */
+let tOK=0,tNG=0,swapped=false;
+gsi.on('tileload',()=>{tOK++});
+gsi.on('tileerror',()=>{tNG++;if(!swapped&&tOK===0&&tNG>=3){swapped=true;map.removeLayer(gsi);L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:18,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map).on('tileerror',function(){if(!this._sw2){this._sw2=1;map.removeLayer(this);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map)}})}});
 const sur=n=>n.split(/[ 　]/)[0];
 const link=(h,id)=>id?'https://x.com/'+h+'/status/'+id:'https://x.com/'+h;
 const TYPE={p:'活動',f:'予定',n:'投稿なし'},COL={p:'#12306E',f:'#C99700',n:'#8A97A6'};
