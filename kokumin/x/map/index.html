@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5TLKPS74BD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5TLKPS74BD');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>九州の議員 活動マップ｜ろかぽり</title>
+<meta name="description" content="九州・沖縄の国民民主党の議員・予定候補者が、どこでどんな活動をしたか。Xの投稿から地図にまとめました。明日以降の予定も載せています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
+<style>
+.ph{padding-bottom:18px;background:linear-gradient(180deg,#FFF3B8 0%,#FFFBE6 100%);border-bottom:4px solid #FFC800}
+.ph h1{color:#12306E}.ph .lead{color:#3A3A3A}
+.ph h1{font-size:clamp(26px,4vw,40px)}
+.mp{padding:4px 0 72px}
+.mp .wrap{max-width:1240px}
+.ctl{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);background:#fff;overflow:hidden}
+.seg button{font:inherit;font-size:13.5px;font-weight:700;padding:9px 16px;border:0;background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#12306E;color:#FFD400}
+.seg button i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.chips button{font:inherit;font-size:13px;font-weight:700;padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:#FFC800;border-color:#FFC800;color:#12306E}
+.q{flex:1 1 180px;min-width:150px;max-width:260px;font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.q:focus{outline:none;border-color:#FFC800;box-shadow:0 0 0 3px #FFF0A8}
+.sum{font-size:13px;color:var(--sub);margin-left:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start}
+.mapw{position:relative}
+#map{height:min(78vh,820px);min-height:460px;border-radius:18px;box-shadow:0 0 0 1px var(--line);z-index:0;background:#EAF1F8}
+.side{height:min(78vh,820px);min-height:460px;overflow:auto;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);background:#fff}
+.side h2{font-size:13.5px;margin:0;padding:11px 16px;position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);color:var(--ink);z-index:1}
+.dh{font-size:12px;font-weight:700;color:#12306E;background:#FFF3B8;padding:5px 16px;position:sticky;top:41px}
+.it{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 16px;cursor:pointer}
+.it:hover,.it.on{background:#FFF9DC}
+.it b{font-size:14px;color:var(--ink)}
+.it small{font-size:12px;color:var(--sub);font-weight:500;margin-left:6px}
+.it span{display:block;font-size:12.5px;color:var(--text);line-height:1.6;margin-top:2px}
+.it em.f{color:#12306E}
+.it em{font-style:normal;font-size:11px;font-weight:700;color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.empty{padding:28px 16px;font-size:13.5px;color:var(--sub)}
+/* ピン：名字＋日付のラベル */
+.lp{position:relative;display:inline-flex;align-items:center;gap:5px;transform:translate(-50%,-100%);margin-top:-7px;padding:4px 9px 4px 8px;border-radius:999px;color:#fff;font-size:12px;font-weight:700;line-height:1;white-space:nowrap;border:2px solid #fff;box-shadow:0 2px 7px rgba(11,42,79,.35);font-family:inherit}
+.lp::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-5px;border:5px solid transparent;border-top:6px solid #fff;border-bottom:0}
+.lp::before{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-3px;border:3px solid transparent;border-top:4px solid var(--bg,#2068B0);border-bottom:0;z-index:1}
+.lp small{font-size:10.5px;font-weight:500;opacity:.92}
+.lp.p{--bg:#12306E;background:#12306E}.lp.f{--bg:#FFC800;background:#FFC800;color:#12306E}
+.lp.n{--bg:#8A97A6;background:#8A97A6;padding:3px 7px;font-weight:500;font-size:11px}
+.lp.sel{outline:3px solid rgba(255,200,0,.7)}
+.leaflet-div-icon.lpw{background:none;border:0}
+.cl{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#12306E;color:#FFD400;font-weight:900;font-size:14px;border:3px solid #fff;box-shadow:0 2px 8px rgba(11,42,79,.4)}
+.cl.f{background:#FFC800;color:#12306E}.cl.n{background:#8A97A6;color:#fff}
+.pop{font-size:13px;line-height:1.75;min-width:230px}
+.pop h3{font-size:15px;margin:0 0 1px}
+.pop h3 a{color:var(--ink);text-decoration:none}
+.pop .m{color:#5B6B80;font-size:12px;margin-bottom:6px}
+.pop .e{padding:6px 0;border-top:1px solid #E1E9F2}
+.pop .e b{color:#12306E}.pop .e.f b{color:#B07A00}
+.pop a.x{font-weight:700;color:#12306E;text-decoration:underline;text-decoration-color:#FFC800;text-decoration-thickness:3px}
+.leaflet-popup-content{margin:12px 14px}
+.note{margin-top:14px;font-size:12.5px;line-height:1.8;color:var(--sub)}
+.leaflet-container{font-family:inherit}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.side{height:auto;max-height:60vh;min-height:0}#map{height:62vh;min-height:380px}.sum{margin-left:0;width:100%}.seg{width:100%}.seg button{flex:1;padding:9px 6px;font-size:12.5px}}
+</style>
+</head>
+<body>
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C18 4 9 16 9 32c0 15 10 28 23 28s23-13 23-28C55 16 46 4 32 4z" fill="#2068B0"/><ellipse cx="32" cy="28" rx="14" ry="11.5" fill="#fff"/><circle cx="26.5" cy="27.5" r="3.6" fill="#0B0E14"/><circle cx="37.5" cy="27.5" r="3.2" fill="none" stroke="#0B0E14" stroke-width="1.8"/><path d="M27 34q5 2.8 10 0" stroke="#0B0E14" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../../index.html">国民民主党エリア</a>
+    <a href="../index.html">Xまとめ</a>
+    <a href="../../index.html#tools">ツール</a>
+    <a class="cta" href="../../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<section class="ph"><div class="wrap">
+  <p class="crumb"><a href="../../../index.html">ろかぽり</a> ／ <a href="../../index.html">国民民主党エリア</a> ／ <a href="../index.html">Xまとめ</a> ／ 九州 活動マップ</p>
+  <h1>九州の議員 活動マップ</h1>
+  <p class="lead">九州・沖縄の議員・予定候補者について、Xの投稿から「どこで、どんな活動をしたか」を地図にしました。濃い青が最近の活動、黄色が明日以降の予定です。ピンをタップすると内容と元のポストが開きます。</p>
+</div></section>
+
+<section class="mp"><div class="wrap">
+  <div class="ctl">
+    <div class="row">
+      <div class="seg" role="group" aria-label="種類">
+        <button type="button" data-t="all" aria-pressed="true">すべて</button>
+        <button type="button" data-t="p" aria-pressed="false"><i style="background:#12306E"></i>活動</button>
+        <button type="button" data-t="f" aria-pressed="false"><i style="background:#FFC800"></i>予定</button>
+        <button type="button" data-t="n" aria-pressed="false"><i style="background:#8A97A6"></i>投稿なし</button>
+      </div>
+      <input class="q" id="q" type="search" placeholder="名前・地名で探す" aria-label="名前・地名で探す">
+      <span class="sum" id="sum"></span>
+    </div>
+    <div class="row chips" id="pf" role="group" aria-label="県で絞る"></div>
+  </div>
+  <div class="grid">
+    <div class="mapw"><div id="map" role="application" aria-label="九州の活動マップ"></div></div>
+    <aside class="side"><h2 id="sh">一覧</h2><div id="list"></div></aside>
+  </div>
+  <p class="note">2026年12月20日時点の各自のXの投稿（12/1以降）から作成しました。ピンの位置は、投稿に書かれた場所をもとにした目安で、実際の場所とずれることがあります。「予定」は投稿に書かれたものだけで、日付や会場が分からないものは元のポストで確認してください。X の投稿は直近分のみを読み取っています。掲載・修正は <a href="https://x.com/soma_takimoto" target="_blank" rel="noopener">@soma_takimoto</a> へのDMで受け付けています。地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院 淡色地図</a></p>
+</div></section>
+
+<footer class="gf"><div class="wrap">
+  <p class="copy"><a href="../../../privacy.html">プライバシーポリシー</a><span>© 2026 Local Bridge LLC.</span></p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script>
+const D={"people": [{"h": "yoshiyanakamaru", "n": "中丸 よしや", "pref": "福岡県", "a": "久留米市(予定候補)", "lat": 33.319, "lng": 130.508, "on": false}, {"h": "hayashidanet", "n": "林田 朋也", "pref": "長崎県", "a": "諫早市(県議予定)", "lat": 32.8447, "lng": 130.0535, "on": true}, {"h": "ShinnoRyohei", "n": "新納 亮平", "pref": "福岡県", "a": "福岡市早良区", "lat": 33.5764, "lng": 130.3358, "on": true}, {"h": "ozaki_manami", "n": "尾崎 まなみ", "pref": "宮崎県", "a": "延岡市(予定候補)", "lat": 32.582, "lng": 131.665, "on": false}, {"h": "nakachi_kaoru", "n": "仲地 薫", "pref": "沖縄県", "a": "沖縄市議", "lat": 26.3344, "lng": 127.8057, "on": true}, {"h": "itaru_ueda", "n": "上田 いたる", "pref": "熊本県", "a": "熊本市(県議予定)", "lat": 32.8031, "lng": 130.7079, "on": true}, {"h": "kokumin_otsuka", "n": "大塚 弘尊", "pref": "福岡県", "a": "福岡市東区(県議予定)", "lat": 33.62, "lng": 130.45, "on": true}, {"h": "yuto_takasaki6", "n": "高崎 裕人", "pref": "福岡県", "a": "小郡市議", "lat": 33.4, "lng": 130.55, "on": false}, {"h": "Nakagawa0301", "n": "中川 いくえ", "pref": "宮崎県", "a": "延岡市(県議予定)", "lat": 32.582, "lng": 131.665, "on": false}, {"h": "kkusaba0508", "n": "草場 健次", "pref": "佐賀県", "a": "佐賀市議", "lat": 33.2494, "lng": 130.2988, "on": false}, {"h": "nagahama_ito", "n": "永濱 晋一郎", "pref": "福岡県", "a": "糸島市議", "lat": 33.5572, "lng": 130.1953, "on": true}, {"h": "OkabayashiNaoto", "n": "岡林 直人", "pref": "福岡県", "a": "太宰府市議", "lat": 33.5119, "lng": 130.5226, "on": true}, {"h": "kokuusa2kk", "n": "梅原 和喜", "pref": "長崎県", "a": "長崎市議", "lat": 32.7503, "lng": 129.8777, "on": false}, {"h": "kokuusa4kk", "n": "小野原 茂", "pref": "長崎県", "a": "佐世保市議", "lat": 33.18, "lng": 129.723, "on": false}, {"h": "kokuusa5kk", "n": "柴山 賢一", "pref": "長崎県", "a": "佐世保市議", "lat": 33.18, "lng": 129.723, "on": false}, {"h": "kokuusa66kk", "n": "久野 秀敏", "pref": "長崎県", "a": "佐世保市議", "lat": 33.18, "lng": 129.723, "on": false}, {"h": "kokuusa3kk", "n": "山下 隆良", "pref": "長崎県", "a": "佐世保市議", "lat": 33.18, "lng": 129.723, "on": false}, {"h": "kokuusa7kk", "n": "西田 健", "pref": "長崎県", "a": "長与町議", "lat": 32.82, "lng": 129.87, "on": false}, {"h": "kokuusa8kk", "n": "山口 一三", "pref": "長崎県", "a": "時津町議", "lat": 32.83, "lng": 129.86, "on": false}, {"h": "ngsk_kokumin", "n": "五輪 清隆", "pref": "長崎県", "a": "長崎市議", "lat": 32.7503, "lng": 129.8777, "on": false}, {"h": "_okazakiatsushi", "n": "岡崎 あつし", "pref": "福岡県", "a": "行橋市(県議予定)", "lat": 33.7287, "lng": 130.9798, "on": false}, {"h": "ryo_utsunomiya_", "n": "宇都宮 亮", "pref": "福岡県", "a": "北九州市小倉北区", "lat": 33.883, "lng": 130.875, "on": false}, {"h": "isahaya_tarami", "n": "橋本 裕太", "pref": "長崎県", "a": "諫早市議", "lat": 32.8445, "lng": 130.056, "on": true}, {"h": "GOGOcobayashi", "n": "庵下 ともひろ", "pref": "宮崎県", "a": "小林市(予定候補)", "lat": 31.9954, "lng": 130.9726, "on": true}, {"h": "kokumin_shingo", "n": "羽田 慎吾", "pref": "熊本県", "a": "熊本市南区(予定候補)", "lat": 32.741, "lng": 130.705, "on": true}, {"h": "Aya_Comicado", "n": "こみかど 綾", "pref": "宮崎県", "a": "延岡市議", "lat": 32.582, "lng": 131.665, "on": true}, {"h": "ksk_0910", "n": "中村 けいすけ", "pref": "福岡県", "a": "前・福津市議", "lat": 33.7742, "lng": 130.4936, "on": true}, {"h": "nakamakoza", "n": "仲宗根 誠", "pref": "沖縄県", "a": "沖縄市議", "lat": 26.3344, "lng": 127.8057, "on": true}, {"h": "santanzonoteruo", "n": "三反園 輝男", "pref": "鹿児島県", "a": "鹿児島市議", "lat": 31.596, "lng": 130.557, "on": false}, {"h": "Keiju_Fuchikami", "n": "渕上 桂樹", "pref": "長崎県", "a": "長崎市(予定候補)", "lat": 32.7445, "lng": 129.876, "on": true}, {"h": "yasuudrummer", "n": "川越 康史", "pref": "宮崎県", "a": "宮崎市(県議予定)", "lat": 31.91, "lng": 131.42, "on": false}, {"h": "taisuke_nkmr", "n": "中村 泰輔", "pref": "長崎県", "a": "長崎県議", "lat": 32.7511, "lng": 129.8666, "on": true}, {"h": "yutaka_farm", "n": "﨑枝 裕次", "pref": "沖縄県", "a": "竹富町議", "lat": 24.34, "lng": 124.16, "on": false}, {"h": "kyoko_ohta", "n": "大田 京子", "pref": "福岡県", "a": "福岡県議(南区)", "lat": 33.55, "lng": 130.42, "on": false}, {"h": "shimazutetsuya6", "n": "島津 哲也", "pref": "熊本県", "a": "熊本市議(西区)", "lat": 32.79, "lng": 130.66, "on": true}, {"h": "fujiseyasushi", "n": "藤瀬 康司", "pref": "福岡県", "a": "志免町議", "lat": 33.5838, "lng": 130.5174, "on": true}, {"h": "taminpnl", "n": "平川 孝子", "pref": "福岡県", "a": "福津市(市議選候補)", "lat": 33.7742, "lng": 130.4936, "on": true}, {"h": "akiosan10", "n": "佐藤 昭生", "pref": "大分県", "a": "豊後大野市議", "lat": 32.976, "lng": 131.583, "on": true}, {"h": "tsuma241", "n": "津曲 雄也", "pref": "福岡県", "a": "春日市(予定候補)", "lat": 33.53, "lng": 130.47, "on": true}, {"h": "ryomaeda_saw", "n": "前田 りょう", "pref": "宮崎県", "a": "延岡市議", "lat": 32.582, "lng": 131.665, "on": false}, {"h": "MakishimaKei", "n": "まきしま 啓", "pref": "福岡県", "a": "福岡市中央区(予定候補)", "lat": 33.585, "lng": 130.4, "on": true}, {"h": "uezatotadashi", "n": "上里 直司", "pref": "沖縄県", "a": "那覇市議", "lat": 26.217, "lng": 127.719, "on": true}, {"h": "naomichi_kuroki", "n": "黒木 なおみち", "pref": "宮崎県", "a": "児湯郡(県議予定)", "lat": 32.13, "lng": 131.45, "on": false}, {"h": "Hisayuki_SAKAI", "n": "酒井 久之", "pref": "福岡県", "a": "福岡市博多区(予定候補)", "lat": 33.59, "lng": 130.42, "on": true}, {"h": "nekoya_purple", "n": "山下 陽平", "pref": "福岡県", "a": "須恵町(予定候補)", "lat": 33.61, "lng": 130.5, "on": true}], "past": [{"h": "hayashidanet", "d": "12/18", "p": "諫早市（街宣活動）", "lat": 32.8447, "lng": 130.0535, "t": "街宣活動。昼は海沿いの「長崎笑屋」で食事。", "id": "2134180354726764553", "n": "林田 朋也"}, {"h": "hayashidanet", "d": "12/17", "p": "諫早市内の工業団地", "lat": 32.86, "lng": 130.03, "t": "午前に工業団地を訪問。雨でみかん収穫にも影響が出ていると報告。", "id": "2133416980522889552", "n": "林田 朋也"}, {"h": "hayashidanet", "d": "12/13", "p": "東京・赤坂（こくみん政治塾 最終回）", "lat": 35.6717, "lng": 139.7364, "t": "こくみん政治塾の最終回に参加。玉木代表・榛葉幹事長の話を聞く。", "id": "2132412052723691633", "n": "林田 朋也"}, {"h": "ShinnoRyohei", "d": "12/15", "p": "野芥駅前（早良区）", "lat": 33.5447, "lng": 130.3433, "t": "朝のあいさつ活動。12/1・12/2も同じ野芥駅前で実施。", "id": "2132651911287648445", "n": "新納 亮平"}, {"h": "nakachi_kaoru", "d": "12/20", "p": "沖縄市（子育て支援の説明会）", "lat": 26.3344, "lng": 127.8057, "t": "子育ての「今助けてほしい」について説明を受け、課題に向き合うと投稿。", "id": "2134561197127299077", "n": "仲地 薫"}, {"h": "nakachi_kaoru", "d": "12/18", "p": "沖縄市議会", "lat": 26.3356, "lng": 127.8052, "t": "一般質問に登壇。小学校の授業時間や夏休みのあり方について質問。", "id": "2133762502299455813", "n": "仲地 薫"}, {"h": "nakachi_kaoru", "d": "12/8", "p": "胡屋十字路（沖縄市）", "lat": 26.3354, "lng": 127.8014, "t": "ライトアップ点灯式に参加。", "id": "2130657114779754855", "n": "仲地 薫"}, {"h": "itaru_ueda", "d": "12/18", "p": "水道町（熊本市）", "lat": 32.7967, "lng": 130.7155, "t": "朝の街頭活動。", "id": "2133692068736512143", "n": "上田 いたる"}, {"h": "itaru_ueda", "d": "12/16", "p": "新水前寺駅そば（熊本市）", "lat": 32.784, "lng": 130.7275, "t": "朝の街頭演説。12/11も同駅前で、手取りを上げる政策を訴え。", "id": "2132986362295103740", "n": "上田 いたる"}, {"h": "kokumin_otsuka", "d": "12/15", "p": "雁の巣レクリエーションセンター前（福岡市東区）", "lat": 33.667, "lng": 130.438, "t": "朝のあいさつ後、タウンミーティング。図書館や避難場所などの声を聞く。", "id": "2132838736115192283", "n": "大塚 弘尊"}, {"h": "kokumin_otsuka", "d": "12/19", "p": "照葉公民館（福岡市東区）", "lat": 33.629, "lng": 130.456, "t": "タウンミーティングを開催（12/18に告知）。", "id": "2133934207387021814", "n": "大塚 弘尊"}, {"h": "kokumin_otsuka", "d": "12/16-18", "p": "西鉄香椎駅周辺（福岡市東区）", "lat": 33.6624, "lng": 130.444, "t": "支援団体への電話掛けなど活動報告。", "id": "2133934207387021814", "n": "大塚 弘尊"}, {"h": "nagahama_ito", "d": "12/16", "p": "糸島市議会", "lat": 33.5572, "lng": 130.1953, "t": "年内最後の議会を終えた。12/11には、ごみ処理費が令和3年度約14.95億円から令和7年度約17.08億円に増えたことを確認。", "id": "2133671586784063952", "n": "永濱 晋一郎"}, {"h": "OkabayashiNaoto", "d": "12/15-16", "p": "太宰府市議会", "lat": 33.5119, "lng": 130.5226, "t": "一般質問。「そういえばどうなりました？」をテーマに質問。", "id": "2133129116677542245", "n": "岡林 直人"}, {"h": "isahaya_tarami", "d": "12/19", "p": "諫早市立大草小学校（創立150周年）", "lat": 32.7926, "lng": 130.0687, "t": "JR九州の特別列車乗車イベントや吹奏楽団のミニコンサートに出席。", "id": "2134257105595191663", "n": "橋本 裕太"}, {"h": "isahaya_tarami", "d": "12/19", "p": "諫早市議会", "lat": 32.8445, "lng": 130.056, "t": "ジャガイモの輸入解禁に反対する意見書が可決。", "id": "2134412514284962259", "n": "橋本 裕太"}, {"h": "GOGOcobayashi", "d": "12/20", "p": "小林市（宮崎県楠の会 小林支部 12月例会）", "lat": 31.9954, "lng": 130.9726, "t": "社会的孤立や不登校・ひきこもりをテーマにした講演に参加。", "id": "2134579933968232734", "n": "庵下 ともひろ"}, {"h": "GOGOcobayashi", "d": "12/19", "p": "KITTO小林（小林市）", "lat": 31.9935, "lng": 130.975, "t": "小林まちづくり株式会社の餅つき体験会に参加。午後は自転車で道路調査。", "id": "2134200353344421912", "n": "庵下 ともひろ"}, {"h": "kokumin_shingo", "d": "12/20", "p": "熊本市南区（城南小・南部まちづくりセンター等）", "lat": 32.741, "lng": 130.705, "t": "地域で門松づくり。3対を作成。", "id": "2134656066407583759", "n": "羽田 慎吾"}, {"h": "kokumin_shingo", "d": "12/17", "p": "国道3号沿い（熊本市南区）", "lat": 32.745, "lng": 130.7, "t": "看板を設置。", "id": "2133409800528798071", "n": "羽田 慎吾"}, {"h": "Aya_Comicado", "d": "12/10", "p": "延岡市議会", "lat": 32.582, "lng": 131.665, "t": "一般質問（12/10 13時登壇予定）。「こども未来部」などについて質問。", "id": "2128391248096772531", "n": "こみかど 綾"}, {"h": "ksk_0910", "d": "12/8", "p": "福津市議会", "lat": 33.7742, "lng": 130.4936, "t": "議会の自主解散が全会一致で可決。この日で任期を終えた。", "id": "2130143127961034779", "n": "中村 けいすけ"}, {"h": "ksk_0910", "d": "12/15", "p": "福間駅周辺（福津市）", "lat": 33.7716, "lng": 130.4894, "t": "のぐち健太郎さんの朝の駅立ちを応援。", "id": "2132640686017327360", "n": "中村 けいすけ"}, {"h": "nakamakoza", "d": "12/20", "p": "沖縄市（高層団地の自治会清掃）", "lat": 26.33, "lng": 127.8, "t": "自治会の清掃活動に2か月ぶりに参加。", "id": "2134447571578065216", "n": "仲宗根 誠"}, {"h": "nakamakoza", "d": "12/15", "p": "沖縄市（園児の動物園見学）", "lat": 26.338, "lng": 127.81, "t": "朝活のあと、園児に招かれて見学。", "id": "2132622164864246271", "n": "仲宗根 誠"}, {"h": "Keiju_Fuchikami", "d": "12/18-19", "p": "賑町の交差点（長崎市）", "lat": 32.7445, "lng": 129.876, "t": "街頭に立ち、リーフレットを配布。土曜は8時ごろから。", "id": "2133839621608120795", "n": "渕上 桂樹"}, {"h": "taisuke_nkmr", "d": "12/19", "p": "旧長崎県庁跡（長崎市江戸町）", "lat": 32.7416, "lng": 129.8736, "t": "石垣が国の史跡に追加される見通しになったことを解説。", "id": "2134121553692356707", "n": "中村 泰輔"}, {"h": "shimazutetsuya6", "d": "12/20", "p": "池上校区（熊本市西区）", "lat": 32.7742, "lng": 130.6339, "t": "「みんなの食堂」の初開催に参加。", "id": "2134501123663032815", "n": "島津 哲也"}, {"h": "shimazutetsuya6", "d": "12/19", "p": "熊本市西区", "lat": 32.79, "lng": 130.66, "t": "後援会活動でリーフレットのポスティング。", "id": "2134172493326045199", "n": "島津 哲也"}, {"h": "shimazutetsuya6", "d": "12/18", "p": "三和中学校（熊本市西区）", "lat": 32.7933, "lng": 130.6411, "t": "競歩会で交通安全の見守り。", "id": "2133738051633635462", "n": "島津 哲也"}, {"h": "fujiseyasushi", "d": "12/12", "p": "志免町議会", "lat": 33.5838, "lng": 130.5174, "t": "第3回年末議場コンサートを開催（議会運営委員会が引き継ぎ）。", "id": "2132034954750259617", "n": "藤瀬 康司"}, {"h": "fujiseyasushi", "d": "12/8", "p": "志免町議会", "lat": 33.5838, "lng": 130.5174, "t": "2期8年の集大成となる最後の一般質問（20回目）。給食費の無償化や体育館の空調などを振り返った。", "id": "2130142784103526448", "n": "藤瀬 康司"}, {"h": "fujiseyasushi", "d": "12/6", "p": "カメリアホール（福津市）", "lat": 33.7699, "lng": 130.489, "t": "平川たかこさんの決起集会に参加（本人の投稿は「行きます！」）。", "id": "2129356647432876480", "n": "藤瀬 康司"}, {"h": "taminpnl", "d": "12/19", "p": "宮地嶽神社（福津市）", "lat": 33.7845, "lng": 130.4698, "t": "大しめ祭りを見学。", "id": "2134299246304338158", "n": "平川 孝子"}, {"h": "taminpnl", "d": "12/19", "p": "福津市（ポスティング1万枚プロジェクト）", "lat": 33.77, "lng": 130.48, "t": "目標の1万枚を達成。", "id": "2134301899017117779", "n": "平川 孝子"}, {"h": "taminpnl", "d": "12/20", "p": "福津市（市議選 告示日）", "lat": 33.7742, "lng": 130.4936, "t": "選挙戦がスタート。街を回り、有権者に会いに行く。", "id": "2134629313681191083", "n": "平川 孝子"}, {"h": "akiosan10", "d": "12/14", "p": "三重第一小学校（豊後大野市）", "lat": 32.976, "lng": 131.583, "t": "母校を訪問。", "id": "2132395704450711893", "n": "佐藤 昭生"}, {"h": "akiosan10", "d": "12/8", "p": "豊後大野市議会", "lat": 32.98, "lng": 131.59, "t": "12月定例会で一般質問。市民の健康づくりと地域経済の支援について。", "id": "2130552143027511792", "n": "佐藤 昭生"}, {"h": "tsuma241", "d": "12/11", "p": "コジマ春日店前（春日市）", "lat": 33.539, "lng": 130.47, "t": "朝のあいさつ活動。", "id": "2131232079472169407", "n": "津曲 雄也"}, {"h": "tsuma241", "d": "12/14", "p": "春日市（オンライン配信）", "lat": 33.53, "lng": 130.47, "t": "「ろかとらべる」運営の滝本さんをゲストにライブ配信。", "id": "2132255402775728528", "n": "津曲 雄也"}, {"h": "MakishimaKei", "d": "12/17", "p": "六本松交差点（福岡市中央区）", "lat": 33.5775, "lng": 130.3779, "t": "街頭活動。", "id": "2133357511503958313", "n": "まきしま 啓"}, {"h": "MakishimaKei", "d": "12/18", "p": "薬院大通り交差点（福岡市中央区）", "lat": 33.5812, "lng": 130.4005, "t": "街頭活動。", "id": "2133719207795957916", "n": "まきしま 啓"}, {"h": "MakishimaKei", "d": "12/20", "p": "福津市（応援）", "lat": 33.7716, "lng": 130.4894, "t": "福津市議選の応援に入った。", "id": "2134466652117070237", "n": "まきしま 啓"}, {"h": "uezatotadashi", "d": "12/20", "p": "首里城 守礼門（那覇市）", "lat": 26.217, "lng": 127.7198, "t": "「すいまーいラン2026」に「チーム首里市議会議員」として出場。", "id": "2134588708943012295", "n": "上里 直司"}, {"h": "Hisayuki_SAKAI", "d": "12/20", "p": "南福岡駅周辺（福岡市博多区）", "lat": 33.5553, "lng": 130.4357, "t": "朝の駅立ち。温暖化対策についてブログにまとめた。", "id": "2134592690704552065", "n": "酒井 久之"}, {"h": "nekoya_purple", "d": "12/20", "p": "光陽台入口交差点（福津市）", "lat": 33.7785, "lng": 130.462, "t": "のぐち健太郎候補の街頭演説。", "id": "2134603201668378677", "n": "山下 陽平"}, {"h": "nekoya_purple", "d": "12/20", "p": "福津市（ポスター貼り）", "lat": 33.76, "lng": 130.48, "t": "平川たかこ候補・のぐち健太郎候補のポスターを貼った。", "id": "2134508364013109262", "n": "山下 陽平"}], "future": [{"h": "taminpnl", "d": "12/20〜12/27", "p": "福津市（福津市議会議員選挙）", "lat": 33.7742, "lng": 130.4936, "t": "12/20告示。投開票は12/27。平川たかこさん・のぐち健太郎さんが出馬。", "id": "2134629313681191083", "n": "平川 孝子"}, {"h": "OkabayashiNaoto", "d": "12/21", "p": "太宰府市議会（本会議）", "lat": 33.5119, "lng": 130.5226, "t": "本会議。「歴史と文化の環境税」を3年間継続する条例改正案が議案に（12/17の投稿から。日付は「来週月曜日」を換算）。", "id": "2133447125010931878", "n": "岡林 直人"}, {"h": "Hisayuki_SAKAI", "d": "12/21", "p": "南福岡駅周辺（福岡市博多区）", "lat": 33.5553, "lng": 130.4357, "t": "朝夕の駅立ち予定。", "id": "2134653392253489543", "n": "酒井 久之"}, {"h": "Hisayuki_SAKAI", "d": "12/23", "p": "福津市", "lat": 33.7742, "lng": 130.4936, "t": "福津入り（応援）。12/24夜は家族と過ごす予定。", "id": "2134653392253489543", "n": "酒井 久之"}, {"h": "MakishimaKei", "d": "12/21〜12/27", "p": "福岡市中央区（辻立ち）", "lat": 33.585, "lng": 130.4, "t": "辻立ちの予定表を投稿（詳細は画像のため、場所・時間は元ポストで確認）。", "id": "2134018924446646704", "n": "まきしま 啓"}, {"h": "GOGOcobayashi", "d": "12/下旬", "p": "都城市", "lat": 31.7194, "lng": 131.0614, "t": "元明石市長の泉房穂さんが「来週」都城市に来ると言及（12/18の投稿）。本人の予定ではなく、日付の詳細は未確認。", "id": "2133888674228293809", "n": "庵下 ともひろ"}, {"h": "GOGOcobayashi", "d": "来年（日付未定）", "p": "小林市（タウンミーティング）", "lat": 31.9954, "lng": 130.9726, "t": "来年最初のタウンミーティング。宮崎AIギルドのルウ王子を迎える。", "id": "2132980881916883327", "n": "庵下 ともひろ"}, {"h": "itaru_ueda", "d": "1/16", "p": "熊本県（上田いたるを励ます会）", "lat": 32.8031, "lng": 130.7079, "t": "来賓は榛葉賀津也幹事長ほか（会場は投稿から未確認）。", "id": "2132348820310970440", "n": "上田 いたる"}, {"h": "nakamakoza", "d": "2027/2/1", "p": "沖縄市役所 本庁舎", "lat": 26.3356, "lng": 127.8052, "t": "本庁舎・上下水道局の窓口受付時間が変更（市の案内の紹介）。", "id": "2133763828060237876", "n": "仲宗根 誠"}]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PM={};D.people.forEach(p=>PM[p.h]=p);
+const KYU=[[30.9,129.4],[33.95,131.95]];
+const map=L.map('map',{scrollWheelZoom:true,zoomSnap:.5,minZoom:5,maxZoom:17}).fitBounds(KYU);
+L.tileLayer('https://cyberjapan.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a>'}).addTo(map);
+const sur=n=>n.split(/[ 　]/)[0];
+const link=(h,id)=>id?'https://x.com/'+h+'/status/'+id:'https://x.com/'+h;
+const TYPE={p:'活動',f:'予定',n:'投稿なし'},COL={p:'#12306E',f:'#C99700',n:'#8A97A6'};
+/* 1か所に複数の投稿がある場合は、1つのピンにまとめる */
+const all=[];
+D.past.forEach(e=>all.push({k:'p',e}));
+D.future.forEach(e=>all.push({k:'f',e}));
+D.people.filter(p=>!p.on).forEach(p=>all.push({k:'n',e:{h:p.h,n:p.n,lat:p.lat,lng:p.lng,p:p.a}}));
+all.forEach((x,i)=>{x.i=i;x.pref=PM[x.e.h].pref});
+const dkey=d=>{const m=/(\d+)\/(\d+)/.exec(d);return m?(+m[1]*100+ +m[2]):(/^\d{4}/.test(d)?(1+ +d.slice(0,4)-2026)*10000+(+((/\/(\d+)/.exec(d)||[0,0])[1])*100):9999)};
+let st={t:'all',pf:'all',q:''};
+const pass=x=>(st.t==='all'||x.k===st.t)&&(st.pf==='all'||x.pref===st.pf)&&(!st.q||(x.e.n+x.e.h+x.pref+x.e.p+PM[x.e.h].a+(x.e.t||'')).toLowerCase().includes(st.q));
+const mk=(k,html)=>L.divIcon({className:'lpw',html,iconSize:[0,0]});
+function lab(x){
+  const e=x.e;
+  if(x.k==='n')return '<div class="lp n">'+esc(sur(e.n))+'</div>';
+  return '<div class="lp '+x.k+'">'+esc(sur(e.n))+'<small>'+esc(e.d.replace('〜','-'))+'</small></div>';
+}
+const cl=L.markerClusterGroup({maxClusterRadius:42,showCoverageOnHover:false,spiderfyOnMaxZoom:true,disableClusteringAtZoom:13,
+  iconCreateFunction:c=>{const ks=c.getAllChildMarkers().map(m=>m.options.k);const k=ks.every(v=>v==='n')?'n':(ks.includes('f')&&!ks.includes('p')?'f':'p');return L.divIcon({className:'lpw',html:'<div class="cl '+k+'" style="transform:translate(-50%,-50%)">'+c.getChildCount()+'</div>',iconSize:[0,0]})}});
+map.addLayer(cl);
+function pop(x){
+  const e=x.e,p=PM[e.h];
+  /* 同じ人の同じ場所の投稿をまとめて見せる */
+  const same=all.filter(y=>y.e.h===e.h&&y.k!=='n'&&Math.abs(y.e.lat-e.lat)<.0005&&Math.abs(y.e.lng-e.lng)<.0005);
+  const list=(x.k==='n'?[]:same);
+  return '<div class="pop"><h3><a href="https://x.com/'+esc(e.h)+'" target="_blank" rel="noopener">'+esc(e.n)+'</a></h3><div class="m">'+esc(p.pref)+'　'+esc(p.a)+'</div>'
+   +(x.k==='n'?'<div class="e">12月の投稿は確認できませんでした。</div><a class="x" href="https://x.com/'+esc(e.h)+'" target="_blank" rel="noopener">Xのアカウントを見る →</a>'
+   :list.map(y=>'<div class="e '+y.k+'"><b>'+(y.k==='f'?'予定　':'')+esc(y.e.d)+'</b>　'+esc(y.e.p)+'<br>'+esc(y.e.t)+'<br><a class="x" href="'+link(y.e.h,y.e.id)+'" target="_blank" rel="noopener">元のポストを見る →</a></div>').join(''))+'</div>';
+}
+all.forEach(x=>{
+  const m=L.marker([x.e.lat,x.e.lng],{icon:mk(x.k,lab(x)),k:x.k,title:x.e.n,riseOnHover:true});
+  m.bindPopup(()=>pop(x),{maxWidth:320,autoPanPadding:[30,30]});
+  m.on('click',()=>{document.querySelectorAll('.it.on').forEach(o=>o.classList.remove('on'));const b=document.querySelector('.it[data-i="'+x.i+'"]');if(b){b.classList.add('on');b.scrollIntoView({block:'nearest'})}});
+  x.m=m;
+});
+const list=$('list');
+function render(fit){
+  const v=all.filter(pass);
+  cl.clearLayers();cl.addLayers(v.map(x=>x.m));
+  const np=v.filter(x=>x.k==='p').length,nf=v.filter(x=>x.k==='f').length,nn=v.filter(x=>x.k==='n').length;
+  $('sum').textContent=[np&&'活動 '+np+'件',nf&&'予定 '+nf+'件',nn&&'投稿なし '+nn+'人'].filter(Boolean).join('　')||'該当なし';
+  $('sh').textContent='一覧（'+v.length+'）';
+  const ord=v.slice().sort((a,b)=>{const g={f:0,p:1,n:2};if(g[a.k]!==g[b.k])return g[a.k]-g[b.k];return a.k==='f'?dkey(a.e.d)-dkey(b.e.d):(a.k==='p'?dkey(b.e.d)-dkey(a.e.d):0)});
+  let last='',h='';
+  ord.forEach(x=>{
+    const g=x.k==='n'?'12月の投稿なし':(x.k==='f'?'明日以降の予定':'最近の活動');
+    if(g!==last){h+='<div class="dh">'+g+'</div>';last=g}
+    h+='<button class="it" data-i="'+x.i+'"><b><em class="'+x.k+'" style="background:'+(x.k==='f'?'#FFC800':COL[x.k])+'">'+TYPE[x.k]+'</em>'+esc(x.e.n)+'<small>'+esc(PM[x.e.h].a)+'</small></b>'
+      +'<span>'+(x.k==='n'?esc(x.pref):'<b style="color:'+COL[x.k]+';font-size:12.5px">'+esc(x.e.d)+'</b>　'+esc(x.e.p)+'<br>'+esc(x.e.t))+'</span></button>';
+  });
+  list.innerHTML=h||'<div class="empty">条件に合うものがありません。</div>';
+  if(fit&&v.length){
+    if(st.pf==='沖縄県'){map.flyToBounds(L.latLngBounds(v.map(x=>[x.e.lat,x.e.lng])).pad(.35),{maxZoom:11,duration:.6})}
+    else if(st.pf==='all'&&!st.q){map.flyToBounds(KYU,{duration:.6})}
+    else{const b=L.latLngBounds(v.map(x=>[x.e.lat,x.e.lng]));map.flyToBounds(b.pad(.3),{maxZoom:12,duration:.6})}
+  }
+}
+list.addEventListener('click',ev=>{
+  const b=ev.target.closest('.it');if(!b)return;const x=all[+b.dataset.i];
+  document.querySelectorAll('.it.on').forEach(o=>o.classList.remove('on'));b.classList.add('on');
+  map.setView([x.e.lat,x.e.lng],Math.max(map.getZoom(),13),{animate:true});
+  setTimeout(()=>{cl.zoomToShowLayer(x.m,()=>x.m.openPopup())},120);
+  if(window.matchMedia('(max-width:900px)').matches)$('map').scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{st.t=b.dataset.t;document.querySelectorAll('.seg button').forEach(o=>o.setAttribute('aria-pressed',o===b));render(false)}));
+/* 県チップ（人数の多い順ではなく、九州の北から） */
+const PF=['福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'].filter(p=>D.people.some(q=>q.pref===p));
+$('pf').innerHTML='<button type="button" data-p="all" aria-pressed="true">全域</button>'+PF.map(p=>'<button type="button" data-p="'+p+'" aria-pressed="false">'+p.replace(/県$/,'')+'</button>').join('');
+$('pf').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;st.pf=b.dataset.p;document.querySelectorAll('#pf button').forEach(o=>o.setAttribute('aria-pressed',o===b));render(true)});
+let tm;$('q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=e.target.value.trim().toLowerCase();render(true)},250)});
+render(false);
+</script>
+</body>
+</html>
