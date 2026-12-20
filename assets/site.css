@@ -138,3 +138,12 @@ textarea{min-height:128px;resize:vertical}
 @media (max-width:640px){.gbn-go{width:100%;text-align:center}}
 
 successfully downloaded text file (SHA: 841bee568b8dfef16a9d9cfd5276e1538913de0e)
+/* 国民民主党の公式ロゴ（うさぎ入り）をヘッダーに */
+.logo svg{display:none}
+.gh .logo::before{content:"";display:block;flex:none;width:76px;height:42px;background:url(dpfp/logo-usagi.svg) no-repeat left center/contain}
+.gh .logo span{font-size:13px;color:var(--sub);font-weight:700;letter-spacing:.02em}
+.gh .logo span small{display:none}
+/* ホームの見出し横のうさぎ */
+.ph{position:relative;overflow:hidden}
+.hero-usagi{position:absolute;right:max(24px,calc(50% - 560px));bottom:0;width:128px;height:auto;pointer-events:none}
+@media(max-width:700px){.hero-usagi{width:74px;right:12px}}
