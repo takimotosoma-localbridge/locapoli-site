@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公式サイト認証｜ろかぽり</title>
+<meta name="description" content="議員・候補者の公式サイトが本人のものだと、有権者がひと目で確かめられる。ろかぽりの公式サイト認証。申請から承認までの流れと、認証が証明すること・しないことを公開しています。">
+<meta property="og:title" content="本物の公式サイトに、印を押す。｜ろかぽり 公式サイト認証">
+<meta property="og:description" content="議員・候補者の公式サイトが本人のものだと、有権者がひと目で確かめられる認証シール。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://locapoli.jp/seal/">
+<meta name="theme-color" content="#0a2f7a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7fbfe; --sky:#d9f0fb; --sky-d:#4db8ea; --ink:#0a2f7a; --ink-2:#34507f; --line:#b9d3e6; --red:#e5342a; --white:#fff;
+  --display:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.85;font-weight:500;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.35;margin:0;letter-spacing:.01em}
+p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:#f7fbfeee;backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{font-family:var(--display);font-size:19px;text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.brand small{font-family:var(--body);font-size:13px;font-weight:700;color:var(--ink-2)}
+.top nav{margin-left:auto;display:flex;gap:22px;font-size:14px;font-weight:700}
+.top nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--red)}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:900;font-size:16px;padding:14px 26px;border-radius:999px;border:2px solid var(--ink);transition:background .15s,color .15s}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.top .btn{padding:8px 18px;font-size:14px}
+@media(max-width:760px){.top nav a:not(.btn){display:none}.brand small{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">ろかぽり<small>公式サイト認証</small></a>
+    <nav aria-label="メニュー">
+      <a href="#shikumi">しくみ</a>
+      <a href="#flow">承認の流れ</a>
+      <a href="#scope">証明すること</a>
+      <a href="#faq">よくある質問</a>
+      <a class="btn" href="#contact">相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<style>
+.hero{background:linear-gradient(180deg,var(--sky) 0,var(--sky) 78%,var(--paper) 100%);padding:64px 0 88px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,64px);line-height:1.3}
+.hero h1 span{display:inline-block}
+.hero .lead{margin-top:26px;font-size:19px;max-width:30em;font-weight:700;color:var(--ink-2)}
+.hero .cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.hero .note{margin-top:20px;font-size:14px;color:var(--ink-2)}
+.demo{position:relative}
+.tabs{display:flex;gap:0;margin-bottom:-2px;position:relative;z-index:2}
+.tabs button{font:inherit;font-weight:900;font-size:15px;padding:10px 20px;border:2px solid var(--ink);border-bottom:0;background:#ffffffaa;color:var(--ink);cursor:pointer;border-radius:12px 12px 0 0;margin-right:6px}
+.tabs button[aria-selected=true]{background:#fff}
+.tabs button.fake[aria-selected=true]{background:var(--red);color:#fff;border-color:var(--ink)}
+.frame{background:#fff;border:2px solid var(--ink);border-radius:0 14px 14px 14px;box-shadow:10px 10px 0 var(--ink);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--paper)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.url{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:3px 14px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url.bad{border-color:var(--red);color:var(--red)}
+.page{padding:22px 22px 24px;position:relative;min-height:330px}
+.pg-name{font-family:var(--display);font-size:26px;line-height:1.3}
+.pg-sub{font-size:13px;color:var(--ink-2);font-weight:700}
+.pg-grid{display:grid;grid-template-columns:96px 1fr;gap:16px;margin-top:16px}
+.face{width:96px;height:112px;border-radius:10px;background:repeating-linear-gradient(45deg,var(--sky),var(--sky) 8px,#c6e8f7 8px,#c6e8f7 16px)}
+.sk{height:11px;border-radius:6px;background:var(--sky);margin:0 0 10px}
+.sk.w1{width:92%}.sk.w2{width:78%}.sk.w3{width:60%}
+.seal{margin-top:18px;display:flex;gap:12px;align-items:center;border:2.5px solid var(--ink);border-radius:12px;padding:8px 12px;background:#fff;position:relative}
+.seal .t{font-weight:900;font-size:14px;line-height:1.35}
+.seal .u{font-size:12px;color:var(--ink-2);font-weight:700}
+.seal.bad{border-color:var(--red);background:#fff4f2}
+.seal.bad .t{color:var(--red)}
+.stamp{width:54px;height:54px;flex:none;color:var(--red)}
+.stamp.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(2.2) rotate(-18deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+.stamp{transform:rotate(-8deg)}
+.warnmark{width:54px;height:54px;flex:none;display:none}
+.seal.bad .stamp{display:none}.seal.bad .warnmark{display:block}
+.verdict{margin-top:16px;display:grid;gap:6px;font-size:14px;font-weight:700}
+.verdict div{display:flex;justify-content:space-between;gap:10px;border-top:1.5px dashed var(--line);padding-top:6px}
+.verdict span:first-child{color:var(--ink-2)}
+.verdict .ng{color:var(--red)}.verdict .ok{color:#0b7a46}
+.demo .cap{margin-top:16px;font-size:13px;color:var(--ink-2)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:40px}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span>本物の</span><span>公式サイトに、</span><br><span>印を押す。</span></h1>
+      <p class="lead">議員・候補者の公式サイトが本人のものだと、有権者がひと目で確かめられる。ろかぽりの公式サイト認証です。</p>
+      <div class="cta">
+        <a class="btn" href="#contact">先行申請を相談する</a>
+        <a class="btn ghost" href="#shikumi">しくみを見る</a>
+      </div>
+      <p class="note">2027年の統一地方選に向けて、先行申請の相談を受け付けています。</p>
+    </div>
+
+    <div class="demo" aria-label="認証シールの実演">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabReal" aria-selected="true" aria-controls="screen">本物のサイト</button>
+        <button role="tab" id="tabFake" class="fake" aria-selected="false" aria-controls="screen">偽サイト</button>
+      </div>
+      <div class="frame" id="screen" role="tabpanel">
+        <div class="bar"><i></i><i></i><i></i><div class="url" id="url">https://yamada-taro.example/</div></div>
+        <div class="page">
+          <div class="pg-name">山田 太郎</div>
+          <div class="pg-sub">○○市議会議員（架空の人物）</div>
+          <div class="pg-grid"><div class="face" aria-hidden="true"></div><div><div class="sk w1"></div><div class="sk w2"></div><div class="sk w3"></div><div class="sk w1"></div></div></div>
+
+          <div class="seal" id="seal">
+            <svg class="stamp pop" id="stamp" viewBox="0 0 100 100" aria-hidden="true">
+              <defs><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter></defs>
+              <g filter="url(#ink)" fill="none" stroke="currentColor">
+                <circle cx="50" cy="50" r="44" stroke-width="6"/>
+                <circle cx="50" cy="50" r="35" stroke-width="2"/>
+                <text x="50" y="47" text-anchor="middle" font-size="25" font-weight="900" fill="currentColor" stroke="none" font-family="Dela Gothic One,Zen Kaku Gothic New,sans-serif">認証</text>
+                <text x="50" y="70" text-anchor="middle" font-size="13" font-weight="900" fill="currentColor" stroke="none" font-family="Zen Kaku Gothic New,sans-serif">済</text>
+              </g>
+            </svg>
+            <svg class="warnmark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 94 88H6Z" fill="#e5342a"/><rect x="45" y="36" width="10" height="28" rx="4" fill="#fff"/><circle cx="50" cy="74" r="6" fill="#fff"/></svg>
+            <div><div class="t" id="sealT">公式サイト認証済み</div><div class="u" id="sealU">山田 太郎（本人確認済）</div></div>
+          </div>
+
+          <div class="verdict" aria-live="polite">
+            <div><span>シールが貼られたドメイン</span><span id="vHost">yamada-taro.example</span></div>
+            <div><span>認証で登録されたドメイン</span><span>yamada-taro.example</span></div>
+            <div><span>照合の結果</span><span id="vRes" class="ok">一致</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="cap">デモ表示です。人物・ドメインは架空のものです。偽サイトにシールをコピーして貼っても、貼られたドメインが登録と違えば警告に変わります。</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{padding:96px 0}
+.sec h2{font-size:clamp(28px,3.6vw,44px);max-width:20em;text-wrap:balance}
+.sec .intro{margin-top:20px;max-width:34em;color:var(--ink-2);font-weight:700}
+.rule{border:0;border-top:2px solid var(--ink);margin:0}
+.problem .cols{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);background:#fff}
+.problem .cols>div{padding:30px 32px}
+.problem .cols>div+div{border-left:2px solid var(--ink);background:var(--sky)}
+.problem h3{font-size:22px;margin-bottom:12px}
+@media(max-width:760px){.problem .cols{grid-template-columns:1fr}.problem .cols>div+div{border-left:0;border-top:2px solid var(--ink)}}
+</style>
+<section class="sec problem">
+  <div class="wrap">
+    <h2>検索で出てきたサイトが本物か、有権者には分からない。</h2>
+    <p class="intro">選挙が近づくと、候補者の名前で探す人が増えます。公式を名乗るサイト、古い情報のまま残ったページ、よく似たドメイン。有権者は、どれが本人のものかを見分けにくい状態にいます。</p>
+    <div class="cols">
+      <div><h3>これまで</h3><p>本物かどうかは、見た目や文面で判断するしかありません。シールの画像は誰でもコピーできるので、貼ってあるだけでは安心の根拠になりません。</p></div>
+      <div><h3>公式サイト認証</h3><p>シールが貼られたドメインを、登録済みのドメインと毎回照合します。コピーして別のサイトに貼られても、一致しなければ警告が出ます。</p></div>
+    </div>
+  </div>
+</section>
+<hr class="rule">
+
+<style>
+.how{background:var(--sky)}
+.how .row{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);background:#fff}
+.how .row>div{padding:28px 26px}
+.how .row>div+div{border-left:2px solid var(--ink)}
+.how h3{font-size:20px;margin-bottom:10px}
+.how .row p{font-size:16px}
+.code{margin-top:36px;background:var(--ink);color:#e9f6ff;border-radius:12px;padding:18px 22px;font:500 14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre}
+.how .cap{margin-top:10px;font-size:14px;color:var(--ink-2);font-weight:700}
+@media(max-width:860px){.how .row{grid-template-columns:1fr}.how .row>div+div{border-left:0;border-top:2px solid var(--ink)}}
+</style>
+<section class="sec how" id="shikumi">
+  <div class="wrap">
+    <h2>貼るのは、コード1行。照合は、毎回自動。</h2>
+    <p class="intro">サイトの好きな場所に貼ると、見る人が開くたびに、そのページのドメインを確かめます。</p>
+    <div class="row">
+      <div><h3>ドメインを登録</h3><p>認証が通ると、公式サイトのドメインが本人のものとして登録されます。</p></div>
+      <div><h3>シールを貼る</h3><p>発行されたコードを、サイトに貼ります。デザインの作り直しはいりません。</p></div>
+      <div><h3>開くたびに照合</h3><p>貼られたドメインと登録が合えば「認証済み」、合わなければ警告を出します。</p></div>
+    </div>
+    <div class="code" role="img" aria-label="貼り付けコードの例">&lt;script src="https://seal.locapoli.jp/seal.js"
+        data-seal-id="審査後に発行されるID" async&gt;&lt;/script&gt;</div>
+    <p class="cap">貼り付けコードの例です。実際のコードは、審査が終わってからお渡しします。</p>
+  </div>
+</section>
+<hr class="rule">
+
+<style>
+.flow ol{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.flow li{position:relative;padding:26px 22px 26px;border:2px solid var(--ink);background:#fff;margin-left:-2px;counter-increment:s}
+.flow li:first-child{margin-left:0}
+.flow li::before{content:counter(s);position:absolute;top:-22px;left:18px;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--display);font-size:20px;display:grid;place-items:center;border:2px solid var(--ink)}
+.flow h3{font-size:19px;margin-bottom:8px;margin-top:8px}
+.flow li p{font-size:15px;line-height:1.75}
+.flow .two{margin-top:32px;padding:20px 26px;border-left:8px solid var(--red);background:var(--sky);font-weight:900;max-width:44em}
+@media(max-width:900px){.flow ol{grid-template-columns:1fr 1fr;row-gap:34px}.flow li{margin-left:0}}
+@media(max-width:520px){.flow ol{grid-template-columns:1fr}}
+</style>
+<section class="sec flow" id="flow">
+  <div class="wrap">
+    <h2>申請から有効になるまで、4つの段階を踏みます。</h2>
+    <p class="intro">審査の基準は全員共通です。確認の根拠と、誰がいつ確認・承認したかは、すべて記録します。</p>
+    <ol>
+      <li><h3>申請</h3><p>氏名、所属、区分、公式サイトのドメインを申請します。本人の同意が必要です。</p></li>
+      <li><h3>確認</h3><p>議会名簿や選挙管理委員会の公示などの公的情報で、実在と所属を確認します。サイトの管理権限も確かめます。</p></li>
+      <li><h3>承認</h3><p>確認した人とは別の担当者が、結果を見て承認します。</p></li>
+      <li><h3>有効</h3><p>認証ページが公開され、シールが使えるようになります。期限と失効も管理します。</p></li>
+    </ol>
+    <p class="two">確認する人と、承認する人は、必ず別の人です。</p>
+  </div>
+</section>
+<hr class="rule">
+
+<style>
+.scope{background:var(--sky)}
+.scope .tbl{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:#fff}
+.scope .tbl>div{padding:28px 30px}
+.scope .tbl>div+div{border-left:2px solid var(--ink)}
+.scope h3{font-size:21px;margin-bottom:14px}
+.scope ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:16px}
+.scope li{padding-left:30px;position:relative}
+.scope li::before{content:"";position:absolute;left:0;top:.5em;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink)}
+.scope .yes li::before{background:var(--ink)}
+.scope .no li::before{background:#fff}
+.scope .foot{margin-top:22px;font-size:15px;color:var(--ink-2);font-weight:700;max-width:44em}
+@media(max-width:760px){.scope .tbl{grid-template-columns:1fr}.scope .tbl>div+div{border-left:0;border-top:2px solid var(--ink)}}
+</style>
+<section class="sec scope" id="scope">
+  <div class="wrap">
+    <h2>認証が証明するのは、「本人の公式サイト」であることだけ。</h2>
+    <div class="tbl">
+      <div class="yes"><h3>証明すること</h3>
+        <ul>
+          <li>そのドメインが、本人の公式サイトとして登録されていること</li>
+          <li>氏名と所属が、公的情報で確認されていること</li>
+          <li>本人の同意のもとで掲載していること</li>
+          <li>認証の期間と、いまの状態（有効・期限切れ・失効）</li>
+        </ul></div>
+      <div class="no"><h3>証明しないこと</h3>
+        <ul>
+          <li>サイトに書かれた内容が正しいこと</li>
+          <li>政策や主張の内容への評価</li>
+          <li>公的機関や第三者認証局による証明書であること</li>
+          <li>特定の候補者への支持や推薦</li>
+        </ul></div>
+    </div>
+    <p class="foot">この認証は、合同会社Local Bridgeが運営する独自のものです。認証ページにも、同じ内容を明記します。</p>
+  </div>
+</section>
+<hr class="rule">
+
+<style>
+.faq details{border-bottom:2px solid var(--ink)}
+.faq details:first-of-type{border-top:2px solid var(--ink);margin-top:40px}
+.faq summary{cursor:pointer;list-style:none;font-weight:900;font-size:18px;padding:22px 48px 22px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-10px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:-4px}
+.faq details p{padding:0 0 24px;max-width:44em;color:var(--ink-2);font-weight:700}
+</style>
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <h2>よくある質問</h2>
+    <details><summary>どんな人が申請できますか？</summary><p>地方議員、候補者、立候補予定者です。公式サイトを持っていて、氏名と所属を公的情報で確認できることが条件です。</p></details>
+    <details><summary>国の認証や、第三者認証局の証明書とは違うのですか？</summary><p>違います。これは合同会社Local Bridgeが運営する独自の認証です。証明するのは、サイトのドメインが本人のものとして登録されていることまでです。</p></details>
+    <details><summary>どんな情報が公開されますか？</summary><p>認証ページには、氏名、所属、区分、公式サイトのドメイン、認証期間、確認に使った公的情報の出典を表示します。掲載には本人の同意が必要です。</p></details>
+    <details><summary>選挙が終わったらどうなりますか？</summary><p>認証には期限があります。期限が切れると表示は「期限切れ」になり、不要になった場合はいつでも失効できます。</p></details>
+    <details><summary>偽サイトにシールをコピーされたらどうなりますか？</summary><p>シールは、貼られているドメインを毎回照合します。登録したドメインと違うサイトでは、「認証ドメイン不一致」と警告が表示されます。</p></details>
+    <details><summary>費用はいくらですか？</summary><p>先行申請の段階では、個別にご相談しています。下のご相談から、状況をお知らせください。</p></details>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--ink);color:#fff;padding:96px 0}
+.contact h2{font-size:clamp(28px,3.8vw,46px);max-width:18em;text-wrap:balance}
+.contact p{margin-top:20px;max-width:36em;color:#cfe6f7;font-weight:700}
+.contact .btn{margin-top:32px;background:#fff;color:var(--ink);border-color:#fff}
+.contact .btn:hover{background:var(--sky-d);border-color:var(--sky-d)}
+.contact :focus-visible{outline-color:#fff}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>統一地方選の前に、サイトに印を。</h2>
+    <p>申請の流れ、必要なもの、スケジュールをお伝えします。まずは、公式サイトのURLと、立候補の予定をお知らせください。</p>
+    <a class="btn" href="https://x.com/soma_takimoto" target="_blank" rel="noopener">Xのメッセージで相談する</a>
+  </div>
+</section>
+</main>
+
+<style>
+footer{padding:36px 0 48px;font-size:14px;color:var(--ink-2);font-weight:700}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<footer>
+  <div class="wrap">
+    <div>ろかぽり　公式サイト認証</div>
+    <div>運営：合同会社Local Bridge</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var real=document.getElementById('tabReal'), fake=document.getElementById('tabFake');
+  var url=document.getElementById('url'), seal=document.getElementById('seal'), stamp=document.getElementById('stamp');
+  var t=document.getElementById('sealT'), u=document.getElementById('sealU'), vH=document.getElementById('vHost'), vR=document.getElementById('vRes');
+  function set(isReal){
+    real.setAttribute('aria-selected',isReal); fake.setAttribute('aria-selected',!isReal);
+    url.textContent=isReal?'https://yamada-taro.example/':'https://yamada-taro-official.example/';
+    url.classList.toggle('bad',!isReal);
+    seal.classList.toggle('bad',!isReal);
+    t.textContent=isReal?'公式サイト認証済み':'認証ドメイン不一致';
+    u.textContent=isReal?'山田 太郎（本人確認済）':'なりすましの可能性があります';
+    vH.textContent=isReal?'yamada-taro.example':'yamada-taro-official.example';
+    vR.textContent=isReal?'一致':'不一致'; vR.className=isReal?'ok':'ng';
+    if(isReal){ stamp.classList.remove('pop'); void stamp.getBoundingClientRect(); stamp.classList.add('pop'); }
+  }
+  real.addEventListener('click',function(){set(true)});
+  fake.addEventListener('click',function(){set(false)});
+})();
+</script>
+</body>
+</html>
