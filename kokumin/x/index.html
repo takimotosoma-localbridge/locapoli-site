@@ -78,6 +78,8 @@
 .pks .sc{box-shadow:inset 0 4px 0 var(--c,#28B8F0),inset 0 0 0 1px var(--line)}
 .pkt{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-bottom:12px;padding:3px 12px;border-radius:999px;background:var(--bluel);color:var(--blue);font-size:12px;font-weight:700;line-height:1.6}
 .pkt svg{width:14px;height:14px}
+.pks .hp{align-self:flex-start;margin-top:6px;font-size:13px;font-weight:700;color:var(--blue);text-decoration:none}
+.pks .hp:hover{text-decoration:underline;text-underline-offset:3px}
 .pkh{margin-top:20px;font-size:12.5px;color:var(--sub);line-height:1.7}
 </style>
 <section class="sec" id="pickup" hidden>
@@ -310,15 +312,33 @@ const kindChip=r=>r[6]&&r[8]?'<span class="chip g">議員</span> <span class="ch
 // フォロワー300人以下（12人まで表示）
 $("sup").innerHTML=lows.slice(0,12).map(r=>`<div class="sc"><div class="who">${av(r)}<div class="nmw"><span class="nm">${esc(r[1])}</span><span class="kn">${esc(r[2])}</span></div></div><div class="tp">${kindChip(r)}</div><span class="as">${place(r)}</span><span class="fl"><b>${r[13]}</b>フォロワー</span><div class="acts"><a class="h" href="${xu(r[4])}" target="_blank" rel="noopener">@${esc(r[4])}</a><a class="btn p s" href="${fu(r[4])}" target="_blank" rel="noopener">フォローする</a></div></div>`).join("");
 
-// 運営からのおすすめ：ろかぽりがお手伝いしている人のXハンドル（data.js の R にいる人だけ表示）
+// 運営からのおすすめ：ろかぽりがお手伝いしている人（data.js の R にいる人と、X の「支援」の人）
 {
-  const PICKS=["Hisayuki_SAKAI","mrt_kokuminnara","TERADA_Soichiro","manamimatsfy","sasaki_takuma_","hashimoto_1st","kosei_nakamura_","_Takada_Kenji"];
-  const byH=new Map(R.map(r=>[String(r[4]).toLowerCase(),r]));
-  const PK=PICKS.map(h=>byH.get(String(h).toLowerCase())).filter(Boolean);
+  const PICKS=["taminpnl","mrt_kokuminnara","_Takada_Kenji","shibata_shohei","manamimatsfy","yoshiyanakamaru","TERADA_Soichiro","sasaki_takuma_","hashimoto_1st","okymkokumin_miy","RYK__MEKW","Hisayuki_SAKAI","kosei_nakamura_","minna_yakushiji"];
+  // ホームページを公開している人（トップの「制作実績」と同じ）
+  const HP={"mrt_kokuminnara":"https://morita-shiori.jp/","_takada_kenji":"https://takadakenji.jp/","shibata_shohei":"https://shibata-shohei.jp/","manamimatsfy":"https://matsumoto-manami.jp/"};
+  // 選挙で使っている名前の表記（党サイトの表記とちがう人）
+  const NM={"mrt_kokuminnara":"森田 しおり","taminpnl":"平川 たかこ"};
+  const lc=s=>String(s).toLowerCase();
+  const byH=new Map(R.map(r=>[lc(r[4]),r]));
+  const byX=new Map((Array.isArray(D.X)?D.X:[]).filter(x=>x[0]==="支援").map(x=>[lc(x[4]),x]));
+  const FOL=(window.LP_FOL&&window.LP_FOL.f)||{};
+  const heart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+  const card=h=>{
+    const k=lc(h),r=byH.get(k),x=r?null:byX.get(k);
+    if(!r&&!x)return "";
+    const a=(r||[0,x[1],x[2],x[3],x[4]]).slice(0,5);if(NM[k])a[1]=NM[k];
+    const fol=r?r[13]:(typeof FOL[x[4]]==="number"?FOL[x[4]]:x[7]);
+    const tp=r?kindChip(r):`<span class="chip">${esc(x[5])}</span>`;
+    const pl=r?place(r):esc(x[6]);
+    const hp=HP[k]?`<a class="hp" href="${HP[k]}" target="_blank" rel="noopener" data-hp="${esc(a[4])}">ホームページを見る →</a>`:"";
+    return `<div class="sc"><span class="pkt">${heart}ろかぽりがお手伝い中</span><div class="who">${av(a)}<div class="nmw"><span class="nm">${esc(a[1])}</span><span class="kn">${esc(a[2])}</span></div></div><div class="tp">${tp}</div><span class="as">${pl}</span>${hp}${typeof fol==="number"&&fol>=0?`<span class="fl"><b>${fol.toLocaleString()}</b>フォロワー</span>`:""}<div class="acts"><a class="h" href="${xu(a[4])}" target="_blank" rel="noopener">@${esc(a[4])}</a><a class="btn p s" href="${fu(a[4])}" target="_blank" rel="noopener" data-pk="${esc(a[4])}">フォローする</a></div></div>`;
+  };
+  const PK=PICKS.map(card).filter(Boolean);
   if(PK.length){
     $("pickup").hidden=false;
-    $("pks").innerHTML=PK.map(r=>`<div class="sc"><span class="pkt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>ろかぽりがお手伝い中</span><div class="who">${av(r)}<div class="nmw"><span class="nm">${esc(r[1])}</span><span class="kn">${esc(r[2])}</span></div></div><div class="tp">${kindChip(r)}</div><span class="as">${place(r)}</span>${r[13]>=0?`<span class="fl"><b>${r[13].toLocaleString()}</b>フォロワー</span>`:""}<div class="acts"><a class="h" href="${xu(r[4])}" target="_blank" rel="noopener">@${esc(r[4])}</a><a class="btn p s" href="${fu(r[4])}" target="_blank" rel="noopener" data-pk="${esc(r[4])}">フォローする</a></div></div>`).join("");
-    $("pks").addEventListener("click",e=>{const a=e.target.closest("a[data-pk]");if(a){try{window.gtag&&gtag("event","pickup_follow",{account:a.dataset.pk})}catch(_){}}});
+    $("pks").innerHTML=PK.join("");
+    $("pks").addEventListener("click",e=>{const a=e.target.closest("a[data-pk],a[data-hp]");if(a){try{window.gtag&&gtag("event",a.dataset.pk?"pickup_follow":"pickup_hp",{account:a.dataset.pk||a.dataset.hp})}catch(_){}}});
   }
 }
 
