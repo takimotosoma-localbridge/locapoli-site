@@ -12,18 +12,19 @@
 <meta name="theme-color" content="#0057ab">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0b0e14; --sub:#4a5568; --blue:#0057ab; --cyan:#1ca3dc; --pale:#eaf2ff; --line:#c9dcf5; --bg:#fafcff; --grey:#f3f4f7; --red:#d93025; --white:#fff;
-  --font:"Zen Kaku Gothic New","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
+  --font:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
+  --serif:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.85;font-weight:500;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 p{margin:0}
-h1,h2,h3{margin:0;font-weight:900;line-height:1.4;letter-spacing:.01em}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:800;line-height:1.45;letter-spacing:.03em}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border-radius:12px;font-weight:900;font-size:16px;text-decoration:none;border:2px solid var(--blue);background:var(--blue);color:#fff;transition:background .15s,color .15s,box-shadow .15s}
@@ -38,7 +39,7 @@ h1,h2,h3{margin:0;font-weight:900;line-height:1.4;letter-spacing:.01em}
 <style>
 .top{position:fixed;z-index:30;top:10px;left:0;right:0;pointer-events:none}
 .top .bar{pointer-events:auto;max-width:1060px;margin:0 auto;display:flex;align-items:center;gap:20px;background:#fffffff2;backdrop-filter:blur(10px);border:1px solid #dbe6f5;border-radius:16px;padding:8px 10px 8px 16px;box-shadow:0 6px 24px #0b2a5a14}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:800;font-size:20px}
 .logo svg{width:26px;height:29px;flex:none}
 .logo small{font-size:12px;font-weight:700;color:var(--sub)}
 .top nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:14px;font-weight:700}
@@ -82,7 +83,7 @@ h1,h2,h3{margin:0;font-weight:900;line-height:1.4;letter-spacing:.01em}
 .scr{padding:38px 14px 14px;font-size:11px;line-height:1.55}
 .url{display:flex;align-items:center;gap:6px;background:var(--grey);border-radius:999px;padding:4px 10px;font-size:10px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden}
 .url b{color:#0a7a45}
-.nm{margin-top:12px;font-size:19px;font-weight:900}
+.nm{margin-top:12px;font-family:var(--serif);font-size:20px;font-weight:800}
 .role{font-size:10px;color:var(--sub);font-weight:700}
 .row2{display:grid;grid-template-columns:70px 1fr;gap:10px;margin-top:10px}
 .face{height:84px;border-radius:10px;background:repeating-linear-gradient(45deg,#e4efff,#e4efff 7px,#d3e4fb 7px,#d3e4fb 14px)}
@@ -209,7 +210,7 @@ h1,h2,h3{margin:0;font-weight:900;line-height:1.4;letter-spacing:.01em}
           <g fill="#dbe7f6"><rect x="30" y="24" width="150" height="74" rx="10"/><rect x="206" y="24" width="130" height="74" rx="10"/><rect x="360" y="40" width="90" height="60" rx="10"/><rect x="30" y="128" width="110" height="70" rx="10"/><rect x="380" y="128" width="150" height="90" rx="10"/><rect x="190" y="230" width="150" height="80" rx="10"/><rect x="380" y="250" width="150" height="62" rx="10"/></g>
           <g stroke="#fff" stroke-width="16" stroke-linecap="round" fill="none"><path d="M0 112H560"/><path d="M0 214H560"/><path d="M190 0V340"/><path d="M360 0V340"/></g>
           <path d="M96 236 C 150 214, 214 224, 262 168 S 380 118, 458 70" fill="none" stroke="#0057ab" stroke-width="6" stroke-linecap="round"/>
-          <g font-family="Zen Kaku Gothic New,sans-serif" font-weight="900" font-size="12" text-anchor="middle">
+          <g font-family="Shippori Mincho B1,serif" font-weight="900" font-size="12" text-anchor="middle">
             <g transform="translate(96 236)"><path d="M0 0 -14 -26a16 16 0 1 1 28 0z" fill="#1ca3dc" transform="translate(0 0)"/><circle cx="0" cy="-34" r="7" fill="#fff"/><text y="-30" fill="#0057ab" font-size="10">1</text><rect x="-30" y="10" width="60" height="22" rx="11" fill="#fff"/><text y="25" fill="#0b0e14">登録</text></g>
             <g transform="translate(262 168)"><path d="M0 0 -14 -26a16 16 0 1 1 28 0z" fill="#1ca3dc"/><circle cx="0" cy="-34" r="7" fill="#fff"/><text y="-30" fill="#0057ab" font-size="10">2</text><rect x="-34" y="10" width="68" height="22" rx="11" fill="#fff"/><text y="25" fill="#0b0e14">貼る</text></g>
             <g transform="translate(458 70)"><path d="M0 0 -14 -26a16 16 0 1 1 28 0z" fill="#1ca3dc"/><circle cx="0" cy="-34" r="7" fill="#fff"/><text y="-30" fill="#0057ab" font-size="10">3</text><rect x="-34" y="10" width="68" height="22" rx="11" fill="#fff"/><text y="25" fill="#0b0e14">照合</text></g>
