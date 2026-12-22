@@ -287,7 +287,7 @@ const sceneCv=document.createElement("canvas");sceneCv.width=W;sceneCv.height=H;
 
 /* ---------- 背景の写真（Unsplashのフリー素材。商用利用可・クレジット不要） ---------- */
 const PH={
-  kan:{u:"photo-1513407030348-c983a97b98d8",by:"thetalkinglens",fx:.3,fy:.5,n:"東京"},
+  kan:{u:"photo-1606044466411-207a9a49711f",by:"marekokon",fx:.62,fy:.5,n:"東京タワーの夜景"},
   hok:{u:"photo-1781893396952-e651d551a807",by:"hidingninjatokyo",fx:.5,fy:.55,n:"雪の街"},
   toh:{u:"photo-1702822244908-e97f1fc58cae",by:"henadas",fx:.5,fy:.5,n:"川と山"},
   chu:{u:"photo-1696307345089-7ddd18267ae5",by:"pacocanno",fx:.62,fy:.45,n:"富士山と五重塔"},
@@ -347,9 +347,10 @@ function isCut(img){
   const d=g.getImageData(0,0,40,40).data;let t=0;for(let i=3;i<d.length;i+=4)if(d[i]<24)t++;return t/(d.length/4)>.06;
 }
 function rays(cx,cy,R,n=18){
-  ctx.save();const gr=ctx.createRadialGradient(cx,cy,0,cx,cy,R);gr.addColorStop(0,"rgba(255,255,255,.3)");gr.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=gr;
+  const a=usedPh||S.bg.img?.13:.3;
+  ctx.save();const gr=ctx.createRadialGradient(cx,cy,0,cx,cy,R);gr.addColorStop(0,`rgba(255,255,255,${a})`);gr.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=gr;
   for(let i=0;i<n;i++){const a=i*Math.PI*2/n;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,a,a+Math.PI/n*.9);ctx.closePath();ctx.fill()}
-  const g2=ctx.createRadialGradient(cx,cy,0,cx,cy,R*.55);g2.addColorStop(0,"rgba(190,225,255,.45)");g2.addColorStop(1,"rgba(190,225,255,0)");ctx.fillStyle=g2;ctx.fillRect(cx-R,cy-R,R*2,R*2);ctx.restore();
+  const g2=ctx.createRadialGradient(cx,cy,0,cx,cy,R*.55);g2.addColorStop(0,`rgba(190,225,255,${a*1.4})`);g2.addColorStop(1,"rgba(190,225,255,0)");ctx.fillStyle=g2;ctx.fillRect(cx-R,cy-R,R*2,R*2);ctx.restore();
 }
 function person(sl,r,fade){
   rays(r.x+r.w/2,r.y+r.h*.3,Math.max(r.w,r.h)*.62);
