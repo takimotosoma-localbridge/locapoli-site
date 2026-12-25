@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""ろかぽり：党サイトで見つけた新しい人と、インスタのフォロワー数を data.js / ig.js に反映する。
+"""ろかぽり：党サイトで見つけた新しい人と、インスタのフォロワー数を add.js / ig.js に反映する。
 使い方: python3 -I tools/kokumin_daily.py <サイトのフォルダ> <patch.json> <出力フォルダ>
 patch.json: {"t":"YYYY-MM-DD HH:MM","cnt":{"members":n,"candidates":n},"R":[...],"X":[...],"IGnew":[...],"IGf":{"handle":[数,概数]}}
-出力フォルダに data.js と ig.js を書き、git のブロブSHAと変化を表示する。
+出力フォルダに add.js と ig.js を書き（data.js は読むだけ。64KBを超えて送れないため、新しい人は add.js に足す）、git のブロブSHAと変化を表示する。
 """
 import hashlib, json, os, re, sys
 
@@ -15,15 +15,18 @@ os.makedirs(out, exist_ok=True)
 def blob(b):
     return hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
 
-# ---- data.js ----
+# ---- data.js（読むだけ）と add.js（新しく足した人） ----
 src = open(os.path.join(site, "kokumin/data.js"), encoding="utf-8").read()
-i = src.index("window.LP_DATA=")
-head = src[:i]
 D = json.loads(src[src.index("{"):src.rindex("}") + 1])
-assert "window.LP_DATA=" + json.dumps(D, ensure_ascii=False, separators=(",", ":")) + ";\n" == src[i:], "data.js の形が想定と違う"
+adp = os.path.join(site, "kokumin/add.js")
+A = {"t": "", "S": None, "R": [], "X": []}
+if os.path.exists(adp):
+    A = json.loads(re.search(r"window\.LP_ADD=(\{.*?\});\n", open(adp, encoding="utf-8").read(), re.S).group(1))
+A0 = json.dumps(A, ensure_ascii=False, sort_keys=True)
 lc = lambda s: str(s or "").lower()
-have = {r[3] for r in D["R"]} | {r[3] for r in D["X"]}
-haveH = {lc(r[4]) for r in D["R"]} | {lc(r[4]) for r in D["X"]}
+allrows = D["R"] + D["X"] + A["R"] + A["X"]
+have = {r[3] for r in allrows}
+haveH = {lc(r[4]) for r in allrows}
 addR, addX = [], []
 for r in P.get("R", []):
     assert len(r) == 14 and isinstance(r[0], int) and 0 <= r[0] < len(D["P"]) and r[1] and r[3] and re.fullmatch(r"[A-Za-z0-9_]{1,15}", r[4]) and isinstance(r[5], int) and r[5] > 200000, r
@@ -33,20 +36,21 @@ for r in P.get("X", []):
     assert len(r) == 8 and r[0] == "国会" and r[1] and r[3] and re.fullmatch(r"[A-Za-z0-9_]{1,15}", r[4]), r
     if r[3] in have or lc(r[4]) in haveH: continue
     have.add(r[3]); haveH.add(lc(r[4])); addX.append(r)
-D["R"] = addR + D["R"]
-if addX:
-    k = max([j for j, r in enumerate(D["X"]) if r[0] == "国会"], default=-1) + 1
-    D["X"] = D["X"][:k] + addX + D["X"][k:]
+A["R"] = addR + A["R"]
+A["X"] = A["X"] + addX
 c = P.get("cnt") or {}
 if c.get("members", 0) > 0 and c.get("candidates", 0) > 0:
-    D["S"] = {"members": c["members"], "candidates": c["candidates"]}
-data_changed = bool(addR or addX or D["S"] != json.loads(src[src.index("{"):src.rindex("}") + 1])["S"])
-if data_changed:
-    D["updated"] = t[:10]
-    head = re.sub(r"（\d{4}-\d{2}-\d{2}時点）", "（毎日更新。新しく載った人を自動で追加）", head, count=1)
-    data_js = head + "window.LP_DATA=" + json.dumps(D, ensure_ascii=False, separators=(",", ":")) + ";\n"
-else:
-    data_js = src
+    A["S"] = {"members": c["members"], "candidates": c["candidates"]}
+data_changed = json.dumps(A, ensure_ascii=False, sort_keys=True) != A0
+if data_changed: A["t"] = t
+A = {"t": A["t"], "S": A["S"], "R": A["R"], "X": A["X"]}
+data_js = ("/* ろかぽり 党公式サイトに新しく載った人（毎日自動で追加。data.js のすぐあとに読む）\n"
+    "   R・X の形は data.js と同じ。S は党サイトの人数。data.js にすでにいる人（同じslug）は足さない。 */\n"
+    "window.LP_ADD=" + json.dumps(A, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    "(function(){var D=window.LP_DATA,A=window.LP_ADD;if(!D||!A)return;var s={},i;for(i=0;i<D.R.length;i++)s[D.R[i][3]]=1;for(i=0;i<D.X.length;i++)s[D.X[i][3]]=1;"
+    "D.R=(A.R||[]).filter(function(r){return!s[r[3]]}).concat(D.R);D.X=D.X.concat((A.X||[]).filter(function(r){return!s[r[3]]}));if(A.S&&A.S.members&&A.S.candidates)D.S=A.S;D.at=A.t})();\n")
+if os.path.exists(adp) and not data_changed:
+    data_js = open(adp, encoding="utf-8").read()
 
 # ---- ig.js ----
 igp = os.path.join(site, "kokumin/ig.js")
@@ -74,7 +78,7 @@ for r in G["d"]:
 if got: G["t"] = t
 ig_js = "/* ろかぽり Instagram一覧（党公式サイトに載っているアカウント。毎日1回、新しく載った人の追加とフォロワー数の更新） */\nwindow.LP_IG=" + json.dumps(G, ensure_ascii=False, separators=(",", ":")) + ";\n"
 
-for name, body in (("data.js", data_js), ("ig.js", ig_js)):
+for name, body in (("add.js", data_js), ("ig.js", ig_js)):
     b = body.encode("utf-8")
     open(os.path.join(out, name), "wb").write(b)
     print(name, blob(b), hashlib.sha256(b).hexdigest(), len(b))
