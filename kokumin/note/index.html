@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5TLKPS74BD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5TLKPS74BD');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>国民民主党 議員・予定候補者の最新note｜ろかぽり</title>
+<meta name="description" content="国民民主党の議員・予定候補者のnoteを、新しい順にまとめました。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.nf{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.nf select,.nf input{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.nf input{flex:1;min-width:200px}
+.ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.nk{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--ink)}
+.nk:hover{box-shadow:0 8px 24px rgba(32,104,176,.16)}
+.nk .ph2{aspect-ratio:1200/630;background:var(--bluel) center/cover no-repeat;display:block;width:100%;object-fit:cover}
+.nk .bd{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.nk b{font-size:15.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nk .who2{margin-top:auto;font-size:13px;color:var(--sub);line-height:1.5}
+.nk .dt{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.more{display:flex;justify-content:center;margin-top:28px}
+</style>
+</head>
+<body>
+<header class="gh"><div class="wrap">
+  <a class="logo" href="../../index.html"><span>ろかぽり<small>Loca Political by Local Bridge</small></span></a>
+  <nav class="gnav" aria-label="サイトメニュー">
+    <a href="../index.html">国民民主党エリア</a>
+    <a href="../x/index.html">Xまとめ</a>
+    <a href="index.html" aria-current="page">最新note</a>
+    <a class="cta" href="../../index.html#entry">制作を相談</a>
+  </nav>
+</div></header>
+
+<section class="ph"><div class="wrap">
+  <p class="crumb"><a href="../../index.html">ろかぽり</a> ／ <a href="../index.html">国民民主党エリア</a> ／ 最新note</p>
+  <h1>国民民主党 議員・予定候補者の最新note</h1>
+  <p class="lead">党公式サイトのプロフィールにnoteを載せている議員・予定候補者の記事を、新しい順にまとめました。<span id="asof"></span></p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="nf">
+    <select id="role" aria-label="区分"><option value="">議員・予定候補者すべて</option><option>議員</option><option>予定候補者</option></select>
+    <select id="pref" aria-label="都道府県"><option value="">全国</option></select>
+    <input id="q" type="search" placeholder="名前や記事タイトルで検索" aria-label="検索">
+  </div>
+  <div class="ng" id="list"></div>
+  <p id="empty" hidden>該当する記事はまだありません。</p>
+  <div class="more"><button class="btn p" id="more" type="button">もっと見る</button></div>
+</div></section>
+
+<footer class="gf"><div class="wrap">
+  <div><p>運営：合同会社Local Bridge</p><p>掲載のご希望：Xの<a href="https://x.com/soma_takimoto" target="_blank" rel="noopener" style="display:inline">@soma_takimoto</a>へDM</p></div>
+  <p class="copy"><span>国民民主党の公開情報をもとに独自に作成しており、国民民主党の公式サイトではありません。記事の著作権は各執筆者にあります。</span><a href="../../privacy.html">プライバシーポリシー</a></p>
+</div></footer>
+
+<script src="note.js"></script>
+<script>
+{
+const D=window.LP_NOTE||{people:{},items:[]},$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const day=s=>{const d=new Date(s);return d.toLocaleDateString("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"numeric",day:"numeric"})};
+if(D.updated)$("asof").textContent=`（${day(D.updated)}更新）`;
+[...new Set(Object.values(D.people).map(p=>p.pref))].forEach(p=>$("pref").add(new Option(p,p)));
+let shown=24;
+const draw=()=>{
+  const role=$("role").value,pref=$("pref").value,q=$("q").value.replace(/\s/g,"").toLowerCase();
+  const hit=D.items.filter(x=>{const p=D.people[x.a];return p&&(!role||p.role===role)&&(!pref||p.pref===pref)&&(!q||(p.name+x.t).replace(/\s/g,"").toLowerCase().includes(q))});
+  $("list").innerHTML=hit.slice(0,shown).map(x=>{const p=D.people[x.a];return `<a class="nk" href="https://note.com/${encodeURIComponent(x.a)}/n/${encodeURIComponent(x.k)}" target="_blank" rel="noopener">${x.img?`<img class="ph2" src="${esc(x.img)}" alt="" loading="lazy">`:'<span class="ph2"></span>'}<span class="bd"><span class="dt">${day(x.d)}</span><b>${esc(x.t||"（無題）")}</b><span class="who2">${esc(p.name)}　${esc(p.pref)}・${esc(p.role)}</span></span></a>`}).join("");
+  $("empty").hidden=hit.length>0;$("more").hidden=hit.length<=shown;
+};
+["role","pref","q"].forEach(i=>$(i).addEventListener("input",()=>{shown=24;draw()}));
+$("more").onclick=()=>{shown+=24;draw()};
+draw();
+}
+</script>
+</body>
+</html>
