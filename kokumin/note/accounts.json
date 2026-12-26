@@ -1,82 +1,12 @@
 {
- "checked": "",
+ "checked": "2026-12-26T18:40:40+09:00",
  "accounts": [
-  {
-   "id": "miyakawa_takuya",
-   "name": "宮川 拓也",
-   "pref": "秋田県",
-   "role": "議員",
-   "slug": "miyakawa-takuya"
-  },
-  {
-   "id": "makotosasaki",
-   "name": "佐々木 真琴",
-   "pref": "岩手県",
-   "role": "議員",
-   "slug": "sasaki-makoto"
-  },
-  {
-   "id": "lithe_pansy2883",
-   "name": "三上 昌也",
-   "pref": "岩手県",
-   "role": "議員",
-   "slug": "mikami-masaya"
-  },
-  {
-   "id": "witty_chimp7947",
-   "name": "鈴木 義弘",
-   "pref": "埼玉県",
-   "role": "議員",
-   "slug": "suzuki-yoshihiro"
-  },
-  {
-   "id": "mori_yosuke",
-   "name": "森 洋介",
-   "pref": "東京都",
-   "role": "議員",
-   "slug": "mori-yosuke"
-  },
-  {
-   "id": "campalette87",
-   "name": "山口 花",
-   "pref": "東京都",
-   "role": "議員",
-   "slug": "yamaguchi-hana"
-  },
-  {
-   "id": "handa_kazuya",
-   "name": "中村 かずや",
-   "pref": "愛知県",
-   "role": "議員",
-   "slug": "nakamura-kazuya"
-  },
   {
    "id": "adachiyasushi",
    "name": "足立 康史",
    "pref": "大阪府",
    "role": "議員",
    "slug": "adachi-yasushi"
-  },
-  {
-   "id": "serinabeshima",
-   "name": "鍋島 勢理",
-   "pref": "広島県",
-   "role": "議員",
-   "slug": "nabeshima-seri"
-  },
-  {
-   "id": "inada_tomiyuki",
-   "name": "稲田 富之",
-   "pref": "神奈川県",
-   "role": "予定候補者",
-   "slug": "inada-tomiyuki"
-  },
-  {
-   "id": "ninoken_kokumin",
-   "name": "二宮 研",
-   "pref": "神奈川県",
-   "role": "予定候補者",
-   "slug": "ninomiya-ken-2"
   },
   {
    "id": "ip_arashida",
@@ -86,11 +16,18 @@
    "slug": "arashida-ryo"
   },
   {
-   "id": "gawochan",
-   "name": "いざわ げんゆう",
-   "pref": "埼玉県",
+   "id": "tatsuya_iidoyo",
+   "name": "いいどよ 達也",
+   "pref": "東京都",
    "role": "予定候補者",
-   "slug": "izawa-genyuu"
+   "slug": "iidoyo-tatsuya"
+  },
+  {
+   "id": "inada_tomiyuki",
+   "name": "稲田 富之",
+   "pref": "神奈川県",
+   "role": "予定候補者",
+   "slug": "inada-tomiyuki"
   },
   {
    "id": "ishijima_kwgc",
@@ -100,34 +37,6 @@
    "slug": "ishijima-yohei"
   },
   {
-   "id": "tatsuya_iidoyo",
-   "name": "いいどよ 達也",
-   "pref": "東京都",
-   "role": "予定候補者",
-   "slug": "iidoyo-tatsuya"
-  },
-  {
-   "id": "daiki_nogami",
-   "name": "野上 だいき",
-   "pref": "東京都",
-   "role": "予定候補者",
-   "slug": "nogami-daiki"
-  },
-  {
-   "id": "noriaki_fuchu",
-   "name": "吉田 のりあき",
-   "pref": "東京都",
-   "role": "予定候補者",
-   "slug": "yoshida-noriaki"
-  },
-  {
-   "id": "onouchi_mayuko",
-   "name": "尾之内 まゆこ",
-   "pref": "愛知県",
-   "role": "予定候補者",
-   "slug": "onouchi-mayuko"
-  },
-  {
    "id": "yukiito2027",
    "name": "伊藤 勇気",
    "pref": "愛知県",
@@ -135,11 +44,18 @@
    "slug": "itoh-yuki"
   },
   {
-   "id": "takahide_pl",
-   "name": "中村 たかひで",
-   "pref": "大阪府",
+   "id": "gawochan",
+   "name": "いざわ げんゆう",
+   "pref": "埼玉県",
    "role": "予定候補者",
-   "slug": "nakamura-takahide"
+   "slug": "izawa-genyuu"
+  },
+  {
+   "id": "lithe_pansy2883",
+   "name": "三上 昌也",
+   "pref": "岩手県",
+   "role": "議員",
+   "slug": "mikami-masaya"
   },
   {
    "id": "aya_amcc",
@@ -149,11 +65,11 @@
    "slug": "mitsuno-aya"
   },
   {
-   "id": "nekoya_purple",
-   "name": "山下 陽平",
-   "pref": "福岡県",
-   "role": "予定候補者",
-   "slug": "yamashita-yohei"
+   "id": "miyakawa_takuya",
+   "name": "宮川 拓也",
+   "pref": "秋田県",
+   "role": "議員",
+   "slug": "miyakawa-takuya"
   },
   {
    "id": "miyake_sayumi",
@@ -161,6 +77,90 @@
    "pref": "香川県",
    "role": "予定候補者",
    "slug": "miyake-sayumi-2"
+  },
+  {
+   "id": "mori_yosuke",
+   "name": "森 洋介",
+   "pref": "東京都",
+   "role": "議員",
+   "slug": "mori-yosuke"
+  },
+  {
+   "id": "serinabeshima",
+   "name": "鍋島 勢理",
+   "pref": "広島県",
+   "role": "議員",
+   "slug": "nabeshima-seri"
+  },
+  {
+   "id": "handa_kazuya",
+   "name": "中村 かずや",
+   "pref": "愛知県",
+   "role": "議員",
+   "slug": "nakamura-kazuya"
+  },
+  {
+   "id": "takahide_pl",
+   "name": "中村 たかひで",
+   "pref": "大阪府",
+   "role": "予定候補者",
+   "slug": "nakamura-takahide"
+  },
+  {
+   "id": "ninoken_kokumin",
+   "name": "二宮 研",
+   "pref": "神奈川県",
+   "role": "予定候補者",
+   "slug": "ninomiya-ken-2"
+  },
+  {
+   "id": "daiki_nogami",
+   "name": "野上 だいき",
+   "pref": "東京都",
+   "role": "予定候補者",
+   "slug": "nogami-daiki"
+  },
+  {
+   "id": "onouchi_mayuko",
+   "name": "尾之内 まゆこ",
+   "pref": "愛知県",
+   "role": "予定候補者",
+   "slug": "onouchi-mayuko"
+  },
+  {
+   "id": "makotosasaki",
+   "name": "佐々木 真琴",
+   "pref": "岩手県",
+   "role": "議員",
+   "slug": "sasaki-makoto"
+  },
+  {
+   "id": "witty_chimp7947",
+   "name": "鈴木 義弘",
+   "pref": "埼玉県",
+   "role": "議員",
+   "slug": "suzuki-yoshihiro"
+  },
+  {
+   "id": "campalette87",
+   "name": "山口 花",
+   "pref": "東京都",
+   "role": "議員",
+   "slug": "yamaguchi-hana"
+  },
+  {
+   "id": "nekoya_purple",
+   "name": "山下 陽平",
+   "pref": "福岡県",
+   "role": "予定候補者",
+   "slug": "yamashita-yohei"
+  },
+  {
+   "id": "noriaki_fuchu",
+   "name": "吉田 のりあき",
+   "pref": "東京都",
+   "role": "予定候補者",
+   "slug": "yoshida-noriaki"
   }
  ]
 }
