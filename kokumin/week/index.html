@@ -206,9 +206,10 @@ function render(){
   const W=1080,H=+V.size||1350;if(cv.height!==H){cv.height=H}
   const P=MK.PAL[V.pal]||MK.PAL.blue,light=MK.light(P.bg),hInk=light?P.dark:"#FFFFFF",ds=dates(),n=Math.max(1,M.length);
   ctx.clearRect(0,0,W,H);ctx.fillStyle="#FFFFFF";ctx.fillRect(0,0,W,H);
-  const hh=H>1500?300:232;MK.bg(ctx,"diag",0,0,W,hh,P);
-  if(V.shibu.trim())MK.line(ctx,V.shibu.trim(),60,74,{w:700,s:28,f:"goth",fill:hInk},W-120);
-  if(V.title.trim())MK.line(ctx,V.title.trim(),60,hh>260?190:166,{w:900,s:hh>260?92:80,f:"goth",fill:hInk},W-120);
+  /* 見出し：タイトルと日付が重ならないよう、4:5でも日付の行の分だけ帯を高くしておく */
+  const hh=H>1500?300:262;MK.bg(ctx,"diag",0,0,W,hh,P);
+  if(V.shibu.trim())MK.line(ctx,V.shibu.trim(),60,72,{w:700,s:28,f:"goth",fill:hInk},W-120);
+  if(V.title.trim())MK.line(ctx,V.title.trim(),60,H>1500?190:164,{w:900,s:H>1500?92:80,f:"goth",fill:hInk},W-120);
   if(ds.length){const a=ds[0],b=ds[ds.length-1];MK.line(ctx,`${MK.md(a)}（${MK.wd(a)}）〜${MK.md(b)}（${MK.wd(b)}）`,60,hh-30,{w:700,s:38,f:"goth",fill:hInk},W-120)}
   /* メンバーの見出し */
   const dw=150,gx=40+dw,cw=(W-40-gx)/n,y0=hh+14,mh=H>1500?176:166;
