@@ -215,7 +215,7 @@ for it in range(600):
         if not m['ll']: m['y'] = m['ay']
 
 esc = lambda s: str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
-svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;background:#FFFBEA;font-family:\'Hiragino Sans\',\'Hiragino Kaku Gothic ProN\',\'Noto Sans JP\',\'Yu Gothic\',sans-serif">',
+svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;background:#FFFBEA;font-family:\'Hiragino Sans\',\'Hiragino Kaku Gothic ProN\',\'Noto Sans CJK JP\',\'Noto Sans JP\',\'Yu Gothic\',sans-serif">',
        '<defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B2152"/><stop offset="1" stop-color="#1F4C9A"/></linearGradient>',
        f'<clipPath id="cc"><circle cx="0" cy="0" r="{rad}"/></clipPath></defs>',
        f'<rect width="{W}" height="{H}" fill="#FFFBEA"/>']
@@ -261,7 +261,7 @@ SITE = 'https://takimotosoma-localbridge.github.io/locapoli-site/kokumin/'
 part = f'（{chunk + 1}/{nchunk}）' if nchunk > 1 else ''
 head = f'【都道府県リレー紹介 #{day}】{PREF}{part}\n国民民主党の議員・予定候補者 {n}人を紹介します！ぜひフォローを🙌\n\n'
 tail = f'\n#国民民主党 #{PREF} #ろかぽり'
-lines = [f'@{m["h"]}（{m["area"]}）' for m in people]
+lines = [f'{m["name"]} @{m["h"]}（{m["area"]}）' for m in people]
 posts, cur = [], head
 for ln in lines:
     if xlen(cur + ln + '\n' + tail) > 270:
